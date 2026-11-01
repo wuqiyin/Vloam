@@ -1,0 +1,149 @@
+---
+import './site-footer.css';
+import type { SiteFooterConfig } from './site-footer-types';
+
+interface Props extends SiteFooterConfig {}
+
+const {
+  siteName,
+  tagline,
+  productTitle,
+  legalTitle,
+  downloadTitle,
+  productLinks,
+  legalLinks,
+  downloadMac,
+  downloadWin,
+  downloadMacLabel,
+  downloadWinLabel,
+  pricingHref,
+  pricingLabel,
+  feedbackHref,
+  feedbackLabel,
+  contactEmail,
+  contactLabel,
+  localeLinks,
+  currentLocale,
+  langLabel,
+  familyTitle,
+  familyLink,
+} = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>{siteName}</strong>
+      <p>{tagline}</p>
+      <p class="site-footer__contact">
+        {contactLabel}:{' '}
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+      </p>
+      {
+        familyTitle && familyLink && (
+          <div class="site-footer__family">
+            <p class="site-footer__family-title">{familyTitle}</p>
+            <a
+              class="site-footer__family-link"
+              href={familyLink.href}
+              rel="noopener noreferrer"
+            >
+              <span class="site-footer__family-name">{familyLink.label}</span>
+              <span class="site-footer__family-note">{familyLink.note}</span>
+            </a>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="site-footer__cols">
+      <section class="site-footer__col">
+        <h2>{productTitle}</h2>
+        <ul>
+          {
+            productLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="site-footer__col">
+        <h2>{legalTitle}</h2>
+        <ul>
+          {
+            legalLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="site-footer__col">
+        <h2>{downloadTitle}</h2>
+        <ul>
+          <li>
+            <a data-download="mac" href={downloadMac} rel="noopener noreferrer">{downloadMacLabel}</a>
+          </li>
+          <li>
+            <a data-download="win" href={downloadWin} rel="noopener noreferrer">{downloadWinLabel}</a>
+          </li>
+          <li>
+            <a href={pricingHref}>{pricingLabel}</a>
+          </li>
+          <li>
+            <a href={feedbackHref}>{feedbackLabel}</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    {
+      localeLinks && localeLinks.length > 0 && (
+        <nav class="site-footer__langs" aria-label={langLabel ?? 'Language'}>
+          {localeLinks.map((link) => (
+            <a
+              href={link.href}
+              hreflang={link.code}
+              lang={link.code}
+              class:list={[link.code === currentLocale && 'is-active']}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+
+    <p class="site-footer__copy">© {new Date().getFullYear()} {siteName}</p>
+  </div>
+</footer>
+
+<script>
+  async function applyFooterDownloads() {
+    try {
+      const res = await fetch('/site.config.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const cfg = await res.json();
+      const downloads = cfg.downloads;
+      if (!downloads || typeof downloads !== 'object') return;
+      if (typeof downloads.mac === 'string' && downloads.mac) {
+        document.querySelectorAll('[data-download="mac"]').forEach((el) => {
+          el.setAttribute('href', downloads.mac);
+        });
+      }
+      if (typeof downloads.win === 'string' && downloads.win) {
+        document.querySelectorAll('[data-download="win"]').forEach((el) => {
+          el.setAttribute('href', downloads.win);
+        });
+      }
+    } catch {
+      /* keep build-time fallbacks */
+    }
+  }
+  applyFooterDownloads();
+</script>

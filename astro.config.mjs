@@ -36,6 +36,18 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: sitemapLocales,
       },
+      filter: (page) =>
+        ![
+          '/og.jpg',
+          '/og/',
+          '/404',
+          '.md',
+          '/schema/',
+          '/schemamap',
+          '/feed.xml',
+          '/.well-known/',
+          '.txt',
+        ].some((pat) => page.includes(pat)),
     }),
   ],
 });

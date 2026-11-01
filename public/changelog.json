@@ -1,0 +1,400 @@
+{
+  "entries": [
+    {
+      "version": "1.1.5",
+      "date": "2026-10-07",
+      "highlights": {
+        "en": [
+          "Windows: much lower idle CPU when the panel is closed — the embedded browser suspends, and clipboard updates no longer wake it while hidden.",
+          "Windows: clipboard watching is event-driven (no constant polling), so the tray stays quiet between copies.",
+          "History list rows ship short snippets; hover / Space preview loads the full clip by id — faster with long text.",
+          "Closed panel and settings window go dormant sooner; lists refresh when you reopen instead of on every background copy."
+        ],
+        "zh": [
+          "Windows：面板关闭后空闲占用明显更低——内嵌浏览器会挂起，隐藏时剪贴板更新不再把它唤醒。",
+          "Windows：剪贴板改为事件监听（不再常驻轮询），托盘在两次复制之间更安静。",
+          "历史列表只传摘要；悬停 / 空格预览按条目 id 拉取全文——长文本更轻快。",
+          "关闭面板与设置窗更快进入休眠；列表在重新打开时再刷新，不再每次后台复制都推界面。"
+        ],
+        "es": [
+          "Windows: mucho menos CPU en reposo con el panel cerrado: el navegador integrado se suspende y las actualizaciones del portapapeles ya no lo despiertan oculto.",
+          "Windows: la vigilancia del portapapeles es por eventos (sin sondeo constante), así la bandeja permanece en silencio entre copias.",
+          "Las filas del historial envían fragmentos cortos; la vista previa al pasar el ratón / Espacio carga el clip completo por id — más rápido con textos largos.",
+          "El panel y la ventana de ajustes pasan antes a reposo; las listas se refrescan al reabrir, no en cada copia en segundo plano."
+        ],
+        "fr": [
+          "Windows : bien moins de CPU au repos quand le panneau est fermé — le navigateur intégré se suspend, et les mises à jour du presse-papiers ne le réveillent plus lorsqu’il est masqué.",
+          "Windows : la surveillance du presse-papiers est pilotée par événements (plus de sondage permanent), la barre système reste calme entre deux copies.",
+          "Les lignes d’historique n’envoient que des extraits ; l’aperçu au survol / Espace charge le clip complet par id — plus rapide avec de longs textes.",
+          "Le panneau et la fenêtre Réglages passent plus tôt en veille ; les listes se rafraîchissent à la réouverture, pas à chaque copie en arrière-plan."
+        ],
+        "de": [
+          "Windows: deutlich weniger Idle-CPU bei geschlossenem Panel — der eingebettete Browser wird suspendiert, und Zwischenablage-Updates wecken ihn im Verborgenen nicht mehr.",
+          "Windows: Zwischenablage-Überwachung ist ereignisgesteuert (kein Dauer-Polling); das Tray bleibt zwischen Kopien ruhig.",
+          "Verlaufszeilen liefern kurze Ausschnitte; Hover-/Leertaste-Vorschau lädt den vollständigen Clip per ID — schneller bei langem Text.",
+          "Geschlossenes Panel und Einstellungsfenster gehen früher in den Ruhezustand; Listen aktualisieren sich beim erneuten Öffnen, nicht bei jeder Hintergrund-Kopie."
+        ],
+        "pt": [
+          "Windows: muito menos CPU em idle com o painel fechado — o browser incorporado suspende, e atualizações da área de transferência já não o acordam oculto.",
+          "Windows: a vigilância da área de transferência é orientada a eventos (sem polling constante); a bandeja fica quieta entre cópias.",
+          "As linhas do histórico enviam excertos curtos; a pré-visualização ao pairar / Espaço carrega o clip completo por id — mais rápido com texto longo.",
+          "Painel e janela de definições entram em dormência mais cedo; as listas atualizam ao reabrir, não a cada cópia em segundo plano."
+        ],
+        "it": [
+          "Windows: molto meno CPU a riposo a pannello chiuso — il browser incorporato si sospende e gli aggiornamenti degli appunti non lo risvegliano più da nascosto.",
+          "Windows: il monitoraggio degli appunti è basato su eventi (niente polling costante); la tray resta silenziosa tra una copia e l’altra.",
+          "Le righe della cronologia inviano brevi anteprime; hover / Spazio caricando il clip completo per id — più veloce con testi lunghi.",
+          "Pannello e finestra impostazioni vanno in idle prima; le liste si aggiornano alla riapertura, non a ogni copia in background."
+        ],
+        "nl": [
+          "Windows: veel minder idle-CPU bij gesloten paneel — de ingebedde browser gaat in slapen, en klembordupdates wekken hem niet meer als hij verborgen is.",
+          "Windows: klembordbewaking is event-driven (geen constante polling); de tray blijft stil tussen kopieën.",
+          "Geschiedenisrijen sturen korte snippers; hover-/Spatie-voorbeeld laadt de volledige clip op id — sneller bij lange tekst.",
+          "Gesloten paneel en instellingenvenster gaan eerder slapen; lijsten vernieuwen bij heropenen, niet bij elke achtergrondkopie."
+        ],
+        "pl": [
+          "Windows: znacznie mniej CPU w bezczynności przy zamkniętym panelu — osadzona przeglądarka jest zawieszana, a aktualizacje schowka nie budzą jej w ukryciu.",
+          "Windows: obserwacja schowka jest sterowana zdarzeniami (bez ciągłego odpytywania); zasobnik milczy między kopiowaniami.",
+          "Wiersze historii wysyłają krótkie fragmenty; podgląd po najechaniu / Spacji ładuje pełny klip po id — szybciej przy długim tekście.",
+          "Zamknięty panel i okno ustawień szybciej przechodzą w uśpienie; listy odświeżają się przy ponownym otwarciu, nie przy każdym kopiowaniu w tle."
+        ],
+        "ro": [
+          "Windows: mult mai puțin CPU în idle cu panoul închis — browserul încorporat se suspendă, iar actualizările din clipboard nu îl mai trezesc când e ascuns.",
+          "Windows: monitorizarea clipboard-ului e pe evenimente (fără polling permanent); tray-ul rămâne liniștit între copieri.",
+          "Rândurile din istoric trimit fragmente scurte; previzualizarea la hover / Spațiu încarcă clipul complet după id — mai rapid la texte lungi.",
+          "Panoul și fereastra de setări intră mai repede în dormant; listele se reîmprospătează la redeschidere, nu la fiecare copiere în fundal."
+        ]
+      }
+    },
+    {
+      "version": "1.1.4",
+      "date": "2026-10-06",
+      "highlights": {
+        "en": [
+          "Windows: recover more cleanly if the embedded browser (WebView2) fails — fewer frozen or empty windows.",
+          "Settings window maximize / restore stays in sync with the title-bar buttons.",
+          "Linux: right-clicking the tray icon opens the menu only, and no longer toggles the panel as well."
+        ],
+        "zh": [
+          "Windows：内嵌浏览器（WebView2）异常时恢复更稳，减少卡住或空白窗口。",
+          "设置窗口最大化 / 还原与标题栏按钮状态保持同步。",
+          "Linux：托盘图标右键只打开菜单，不再同时误切面板。"
+        ],
+        "es": [
+          "Windows: recuperación más limpia si falla el navegador integrado (WebView2): menos ventanas congeladas o vacías.",
+          "Maximizar / restaurar la ventana de ajustes se mantiene sincronizado con los botones de título.",
+          "Linux: clic derecho en el icono de bandeja abre solo el menú y ya no alterna el panel."
+        ],
+        "fr": [
+          "Windows : récupération plus propre si le navigateur intégré (WebView2) échoue — moins de fenêtres figées ou vides.",
+          "Maximiser / restaurer la fenêtre Réglages reste synchronisé avec les boutons de titre.",
+          "Linux : un clic droit sur l’icône de barre système ouvre uniquement le menu, sans basculer le panneau."
+        ],
+        "de": [
+          "Windows: sauberere Wiederherstellung, wenn der eingebettete Browser (WebView2) ausfällt — weniger eingefrorene oder leere Fenster.",
+          "Maximieren / Wiederherstellen des Einstellungsfensters bleibt mit den Titelleisten-Buttons synchron.",
+          "Linux: Rechtsklick auf das Tray-Icon öffnet nur das Menü und schaltet das Panel nicht mehr mit um."
+        ],
+        "pt": [
+          "Windows: recuperação mais limpa se o browser incorporado (WebView2) falhar — menos janelas congeladas ou vazias.",
+          "Maximizar / restaurar a janela de definições permanece sincronizado com os botões da barra de título.",
+          "Linux: o clique direito no ícone da bandeja abre só o menu e já não alterna o painel."
+        ],
+        "it": [
+          "Windows: ripristino più pulito se il browser incorporato (WebView2) fallisce — meno finestre bloccate o vuote.",
+          "Massimizza / ripristina della finestra impostazioni resta sincronizzato con i pulsanti del titolo.",
+          "Linux: il clic destro sull’icona nella tray apre solo il menu e non alterna più il pannello."
+        ],
+        "nl": [
+          "Windows: schoner herstel als de ingebedde browser (WebView2) faalt — minder bevroren of lege vensters.",
+          "Maximaliseren / herstellen van het instellingenvenster blijft synchroon met de titelbalkknoppen.",
+          "Linux: rechtsklikken op het tray-pictogram opent alleen het menu en schakelt het paneel niet meer mee."
+        ],
+        "pl": [
+          "Windows: czystsze odzyskiwanie, gdy wbudowana przeglądarka (WebView2) zawiedzie — mniej zamrożonych lub pustych okien.",
+          "Maksymalizacja / przywracanie okna ustawień pozostaje zsynchronizowana z przyciskami paska tytułu.",
+          "Linux: prawy przycisk na ikonie zasobnika otwiera tylko menu i nie przełącza już panelu."
+        ],
+        "ro": [
+          "Windows: recuperare mai curată dacă browserul încorporat (WebView2) eșuează — mai puține ferestre înghețate sau goale.",
+          "Maximizarea / restaurarea ferestrei de setări rămâne sincronizată cu butoanele barei de titlu.",
+          "Linux: clic dreapta pe pictograma din tray deschide doar meniul și nu mai comută și panoul."
+        ]
+      }
+    },
+    {
+      "version": "1.1.3",
+      "date": "2026-09-20",
+      "highlights": {
+        "en": [
+          "Appearance: follow system, or lock light / dark (settings + panel).",
+          "Settings window chrome: frameless caption buttons on Windows/Linux; transparent title bar on macOS.",
+          "History content preview no longer covers the list; when space is tight it stacks above or below the panel; long text height is measured correctly.",
+          "Enqueue toast stays in a screen corner (macOS top-right, Windows bottom-right) and flattens multi-line clipboard text to one line.",
+          "Dragging the panel or queue items no longer flashes a text caret; queue drag handle is more reliable.",
+          "About settings: open the product website in one click."
+        ],
+        "zh": [
+          "外观：可跟随系统，或固定浅色 / 深色（设置与主面板同步）。",
+          "设置窗口：Windows/Linux 无边框自绘标题按钮；macOS 透明标题栏与内容一体。",
+          "历史内容预览不再盖住列表；侧边空间不足时改为贴在面板上方或下方；长文本高度测量更准、少截断。",
+          "入队提示固定在屏幕角落（macOS 右上、Windows 右下），多行剪贴板内容压成单行显示。",
+          "拖动面板或队列条目时不再闪出文本光标；队列拖拽手柄更稳。",
+          "关于页可一键打开产品官网。"
+        ],
+        "es": [
+          "Apariencia: seguir el sistema o fijar claro / oscuro (ajustes y panel).",
+          "Ventana de ajustes: botones de título sin marco en Windows/Linux; barra de título transparente en macOS.",
+          "La vista previa del historial ya no tapa la lista; si falta espacio lateral, se muestra encima o debajo del panel; la altura del texto largo se mide con más precisión.",
+          "El aviso de encolado permanece en una esquina (macOS arriba a la derecha, Windows abajo a la derecha) y aplana el texto multilínea del portapapeles en una sola línea.",
+          "Al arrastrar el panel o elementos de la cola ya no parpadea el cursor de texto; el asa de arrastre de la cola es más fiable.",
+          "Ajustes Acerca de: abrir la web del producto con un clic."
+        ],
+        "fr": [
+          "Apparence : suivre le système ou verrouiller clair / sombre (réglages et panneau).",
+          "Fenêtre Réglages : boutons de titre sans cadre sous Windows/Linux ; barre de titre transparente sous macOS.",
+          "L’aperçu de l’historique ne recouvre plus la liste ; manque d’espace latéral, il s’affiche au-dessus ou en dessous du panneau ; hauteur du texte long mieux mesurée.",
+          "La notification d’ajout à la file reste dans un coin (macOS en haut à droite, Windows en bas à droite) et aplatit le texte multiligne du presse-papiers sur une ligne.",
+          "Le glisser du panneau ou des éléments de la file ne fait plus clignoter le curseur texte ; la poignée de glisser de la file est plus fiable.",
+          "Réglages À propos : ouvrir le site produit en un clic."
+        ],
+        "de": [
+          "Erscheinungsbild: System folgen oder Hell / Dunkel festlegen (Einstellungen und Panel).",
+          "Einstellungsfenster: rahmenlose Titelleisten-Buttons unter Windows/Linux; transparente Titelleiste unter macOS.",
+          "Verlaufsvorschau überdeckt die Liste nicht mehr; bei wenig Platz seitlich ober- oder unterhalb des Panels; Höhe langer Texte wird genauer gemessen.",
+          "Einqueue-Hinweis bleibt in einer Bildschirmecke (macOS oben rechts, Windows unten rechts) und fasst mehrzeiligen Zwischenablage-Text in einer Zeile zusammen.",
+          "Beim Ziehen von Panel oder Warteschlangen-Einträgen blinkt kein Textcursor mehr; Ziehen-Griff der Warteschlange ist zuverlässiger.",
+          "Einstellungen Über: Produktwebsite mit einem Klick öffnen."
+        ],
+        "pt": [
+          "Aparência: seguir o sistema ou fixar claro / escuro (definições e painel).",
+          "Janela de definições: botões de título sem moldura no Windows/Linux; barra de título transparente no macOS.",
+          "A pré-visualização do histórico já não cobre a lista; sem espaço lateral, aparece acima ou abaixo do painel; altura de texto longo medida com mais precisão.",
+          "O aviso de enfileirar fica num canto do ecrã (macOS canto superior direito, Windows inferior direito) e compacta texto multilinha da área de transferência numa linha.",
+          "Arrastar o painel ou itens da fila já não pisca o cursor de texto; alça de arrastar da fila mais fiável.",
+          "Definições Sobre: abrir o site do produto com um clique."
+        ],
+        "it": [
+          "Aspetto: seguire il sistema o bloccare chiaro / scuro (impostazioni e pannello).",
+          "Finestra impostazioni: pulsanti titolo senza cornice su Windows/Linux; barra del titolo trasparente su macOS.",
+          "L’anteprima della cronologia non copre più l’elenco; spazio laterale insufficiente, si posiziona sopra o sotto il pannello; altezza del testo lungo misurata correttamente.",
+          "Il toast di accodamento resta in un angolo (macOS in alto a destra, Windows in basso a destra) e appiattisce il testo multilinea negli appunti su una riga.",
+          "Trascinare il pannello o gli elementi in coda non fa più lampeggiare il cursore di testo; maniglia trascina più affidabile.",
+          "Impostazioni Informazioni: aprire il sito del prodotto con un clic."
+        ],
+        "nl": [
+          "Uiterlijk: systeem volgen of licht / donker vastzetten (instellingen en paneel).",
+          "Instellingenvenster: kaderloze titelknopen op Windows/Linux; transparante titelbalk op macOS.",
+          "Historievoorbeeld bedekt de lijst niet meer; weinig ruimte naast het paneel, dan erboven of eronder; hoogte van lange tekst correct gemeten.",
+          "Enqueue-toast blijft in een schermhoek (macOS rechtsboven, Windows rechtsonder) en maakt meerregelig klembordtekst één regel.",
+          "Slepen van paneel of wachtrij-items laat geen tekstcursor meer flitsen; sleephandvat van wachtrij betrouwbaarder.",
+          "Instellingen Over: productwebsite met één klik openen."
+        ],
+        "pl": [
+          "Wygląd: zgodnie z systemem lub stały jasny / ciemny (ustawienia i panel).",
+          "Okno ustawień: bezramkowe przyciski paska tytułu w Windows/Linux; przezroczysty pasek tytułu w macOS.",
+          "Podgląd historii nie zasłania już listy; przy małej przestrzeni z boku nad lub pod panelem; wysokość długiego tekstu mierzona poprawnie.",
+          "Toast kolejkowania zostaje w rogu ekranu (macOS prawy górny, Windows prawy dolny) i spłaszcza wielowierszowy tekst schowka do jednej linii.",
+          "Przeciąganie panelu lub elementów kolejki nie miga już kursorem tekstowym; uchwyt przeciągania kolejki bardziej niezawodny.",
+          "Ustawienia O aplikacji: otwórz stronę produktu jednym kliknięciem."
+        ],
+        "ro": [
+          "Aspect: urmează sistemul sau blochează luminos / întunecat (setări și panou).",
+          "Fereastra setări: butoane titlu fără cadru pe Windows/Linux; bară de titlu transparentă pe macOS.",
+          "Previzualizarea istoricului nu mai acoperă lista; lipsă de spațiu lateral, se afișează deasupra sau sub panou; înălțimea textului lung măsurată corect.",
+          "Toast-ul de încoadă rămâne într-un colț al ecranului (macOS dreapta sus, Windows dreapta jos) și aplatizează textul multilinie din clipboard pe o linie.",
+          "Tragerea panoului sau a elementelor din coadă nu mai face să clipească cursorul de text; mânerul de tragere al cozii mai fiabil.",
+          "Setări Despre: deschide site-ul produsului dintr-un clic."
+        ]
+      }
+    },
+    {
+      "version": "1.1.2",
+      "date": "2026-08-29",
+      "highlights": {
+        "en": [
+          "New shortcuts: paste as plain text (⌘⇧V / Ctrl+Shift+V).",
+          "Paste the previous queue item again (⌥⇧V on Mac / Ctrl+Shift+B on Windows; avoids Finder’s ⌘⌥V).",
+          "Queue footer shows the next-paste shortcut; history times use a clear timeline (HH:mm / MM-DD).",
+          "“Pin window” is now “Keep front”; favorites say “Add to favorites”.",
+          "Login stays signed in through brief network errors; the sign-in dialog no longer vanishes with the panel.",
+          "New app icon; macOS menu-bar icon follows light/dark; color tray on Windows/Linux.",
+          "Clearer panel, empty states, settings, and sign-in UI; history import capped at 20 MiB."
+        ],
+        "zh": [
+          "新增快捷键：纯文本粘贴（⌘⇧V / Ctrl+Shift+V）。",
+          "可再次粘贴上一项队列内容（Mac ⌥⇧V / Windows Ctrl+Shift+B，避开 Finder 的 ⌘⌥V）。",
+          "队列底部显示「贴下一项」提示；历史时间改为清晰时间线（HH:mm / MM-DD）。",
+          "窗口「钉住」改为「保持前置」；常用「钉住」改为「加入常用」。",
+          "网络短暂异常时尽量保持登录；登录框不再随面板失焦消失。",
+          "更新应用图标；macOS 菜单栏图标随深浅色变化；Windows/Linux 使用彩色托盘。",
+          "面板、空状态、设置与登录界面更清晰；历史导入上限 20 MiB。"
+        ],
+        "es": [
+          "Nuevos atajos: pegar como texto plano (⌘⇧V / Ctrl+Shift+V).",
+          "Vuelve a pegar el elemento anterior de la cola (⌥⇧V en Mac / Ctrl+Shift+B en Windows; evita el ⌘⌥V del Finder).",
+          "El pie de la cola muestra el atajo de pegar siguiente; las horas del historial usan una línea de tiempo clara (HH:mm / MM-DD).",
+          "«Fijar ventana» pasa a «Mantener al frente»; en favoritos, «Añadir a favoritos».",
+          "La sesión se mantiene ante errores de red breves; el diálogo de inicio de sesión ya no desaparece con el panel.",
+          "Nuevo icono de la app; icono de barra de menú en macOS según claro/oscuro; bandeja a color en Windows/Linux.",
+          "Panel, estados vacíos, ajustes e inicio de sesión más claros; importación del historial limitada a 20 MiB."
+        ],
+        "fr": [
+          "Nouveaux raccourcis : coller en texte brut (⌘⇧V / Ctrl+Shift+V).",
+          "Recoller l’élément précédent de la file (⌥⇧V sur Mac / Ctrl+Shift+B sur Windows ; évite le ⌘⌥V du Finder).",
+          "Le pied de la file affiche le raccourci « coller suivant » ; l’historique utilise une chronologie claire (HH:mm / MM-DD).",
+          "« Épingler la fenêtre » devient « Garder au premier plan » ; les favoris : « Ajouter aux favoris ».",
+          "La connexion reste active lors de courtes coupures réseau ; la boîte de connexion ne disparaît plus avec le panneau.",
+          "Nouvelle icône d’app ; icône barre de menus macOS clair/sombre ; zone de notification couleur sous Windows/Linux.",
+          "Panneau, états vides, réglages et connexion plus clairs ; import de l’historique plafonné à 20 Mio."
+        ],
+        "de": [
+          "Neue Tastenkürzel: als Klartext einfügen (⌘⇧V / Ctrl+Shift+V).",
+          "Vorheriges Warteschlangen-Element erneut einfügen (⌥⇧V auf dem Mac / Ctrl+Shift+B unter Windows; umgeht Finders ⌘⌥V).",
+          "Fußzeile der Warteschlange zeigt das Kürzel für „nächstes Einfügen“; Verlaufszeiten als klare Timeline (HH:mm / MM-DD).",
+          "„Fenster anheften“ heißt jetzt „Im Vordergrund halten“; Favoriten: „Zu Favoriten hinzufügen“.",
+          "Anmeldung bleibt bei kurzen Netzwerkfehlern erhalten; Anmeldedialog verschwindet nicht mehr mit dem Panel.",
+          "Neues App-Symbol; macOS-Menüleisten-Symbol folgt Hell/Dunkel; farbiges Tray unter Windows/Linux.",
+          "Klareres Panel, Leerzustände, Einstellungen und Anmeldung; Verlauf-Import auf 20 MiB begrenzt."
+        ],
+        "pt": [
+          "Novos atalhos: colar como texto simples (⌘⇧V / Ctrl+Shift+V).",
+          "Colar de novo o item anterior da fila (⌥⇧V no Mac / Ctrl+Shift+B no Windows; evita o ⌘⌥V do Finder).",
+          "Rodapé da fila mostra o atalho para colar o seguinte; horas do histórico com linha temporal clara (HH:mm / MM-DD).",
+          "«Fixar janela» passa a «Manter à frente»; favoritos: «Adicionar aos favoritos».",
+          "A sessão mantém-se com erros de rede breves; a caixa de início de sessão já não desaparece com o painel.",
+          "Novo ícone da app; ícone na barra de menus no macOS conforme claro/escuro; bandeja a cores no Windows/Linux.",
+          "Painel, estados vazios, definições e início de sessão mais claros; importação do histórico limitada a 20 MiB."
+        ],
+        "it": [
+          "Nuove scorciatoie: incolla come testo semplice (⌘⇧V / Ctrl+Shift+V).",
+          "Incolla di nuovo l’elemento precedente in coda (⌥⇧V su Mac / Ctrl+Shift+B su Windows; evita ⌘⌥V del Finder).",
+          "Il piè di pagina della coda mostra la scorciatoia per incollare il successivo; orari cronologia con timeline chiara (HH:mm / MM-DD).",
+          "«Fissa finestra» diventa «Tieni in primo piano»; preferiti: «Aggiungi ai preferiti».",
+          "L’accesso resta attivo con brevi errori di rete; la finestra di accesso non scompare più con il pannello.",
+          "Nuova icona app; icona barra menu macOS chiaro/scuro; area notifiche a colori su Windows/Linux.",
+          "Pannello, stati vuoti, impostazioni e accesso più chiari; import cronologia limitato a 20 MiB."
+        ],
+        "nl": [
+          "Nieuwe sneltoetsen: plakken als platte tekst (⌘⇧V / Ctrl+Shift+V).",
+          "Plak het vorige wachtrij-item opnieuw (⌥⇧V op Mac / Ctrl+Shift+B op Windows; vermijdt Finders ⌘⌥V).",
+          "Voettekst wachtrij toont sneltoets voor volgende plak; tijden in geschiedenis als duidelijke tijdlijn (HH:mm / MM-DD).",
+          "«Venster vastpinnen» heet nu «Vooraan houden»; favorieten: «Toevoegen aan favorieten».",
+          "Inloggen blijft actief bij korte netwerkfouten; inlogvenster verdwijnt niet meer met het paneel.",
+          "Nieuw app-pictogram; macOS-menubalkpictogram volgt licht/donker; gekleurde tray op Windows/Linux.",
+          "Duidelijker paneel, lege staten, instellingen en inlog-UI; geschiedenis-import max. 20 MiB."
+        ],
+        "pl": [
+          "Nowe skróty: wklej jako zwykły tekst (⌘⇧V / Ctrl+Shift+V).",
+          "Wklej ponownie poprzedni element kolejki (⌥⇧V na Macu / Ctrl+Shift+B w Windows; omija ⌘⌥V Findera).",
+          "Stopka kolejki pokazuje skrót wklejania następnego; czasy historii w czytelnej osi (HH:mm / MM-DD).",
+          "«Przypnij okno» to teraz «Trzymaj na wierzchu»; ulubione: «Dodaj do ulubionych».",
+          "Logowanie utrzymuje się przy krótkich błędach sieci; okno logowania nie znika już z panelem.",
+          "Nowa ikona aplikacji; ikona paska menu macOS jasna/ciemna; kolorowa ikona w zasobniku w Windows/Linux.",
+          "Czytelniejszy panel, puste stany, ustawienia i logowanie; import historii ograniczony do 20 MiB."
+        ],
+        "ro": [
+          "Scurtături noi: lipește ca text simplu (⌘⇧V / Ctrl+Shift+V).",
+          "Lipește din nou elementul anterior din coadă (⌥⇧V pe Mac / Ctrl+Shift+B pe Windows; evită ⌘⌥V din Finder).",
+          "Subsolul cozii arată scurtătura pentru următoarea lipire; orele din istoric folosesc o cronologie clară (HH:mm / MM-DD).",
+          "«Fixează fereastra» devine «Păstrează în față»; favorite: «Adaugă la favorite».",
+          "Autentificarea rămâne activă la erori scurte de rețea; dialogul de conectare nu mai dispare odată cu panoul.",
+          "Iconiță nouă; iconița din bara de meniu macOS urmează luminos/întunecat; tray colorat pe Windows/Linux.",
+          "Panou, stări goale, setări și autentificare mai clare; import istoric limitat la 20 MiB."
+        ]
+      }
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-08-24",
+      "highlights": {
+        "en": [
+          "Site download area now shows version and last updated date.",
+          "Paste queue and history search performance tweaks."
+        ],
+        "zh": [
+          "官网下载区展示版本号与更新日期。",
+          "粘贴队列与历史搜索性能优化。"
+        ],
+        "es": [
+          "La zona de descarga del sitio muestra versión y fecha de última actualización.",
+          "Mejoras de rendimiento en la cola de pegado y la búsqueda del historial."
+        ],
+        "fr": [
+          "La zone de téléchargement du site affiche la version et la date de dernière mise à jour.",
+          "Optimisations des performances de la file de collage et de la recherche dans l’historique."
+        ],
+        "de": [
+          "Der Download-Bereich der Website zeigt Version und Datum der letzten Aktualisierung.",
+          "Leistungsverbesserungen bei Einfügewarteschlange und Verlaufssuche."
+        ],
+        "pt": [
+          "A secção de descarga do site mostra a versão e a data da última atualização.",
+          "Melhorias de desempenho na fila de colagem e na pesquisa do histórico."
+        ],
+        "it": [
+          "L’area download del sito mostra versione e data dell’ultimo aggiornamento.",
+          "Miglioramenti alle prestazioni della coda di incollaggio e della ricerca nella cronologia."
+        ],
+        "nl": [
+          "Het downloadgedeelte op de site toont versie en datum van laatste update.",
+          "Prestatieverbeteringen voor plakwachtrij en zoeken in geschiedenis."
+        ],
+        "pl": [
+          "Sekcja pobierania na stronie pokazuje wersję i datę ostatniej aktualizacji.",
+          "Usprawnienia wydajności kolejki wklejania i wyszukiwania w historii."
+        ],
+        "ro": [
+          "Zona de descărcare de pe site arată versiunea și data ultimei actualizări.",
+          "Îmbunătățiri de performanță pentru coada de lipire și căutarea în istoric."
+        ]
+      }
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-07-15",
+      "highlights": {
+        "en": [
+          "Paste queue with FIFO/LIFO and drag reorder.",
+          "Favorites sorted by use count; FTS5 history search."
+        ],
+        "zh": [
+          "粘贴队列支持 FIFO/LIFO 与拖拽排序。",
+          "常用项按使用次数排序；历史记录 FTS5 全文搜索。"
+        ],
+        "es": [
+          "Cola de pegado con FIFO/LIFO y reordenación por arrastre.",
+          "Favoritos ordenados por uso; búsqueda FTS5 en el historial."
+        ],
+        "fr": [
+          "File de collage FIFO/LIFO avec réordonnancement par glisser-déposer.",
+          "Favoris triés par fréquence d’usage ; recherche FTS5 dans l’historique."
+        ],
+        "de": [
+          "Einfügewarteschlange mit FIFO/LIFO und Sortieren per Drag-and-drop.",
+          "Favoriten nach Nutzungshäufigkeit sortiert; FTS5-Volltextsuche im Verlauf."
+        ],
+        "pt": [
+          "Fila de colagem com FIFO/LIFO e reordenação por arrastar.",
+          "Favoritos ordenados por uso; pesquisa FTS5 no histórico."
+        ],
+        "it": [
+          "Coda di incollaggio con FIFO/LIFO e riordino trascinando.",
+          "Preferiti ordinati per utilizzo; ricerca FTS5 nella cronologia."
+        ],
+        "nl": [
+          "Plakwachtrij met FIFO/LIFO en herschikken via slepen.",
+          "Favorieten gesorteerd op gebruik; FTS5-zoeken in geschiedenis."
+        ],
+        "pl": [
+          "Kolejka wklejania z FIFO/LIFO i zmianą kolejności przez przeciąganie.",
+          "Ulubione sortowane według użycia; wyszukiwanie FTS5 w historii."
+        ],
+        "ro": [
+          "Coadă de lipire cu FIFO/LIFO și reordonare prin tragere.",
+          "Favorite sortate după utilizare; căutare FTS5 în istoric."
+        ]
+      }
+    }
+  ]
+}

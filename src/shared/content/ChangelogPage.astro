@@ -1,0 +1,242 @@
+---
+import type { ChangelogEntry } from './types';
+import { contentLangFor } from './paths';
+import type { Locale } from '../../vloamclip/i18n/config';
+
+export type ChangelogLabels = {
+  backHome: string;
+  downloadMac: string;
+  downloadWin: string;
+  currentVersion: string;
+  released: string;
+};
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lead: string;
+  entries: ChangelogEntry[];
+  lang: string;
+  homeHref: string;
+  labels: ChangelogLabels;
+  siteName: string;
+  downloadMac: string;
+  downloadWin: string;
+}
+
+const {
+  heading,
+  lead,
+  entries,
+  lang,
+  homeHref,
+  labels,
+  siteName,
+  downloadMac,
+  downloadWin,
+} = Astro.props;
+const contentLang = contentLangFor(lang as Locale);
+---
+
+<main class="changelog-page">
+  <div class="changelog-page__inner">
+    <h1>{heading}</h1>
+    <p class="changelog-page__lead">{lead}</p>
+
+    <ol class="changelog-page__list">
+      {
+        entries.map((entry) => (
+          <li class="changelog-page__item">
+            <header>
+              <h2>
+                v{entry.version}
+                <span>{labels.released} {entry.date}</span>
+              </h2>
+            </header>
+            <ul>
+              {(entry.highlights[contentLang] ?? entry.highlights.en).map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+
+    <footer class="changelog-page__foot">
+      <p>{siteName}</p>
+      <div class="changelog-page__cta">
+        <a class="btn" data-download="mac" href={downloadMac} rel="noopener noreferrer">
+          {labels.downloadMac}
+        </a>
+        <a class="btn btn--ghost" data-download="win" href={downloadWin} rel="noopener noreferrer">
+          {labels.downloadWin}
+        </a>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<style>
+  .changelog-page {
+    padding: clamp(2rem, 6vw, 4rem) 0 4rem;
+    background: var(--bg, #f3f5f8);
+    color: var(--ink, #1c2430);
+    min-height: 100vh;
+  }
+
+  .changelog-page__inner {
+    width: 100%;
+    max-width: var(--shell, 70rem);
+    margin: 0 auto;
+    padding-inline: var(--gutter, 1.5rem);
+  }
+
+  .changelog-page__home {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--muted, #5c6a7c);
+    text-decoration: none;
+  }
+
+  .changelog-page__home:hover {
+    color: var(--accent, #3d6eb5);
+  }
+
+  .changelog-page h1 {
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+  }
+
+  .changelog-page__lead {
+    color: var(--muted, #5c6a7c);
+    line-height: 1.55;
+    max-width: 48rem;
+    margin-bottom: 2rem;
+  }
+
+  .changelog-page__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .changelog-page__item {
+    border: 1px solid var(--line, #e4ebe6);
+    border-radius: var(--radius, 12px);
+    background: var(--bg-elevated, #fff);
+    padding: 1.25rem 1.35rem;
+  }
+
+  .changelog-page__item:first-child {
+    grid-column: 1 / -1;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border-color: color-mix(in srgb, var(--accent, #3d6eb5) 28%, var(--line, #e4ebe6));
+  }
+
+  .changelog-page__item h2 {
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .changelog-page__item h2 span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--faint, #8794a6);
+  }
+
+  .changelog-page__item ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--muted, #5c6a7c);
+    line-height: 1.55;
+  }
+
+  .changelog-page__item li + li {
+    margin-top: 0.35rem;
+  }
+
+  .changelog-page__foot {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line, #e4ebe6);
+  }
+
+  .changelog-page__foot p {
+    margin-bottom: 1rem;
+    font-weight: 650;
+  }
+
+  .changelog-page__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .changelog-page .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.1rem;
+    border-radius: var(--radius-sm, 8px);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--accent, #3d6eb5);
+    color: #fff;
+    border: 1px solid transparent;
+  }
+
+  .changelog-page .btn--ghost {
+    background: transparent;
+    color: var(--ink, #1c2430);
+    border-color: var(--line, #e4ebe6);
+  }
+
+  @media (max-width: 44rem) {
+    .changelog-page__list {
+      grid-template-columns: 1fr;
+    }
+
+    .changelog-page__item:first-child {
+      grid-column: auto;
+    }
+  }
+</style>
+
+<script>
+  async function applySiteConfig() {
+    try {
+      const res = await fetch('/site.config.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const cfg = await res.json();
+      const downloads = cfg.downloads;
+      if (downloads && typeof downloads === 'object') {
+        if (typeof downloads.mac === 'string' && downloads.mac) {
+          document.querySelectorAll('[data-download="mac"]').forEach((el) => {
+            el.setAttribute('href', downloads.mac);
+          });
+        }
+        if (typeof downloads.win === 'string' && downloads.win) {
+          document.querySelectorAll('[data-download="win"]').forEach((el) => {
+            el.setAttribute('href', downloads.win);
+          });
+        }
+      }
+    } catch {
+      /* keep build-time fallbacks */
+    }
+  }
+  applySiteConfig();
+</script>

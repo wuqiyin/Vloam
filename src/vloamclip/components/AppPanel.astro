@@ -1,0 +1,593 @@
+---
+import { getLang, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  variant?: 'history' | 'queue' | 'frequent';
+  lang?: Lang;
+  size?: 'default' | 'hero';
+  /** When set on queue variant, marks this 0-based item as Next (for shot frames). */
+  queueStep?: number;
+}
+
+const { variant = 'history', lang: langProp, size = 'default', queueStep } = Astro.props;
+const lang = langProp ?? getLang(Astro.currentLocale);
+const p = useTranslations(lang).panel;
+
+const history =
+  lang === 'zh'
+    ? [
+        { text: 'wails3 task darwin:package:universal', meta: '21:48', selected: true },
+        { text: 'https://docs.example.com/deploy', meta: '21:46', selected: false },
+        { text: '请将发票寄至财务部，备注 FC-2407', meta: '21:40', selected: false, pin: true },
+        { text: 'ssh root@10.0.0.18 -p 2222', meta: '20:12', selected: false },
+        { text: '{ "status": "ok", "clips": 128 }', meta: '08-28', selected: false },
+        { text: 'SELECT id, email FROM users WHERE active = 1', meta: '08-28', selected: false },
+      ]
+    : [
+        { text: 'wails3 task darwin:package:universal', meta: '21:48', selected: true },
+        { text: 'https://docs.example.com/deploy', meta: '21:46', selected: false },
+        { text: 'Please send the invoice to finance, ref FC-2407', meta: '21:40', selected: false, pin: true },
+        { text: 'ssh root@10.0.0.18 -p 2222', meta: '20:12', selected: false },
+        { text: '{ "status": "ok", "clips": 128 }', meta: '08-28', selected: false },
+        { text: 'SELECT id, email FROM users WHERE active = 1', meta: '08-28', selected: false },
+      ];
+
+const frequent =
+  lang === 'zh'
+    ? [
+        { text: '您好，您的工单已受理，预计 2 小时内回复。', selected: true },
+        { text: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI…', selected: false },
+        { text: '发票抬头：杭州某某科技有限公司', selected: false },
+        { text: '会议纪要模板（复制后填写）', selected: false },
+        { text: 'npm run build && npm run preview', selected: false },
+      ]
+    : [
+        { text: 'Thanks—your ticket is received. We’ll reply within 2 hours.', selected: true },
+        { text: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI…', selected: false },
+        { text: 'Invoice title: Acme Technology Co., Ltd.', selected: false },
+        { text: 'Meeting notes template (fill after paste)', selected: false },
+        { text: 'npm run build && npm run preview', selected: false },
+      ];
+
+const queueBase =
+  lang === 'zh'
+    ? [
+        { i: 1, text: 'API URL · /v1/orders' },
+        { i: 2, text: 'Token · Bearer eyJ…' },
+        { i: 3, text: 'JSON · { "id": 8842 }' },
+        { i: 4, text: 'SQL · SELECT * …8842' },
+      ]
+    : [
+        { i: 1, text: 'API URL · /v1/orders' },
+        { i: 2, text: 'Token · Bearer eyJ…' },
+        { i: 3, text: 'JSON · { "id": 8842 }' },
+        { i: 4, text: 'SQL · SELECT * …8842' },
+      ];
+
+const activeStep =
+  variant === 'queue' && typeof queueStep === 'number'
+    ? Math.min(Math.max(0, queueStep), queueBase.length - 1)
+    : 0;
+
+const queue = queueBase.map((row, idx) => ({
+  ...row,
+  next: idx === activeStep,
+  selected: idx === activeStep,
+}));
+
+const pasteKey = '⌘V';
+---
+
+<div class="fc" data-variant={variant} data-size={size} aria-hidden="true">
+  <div class="fc__drag"></div>
+
+  <header class="fc__header">
+    <span class="fc__mark" title="VloamClip">
+      <span class="fc__slip fc__slip--back"></span>
+      <span class="fc__slip fc__slip--mid"></span>
+      <span class="fc__slip fc__slip--front"></span>
+    </span>
+    <div class="fc__search">
+      <svg class="fc__search-ico" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path
+          d="M20 20l-3.5-3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"></path>
+      </svg>
+      <span>{p.search}</span>
+    </div>
+    <span class="fc__pin" title={p.pin}>
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"></path>
+      </svg>
+    </span>
+  </header>
+
+  <nav class="fc__tabs">
+    <span class:list={['fc__tab', variant === 'history' && 'is-on']}>
+      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"
+        ><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path
+          d="M12 7v5l3 2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"></path></svg
+      >
+      {p.history}
+    </span>
+    <span class:list={['fc__tab', variant === 'frequent' && 'is-on']}>
+      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"
+        ><path
+          fill="currentColor"
+          d="M12 17.3l-5.4 3 1.4-6L3.5 9.8l6.1-.5L12 3.5l2.4 5.8 6.1.5-4.5 4.5 1.4 6z"></path></svg
+      >
+      {p.frequent}
+    </span>
+    <span class:list={['fc__tab', variant === 'queue' && 'is-on']}>
+      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"
+        ><path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg
+      >
+      {p.queue}
+      {variant === 'queue' && <span class="fc__live"></span>}
+      {variant === 'queue' && <span class="fc__badge">{queue.length}</span>}
+    </span>
+  </nav>
+
+  {
+    variant === 'history' && (
+      <ul class="fc__list">
+        {history.map((row, i) => (
+          <li class:list={['fc__row', row.selected && 'is-sel']}>
+            <span class="fc__idx">{i + 1}</span>
+            <span class="fc__text">{row.text}</span>
+            <span class="fc__meta">
+              {row.pin && <span class="fc__tag fc__tag--pin">{p.favorite}</span>}
+              <span class="fc__time">{row.meta}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    variant === 'frequent' && (
+      <ul class="fc__list">
+        {frequent.map((row) => (
+          <li class:list={['fc__row', row.selected && 'is-sel']}>
+            <span class="fc__text">{row.text}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    variant === 'queue' && (
+      <>
+        <ul class="fc__list fc__list--queue">
+          {queue.map((row) => (
+            <li class:list={['fc__row', row.selected && 'is-sel', row.next && 'is-next']}>
+              <span class="fc__idx">{row.i}</span>
+              <span class="fc__text">{row.text}</span>
+              <span class="fc__meta">
+                <span class:list={['fc__tag', 'fc__tag--next', !row.next && 'is-ghost']}>{p.next}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <footer class="fc__qfoot">
+          <div class="fc__qinfo">
+            <span class="fc__qcount">{queue.length}</span>
+            <span class="fc__qlabel">{p.queued}</span>
+            <span class="fc__qnext">{p.pasteNext.replace('{key}', pasteKey)}</span>
+          </div>
+          <span class="fc__qexit">{p.exitQueue}</span>
+        </footer>
+      </>
+    )
+  }
+</div>
+
+<style>
+  .fc {
+    --fc-surface: #fff;
+    --fc-text: hsl(220 10% 14%);
+    --fc-muted: hsl(220 6% 42%);
+    --fc-faint: hsl(240 3% 68%);
+    --fc-border: hsl(210 10% 88%);
+    --fc-muted-bg: hsl(210 10% 93%);
+    --fc-brand: #3d8b66;
+    --fc-brand-deep: hsl(148 40% 28%);
+    --fc-soft: hsl(148 33% 95%);
+    --fc-pin: hsl(43 88% 38%);
+    --fc-pin-bg: hsl(43 55% 95%);
+    --fc-font-index: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+    text-align: left;
+    width: min(100%, 392px);
+    background: var(--fc-surface);
+    border-radius: 16px;
+    padding: 0 12px 10px;
+    box-shadow:
+      inset 0 0 0 1px var(--fc-border),
+      0 10px 28px rgba(15, 23, 42, 0.08),
+      0 2px 8px rgba(15, 23, 42, 0.04);
+    color: var(--fc-text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .fc__drag {
+    height: 10px;
+    margin: 0 -4px;
+  }
+
+  .fc__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--fc-border);
+  }
+
+  .fc__mark {
+    position: relative;
+    flex-shrink: 0;
+    display: block;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--fc-surface);
+    border: 1px solid var(--fc-border);
+    overflow: hidden;
+  }
+
+  .fc__slip {
+    position: absolute;
+    border-radius: 2px;
+    background: var(--fc-surface);
+    border: 1px solid var(--fc-border);
+  }
+
+  .fc__slip--back {
+    top: 18%;
+    right: 18%;
+    bottom: 28%;
+    left: 28%;
+    background: var(--fc-muted-bg);
+  }
+
+  .fc__slip--mid {
+    top: 24%;
+    right: 22%;
+    bottom: 22%;
+    left: 24%;
+  }
+
+  .fc__slip--front {
+    top: 30%;
+    right: 26%;
+    bottom: 16%;
+    left: 20%;
+    border-color: hsl(148 39% 39% / 0.4);
+    box-shadow: inset 2px 0 0 var(--fc-brand);
+  }
+
+  .fc__search {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px 0 30px;
+    border-radius: 9px;
+    border: none;
+    background: var(--fc-muted-bg);
+    font-size: 12.5px;
+    color: var(--fc-faint);
+    text-align: left;
+  }
+
+  .fc__search-ico {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fc-faint);
+  }
+
+  .fc__pin {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--fc-faint);
+  }
+
+  .fc__tabs {
+    display: flex;
+    gap: 4px;
+    padding: 0 0 8px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--fc-border);
+  }
+
+  .fc__tab {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 30px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fc-muted);
+  }
+
+  .fc__tab.is-on {
+    color: var(--fc-brand-deep);
+    background: var(--fc-soft);
+  }
+
+  .fc__live {
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--fc-brand);
+    flex-shrink: 0;
+  }
+
+  .fc__badge {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--fc-muted-bg);
+    color: var(--fc-brand-deep);
+    font-family: var(--fc-font-index);
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 16px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fc__list {
+    list-style: none;
+    margin: 0;
+    padding: 1px 1px 6px;
+  }
+
+  .fc__list--queue .fc__row:not(.is-next) {
+    opacity: 0.55;
+  }
+
+  .fc__list--queue .fc__row {
+    min-height: 40px;
+    padding: 6px 8px 6px 4px;
+  }
+
+  .fc__list--queue .fc__meta {
+    flex-shrink: 0;
+    width: 3.25rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .fc__tag--next.is-ghost {
+    visibility: hidden;
+  }
+
+  .fc__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-height: 30px;
+    margin-bottom: 0;
+    padding: 5px 8px 5px 4px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    text-align: left;
+  }
+
+  .fc__row.is-sel:not(.is-next) {
+    background: hsl(220 10% 14% / 0.07);
+  }
+
+  .fc__row.is-next {
+    min-height: 40px;
+    padding: 6px 8px 6px 4px;
+    opacity: 1;
+    background: var(--fc-soft);
+    box-shadow: inset 0 0 0 1px hsl(148 39% 39% / 0.28);
+  }
+
+  .fc__idx {
+    flex-shrink: 0;
+    box-sizing: content-box;
+    width: 2.4ch;
+    margin-right: 8px;
+    padding-right: 0;
+    border-right: none;
+    font-family: var(--fc-font-index);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--fc-faint);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    letter-spacing: 0.04em;
+  }
+
+  .fc__row.is-next .fc__idx {
+    color: var(--fc-brand-deep);
+    font-weight: 700;
+  }
+
+  .fc__text {
+    flex: 1;
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 450;
+    line-height: 1.3;
+    color: var(--fc-text);
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fc__row.is-next .fc__text {
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.35;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .fc__meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    margin-left: 12px;
+    font-size: 10.5px;
+    line-height: 1.2;
+    color: var(--fc-faint);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .fc__time {
+    display: inline-block;
+    min-width: 4.75ch;
+    font-family: var(--fc-font-index);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-align: right;
+    opacity: 0.85;
+  }
+
+  .fc__tag {
+    display: inline-flex;
+    align-items: center;
+    height: 14px;
+    padding: 0 4px;
+    border-radius: 3px;
+    font-size: 9.5px;
+    font-weight: 600;
+  }
+
+  .fc__tag--pin {
+    color: var(--fc-pin);
+    background: var(--fc-pin-bg);
+  }
+
+  .fc__tag--next {
+    color: #fff;
+    background: var(--fc-brand);
+    height: 16px;
+    padding: 0 6px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+    animation: tap 2.4s var(--ease) infinite;
+  }
+
+  .fc__qfoot {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    margin-top: 6px;
+    padding: 8px 2px 2px;
+    border-top: 1px solid var(--fc-border);
+  }
+
+  .fc__qinfo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+    padding-left: 4px;
+  }
+
+  .fc__qcount {
+    font-family: var(--fc-font-index);
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: var(--fc-brand-deep);
+    line-height: 1;
+  }
+
+  .fc__qlabel {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fc-muted);
+  }
+
+  .fc__qnext {
+    flex-shrink: 0;
+    font-family: var(--fc-font-index);
+    font-size: 11px;
+    font-weight: 650;
+    color: var(--fc-brand-deep);
+    letter-spacing: 0.03em;
+  }
+
+  .fc__qexit {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid var(--fc-border);
+    background: var(--fc-surface);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fc-muted);
+  }
+
+  .fc[data-size='hero'] {
+    width: min(100%, 392px);
+    box-shadow:
+      inset 0 0 0 1px var(--fc-border),
+      0 18px 40px -18px rgba(15, 23, 42, 0.22),
+      0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  /* Hero keeps PasteFlow as the only looping motion. */
+  .fc[data-size='hero'] .fc__tag--next {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fc__tag--next {
+      animation: none !important;
+    }
+  }
+</style>

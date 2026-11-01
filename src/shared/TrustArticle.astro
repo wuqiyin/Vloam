@@ -1,0 +1,176 @@
+---
+import type { TrustPageContent } from './trust-content';
+
+interface Props {
+  page: TrustPageContent;
+  homeHref: string;
+  homeLabel: string;
+  updatedLabel: string;
+  variant?: 'document' | 'about';
+}
+
+const { page, homeHref, homeLabel, updatedLabel, variant = 'document' } = Astro.props;
+
+function renderBody(body: string) {
+  return body.split(/\n\n+/).map((block) => {
+    const lines = block.split('\n');
+    const isList = lines.every((line) => line.trim() === '' || line.trimStart().startsWith('- '));
+    const isTable = lines.some((line) => line.trimStart().startsWith('|'));
+    return { block, isList, isTable, lines };
+  });
+}
+---
+
+<main class="trust" data-variant={variant}>
+  <div class="trust__inner">
+    <a class="trust__home" href={homeHref}>{homeLabel}</a>
+    <h1>{page.heading}</h1>
+    <p class="trust__updated">{updatedLabel} {page.updated}</p>
+    <div class="trust__sections">
+      {
+        page.sections.map((section) => (
+          <section>
+            <h2>{section.heading}</h2>
+            {
+              renderBody(section.body).map(({ block, isList, isTable, lines }) =>
+                isList ? (
+                  <ul>
+                    {lines
+                      .filter((line) => line.trimStart().startsWith('- '))
+                      .map((line) => (
+                        <li>{line.trimStart().replace(/^- /, '')}</li>
+                      ))}
+                  </ul>
+                ) : isTable ? (
+                  <pre class="trust__table">{block}</pre>
+                ) : (
+                  <p class="trust__para">{block}</p>
+                ),
+              )
+            }
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</main>
+
+<style>
+  .trust {
+    padding: clamp(2rem, 6vw, 4rem) var(--gutter, 1.5rem);
+    background: var(--bg, #f3f5f8);
+    color: var(--ink, #1c2430);
+    min-height: 100vh;
+  }
+
+  .trust__inner {
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+
+  .trust[data-variant='about'] .trust__inner {
+    width: 100%;
+    max-width: var(--shell, 70rem);
+    padding-inline: var(--gutter, 1.5rem);
+  }
+
+  .trust[data-variant='about'] {
+    padding-inline: 0;
+  }
+
+  .trust[data-variant='about'] .trust__sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .trust[data-variant='about'] section {
+    padding: 2rem 0;
+    border-top: 1px solid var(--line, #e4ebe6);
+  }
+
+  .trust[data-variant='about'] section + section {
+    margin-top: 0;
+  }
+
+  .trust__home {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-size: 0.9375rem;
+    color: var(--muted, #5c6a7c);
+    text-decoration: none;
+  }
+
+  .trust__home:hover {
+    color: var(--accent, #3d6eb5);
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .trust__updated {
+    margin-bottom: 2rem;
+    font-size: 0.9375rem;
+    color: var(--faint, #8794a6);
+  }
+
+  section + section {
+    margin-top: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  section p,
+  section li {
+    line-height: 1.65;
+    color: var(--muted, #5c6a7c);
+  }
+
+  .trust__para {
+    white-space: pre-line;
+  }
+
+  section p + p,
+  section p + ul,
+  section ul + p,
+  section p + pre,
+  section pre + p {
+    margin-top: 0.75rem;
+  }
+
+  section ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    color: var(--muted, #5c6a7c);
+  }
+
+  section li + li {
+    margin-top: 0.35rem;
+  }
+
+  .trust__table {
+    margin: 0.75rem 0 0;
+    padding: 0.75rem 0.9rem;
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--muted, #5c6a7c);
+    background: color-mix(in srgb, var(--ink, #1c2430) 4%, transparent);
+    border-radius: 0.5rem;
+    white-space: pre;
+  }
+
+  @media (max-width: 44rem) {
+    .trust[data-variant='about'] .trust__sections {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

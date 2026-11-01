@@ -1,0 +1,143 @@
+---
+import { getLang, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+  /** Vertical step rail beside a portrait panel. */
+  layout?: 'row' | 'stack';
+}
+
+const { lang: langProp, layout = 'row' } = Astro.props;
+const lang = langProp ?? getLang(Astro.currentLocale);
+const s = useTranslations(lang).hero.flow;
+---
+
+<p class:list={['paste-flow', layout === 'stack' && 'paste-flow--stack']} aria-hidden="true">
+  <span class="paste-flow__item">
+    <kbd>{s.copyKey}</kbd>
+    <span>{s.copy}</span>
+  </span>
+  <span class="paste-flow__sep" aria-hidden="true"></span>
+  <span class="paste-flow__item paste-flow__item--queue">
+    <span class="paste-flow__mark">{s.queue}</span>
+    <span>{s.queueLabel}</span>
+  </span>
+  <span class="paste-flow__sep" aria-hidden="true"></span>
+  <span class="paste-flow__item">
+    <kbd class="paste-flow__kbd-pulse">{s.pasteKey}</kbd>
+    <span>{s.paste}</span>
+  </span>
+</p>
+
+<style>
+  .paste-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem 0.75rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1.25rem;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .paste-flow__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .paste-flow__item--queue .paste-flow__mark {
+    color: var(--queue);
+  }
+
+  .paste-flow kbd,
+  .paste-flow__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.5rem;
+    padding: 0 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    box-shadow: 0 1px 0 rgba(15, 20, 18, 0.06);
+  }
+
+  .paste-flow__mark {
+    border-color: color-mix(in srgb, var(--queue) 28%, var(--line));
+    background: var(--queue-soft);
+    color: var(--queue);
+    text-transform: none;
+  }
+
+  .paste-flow__kbd-pulse {
+    border-color: color-mix(in srgb, var(--queue) 28%, var(--line));
+    color: var(--queue);
+    animation: paste-kbd 2.8s var(--ease) infinite;
+  }
+
+  .paste-flow__sep {
+    width: 1.25rem;
+    height: 1px;
+    background: color-mix(in srgb, var(--queue) 35%, var(--line));
+    flex-shrink: 0;
+  }
+
+  .paste-flow--stack {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.65rem;
+    margin: 0;
+    font-size: 0.78rem;
+  }
+
+  .paste-flow--stack .paste-flow__sep {
+    width: 1px;
+    height: 0.85rem;
+    margin-left: 0.85rem;
+  }
+
+  @keyframes paste-kbd {
+    0%,
+    72%,
+    100% {
+      transform: translateY(0);
+      box-shadow: 0 1px 0 rgba(15, 20, 18, 0.06);
+    }
+    80% {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .paste-flow:not(.paste-flow--stack) {
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .paste-flow:not(.paste-flow--stack) .paste-flow__sep {
+      width: 1px;
+      height: 0.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .paste-flow__kbd-pulse {
+      animation: none !important;
+    }
+  }
+</style>

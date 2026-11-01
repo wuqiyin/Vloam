@@ -1,0 +1,1208 @@
+---
+import type { ContentPageData } from './types';
+import { ogImagePathFromPagePath } from '../page-paths';
+
+export type ContentPageLabels = {
+  backHome: string;
+  downloadMac: string;
+  downloadWin: string;
+  compareThem: string;
+  compareUs: string;
+  faqTitle: string;
+  relatedTitle: string;
+  switchTitle: string;
+  comparisonDefaultHeading: string;
+  verdictTitle: string;
+  peerTitle: string;
+  midCtaTitle: string;
+  midCtaSub: string;
+  publishedLabel?: string;
+  updatedLabel?: string;
+  readingTimeLabel?: string;
+  contentsTitle?: string;
+  sourcesTitle?: string;
+};
+
+interface Props {
+  page: ContentPageData;
+  homeHref: string;
+  labels: ContentPageLabels;
+  siteName: string;
+  downloadMac: string;
+  downloadWin: string;
+}
+
+const { page, labels, siteName, downloadMac, downloadWin } = Astro.props;
+const isCompare = page.category === 'alternatives';
+const isArticle = page.category === 'guides';
+const isFeature = page.category === 'features';
+const hasArticleMeta = Boolean(page.author || page.publishedDate || page.updatedDate || page.readingMinutes);
+const hasLongArticle = isArticle && page.sections.length >= 4;
+const pathLocale = Astro.url.pathname.match(/^\/([a-z]{2})\//)?.[1];
+const isZh = pathLocale === 'zh';
+const ContentRoot = isArticle ? 'article' : 'div';
+const guidesHref = pathLocale ? `/${pathLocale}/clip/guides/` : '/clip/guides/';
+const articleCover = isArticle ? ogImagePathFromPagePath(Astro.url.pathname) : null;
+const articleLabels = {
+  published: labels.publishedLabel ?? (isZh ? '发布于' : 'Published'),
+  updated: labels.updatedLabel ?? (isZh ? '更新于' : 'Updated'),
+  readingTime: labels.readingTimeLabel ?? (isZh ? '分钟阅读' : 'min read'),
+  sources: labels.sourcesTitle ?? (isZh ? '资料来源' : 'Official sources'),
+};
+const formatDate = (value: string) =>
+  new Intl.DateTimeFormat(isZh ? 'zh-CN' : pathLocale || 'en-US', {
+    year: 'numeric',
+    month: isZh ? 'long' : 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${value}T00:00:00Z`));
+---
+
+<main
+  class="content-page"
+  data-compare={isCompare || undefined}
+  data-article={isArticle || undefined}
+  data-feature={isFeature || undefined}
+  data-long-article={hasLongArticle || undefined}
+>
+  {
+    hasLongArticle && (
+      <div class="content-page__reading-progress" aria-hidden="true">
+        <span />
+      </div>
+    )
+  }
+  <ContentRoot class="content-page__inner">
+    <header class="content-page__header">
+      {
+        isArticle && (
+          <nav class="content-page__breadcrumb" aria-label={isZh ? '文章位置' : 'Article location'}>
+            <a href={guidesHref}>← {isZh ? '全部指南' : 'All guides'}</a>
+          </nav>
+        )
+      }
+      <p class="kicker">{page.kicker}</p>
+      {
+        isCompare && (
+          <div
+            class="content-page__compare-lockup"
+            aria-label={`${page.comparisonThemLabel ?? labels.compareThem} versus ${page.comparisonUsLabel ?? siteName}`}
+          >
+            <span>{page.comparisonThemLabel ?? labels.compareThem}</span>
+            <span class="content-page__compare-vs">VS</span>
+            <span>{page.comparisonUsLabel ?? siteName}</span>
+          </div>
+        )
+      }
+      <h1>{page.h1}</h1>
+      <p class="content-page__lead">{page.lead}</p>
+      {
+        page.definition && (
+          <p class="content-page__definition">{page.definition}</p>
+        )
+      }
+
+      {
+        isArticle && hasArticleMeta && (
+          <div class="content-page__meta">
+            {page.author && (
+              <span class="content-page__author">
+                {page.authorHref ? <a href={page.authorHref}>{page.author}</a> : page.author}
+              </span>
+            )}
+            {page.publishedDate && (
+              <span>
+                {articleLabels.published}{' '}
+                <time datetime={page.publishedDate}>{formatDate(page.publishedDate)}</time>
+              </span>
+            )}
+            {page.updatedDate && page.updatedDate !== page.publishedDate && (
+              <span>
+                {articleLabels.updated}{' '}
+                <time datetime={page.updatedDate}>{formatDate(page.updatedDate)}</time>
+              </span>
+            )}
+            {page.readingMinutes && (
+              <span>
+                {page.readingMinutes} {articleLabels.readingTime}
+              </span>
+            )}
+          </div>
+        )
+      }
+
+      {
+        !isArticle && (
+          <div class="content-page__cta">
+            <a class="btn" data-download="mac" href={downloadMac} rel="noopener noreferrer">
+              {labels.downloadMac}
+            </a>
+            <a class="btn btn--ghost" data-download="win" href={downloadWin} rel="noopener noreferrer">
+              {labels.downloadWin}
+            </a>
+          </div>
+        )
+      }
+
+      {
+        isArticle && page.editorialNote && (
+          <aside class="content-page__editorial-note">
+            <p>{page.editorialNote}</p>
+          </aside>
+        )
+      }
+
+      {
+        articleCover && (
+          <figure class="content-page__cover">
+            <img
+              src={articleCover}
+              alt=""
+              width="1200"
+              height="675"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        )
+      }
+    </header>
+
+    <div class="content-page__body">
+    {
+      page.comparison && page.comparison.length > 0 && (
+        <section class="content-page__section content-page__compare">
+          <h2>{page.comparisonHeading ?? labels.comparisonDefaultHeading}</h2>
+          <div class="content-page__table-wrap">
+            <table class="content-page__table">
+              <thead>
+                <tr>
+                  <th scope="col" class="sr-only">{isZh ? '比较项目' : 'Comparison point'}</th>
+                  <th scope="col">{page.comparisonThemLabel ?? labels.compareThem}</th>
+                  <th scope="col" class="content-page__table-us">
+                    {page.comparisonUsLabel ?? labels.compareUs}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {page.comparison.map((row) => (
+                  <tr>
+                    <th scope="row">{row.label}</th>
+                    <td data-label={page.comparisonThemLabel ?? labels.compareThem}>{row.them}</td>
+                    <td
+                      class="content-page__table-us"
+                      data-label={page.comparisonUsLabel ?? labels.compareUs}
+                    >
+                      {row.us}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      page.verdict && (
+        <aside class="content-page__verdict">
+          <p class="content-page__verdict-kicker">{labels.verdictTitle}</p>
+          <p class="content-page__verdict-body">{page.verdict}</p>
+        </aside>
+      )
+    }
+
+    <div class="content-page__sections">
+    {
+      page.sections.map((section, index) => (
+        <section
+          class:list={[
+            'content-page__section',
+            isArticle && index === 0 && 'content-page__section--opening',
+          ]}
+          id={isArticle ? `section-${index + 1}` : undefined}
+        >
+          <h2>
+            {section.heading}
+            {isArticle && (
+              <a
+                class="content-page__heading-anchor"
+                href={`#section-${index + 1}`}
+                aria-label={`${isZh ? '链接到' : 'Link to'} ${section.heading}`}
+              >
+                #
+              </a>
+            )}
+          </h2>
+          <p>{section.body}</p>
+          {section.bullets && (
+            <ul>
+              {section.bullets.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+    </div>
+
+    {
+      page.switchTriggers && page.switchTriggers.length > 0 && (
+        <section class="content-page__section content-page__switch">
+          <h2>{labels.switchTitle}</h2>
+          <ul class="content-page__switch-list">
+            {page.switchTriggers.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      isCompare && (
+        <section class="content-page__mid-cta" aria-label="Download">
+          <div class="content-page__mid-cta-copy">
+            <p class="content-page__mid-cta-title">{labels.midCtaTitle}</p>
+            <p>{labels.midCtaSub}</p>
+          </div>
+          <div class="content-page__cta content-page__cta--inline">
+            <a class="btn" data-download="mac" href={downloadMac} rel="noopener noreferrer">
+              {labels.downloadMac}
+            </a>
+            <a class="btn btn--ghost" data-download="win" href={downloadWin} rel="noopener noreferrer">
+              {labels.downloadWin}
+            </a>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      page.sources && page.sources.length > 0 && (
+        <section class="content-page__section content-page__sources" id="sources">
+          <h2>{articleLabels.sources}</h2>
+          <p>
+            {isZh
+              ? '产品功能、平台支持与授权可能变化。发布前及做决定前，请以这些官方页面为准。'
+              : 'Features, platform support, and licensing can change. Check these official pages before making a decision.'}
+          </p>
+          <ul>
+            {page.sources.map((source) => (
+              <li>
+                <a href={source.href} rel="noopener noreferrer">{source.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      page.faq && page.faq.length > 0 && (
+        <section class="content-page__section content-page__faq" id="faq">
+          <h2>{labels.faqTitle}</h2>
+          <div class="content-page__faq-list">
+            {page.faq.map((item) => (
+              <details>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      page.peerLinks && page.peerLinks.length > 0 && (
+        <section class="content-page__section content-page__peers">
+          <h2>{labels.peerTitle}</h2>
+          <ul class="content-page__peer-grid">
+            {page.peerLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      page.related && page.related.length > 0 && (
+        <section class="content-page__section">
+          <h2>{labels.relatedTitle}</h2>
+          <ul class="content-page__related">
+            {page.related.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      !isCompare && (
+        <footer class:list={['content-page__foot', isArticle && 'content-page__foot--article']}>
+          <div>
+            <p>{isArticle ? labels.midCtaTitle : siteName}</p>
+            {isArticle && <span>{labels.midCtaSub}</span>}
+          </div>
+          <div class="content-page__cta content-page__cta--inline">
+            <a class="btn" data-download="mac" href={downloadMac} rel="noopener noreferrer">
+              {labels.downloadMac}
+            </a>
+            <a class="btn btn--ghost" data-download="win" href={downloadWin} rel="noopener noreferrer">
+              {labels.downloadWin}
+            </a>
+          </div>
+        </footer>
+      )
+    }
+    </div>
+  </ContentRoot>
+</main>
+
+<style>
+  .content-page {
+    padding: clamp(2rem, 6vw, 4rem) var(--gutter, 1.5rem) 4rem;
+    background: var(--bg, #f3f5f8);
+    color: var(--ink, #1c2430);
+    min-height: 100vh;
+  }
+
+  .content-page__inner {
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+
+  .content-page__header {
+    margin-bottom: 0;
+  }
+
+  .content-page__breadcrumb {
+    margin-bottom: 1.5rem;
+  }
+
+  .content-page__breadcrumb a {
+    color: var(--muted, #5c6a7c);
+    font-family: var(--mono, ui-monospace, monospace);
+    font-size: 0.78rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .content-page__breadcrumb a:hover {
+    color: var(--accent, #3d6eb5);
+  }
+
+  .content-page__reading-progress {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 60;
+    height: 2px;
+    pointer-events: none;
+  }
+
+  .content-page__reading-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent, #3d6eb5);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .content-page .kicker {
+    margin-bottom: 0.75rem;
+  }
+
+  .content-page h1 {
+    font-size: clamp(1.85rem, 4.5vw, 2.65rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .content-page__lead {
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--muted, #5c6a7c);
+    margin-bottom: 1.5rem;
+    max-width: 40rem;
+  }
+
+  .content-page__definition {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink, #0f1412);
+    margin: -0.5rem 0 1.5rem;
+    max-width: 42rem;
+  }
+
+  .content-page__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.25rem;
+    margin-top: 1.25rem;
+    color: var(--faint, #8794a6);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .content-page__meta span {
+    position: relative;
+  }
+
+  .content-page__meta span + span::before {
+    content: '';
+    position: absolute;
+    top: 0.55em;
+    left: -0.7rem;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .content-page__author a {
+    color: var(--ink, #1c2430);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .content-page__author a:hover {
+    text-decoration: underline;
+  }
+
+  .content-page__editorial-note {
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.1rem;
+    border-left: 3px solid var(--accent, #3d6eb5);
+    border-radius: 0 var(--radius-sm, 8px) var(--radius-sm, 8px) 0;
+    background: color-mix(in srgb, var(--accent, #3d6eb5) 6%, var(--bg-elevated, #fff));
+  }
+
+  .content-page__editorial-note p {
+    color: var(--muted, #5c6a7c);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .content-page__cover {
+    margin-top: 2rem;
+    overflow: hidden;
+    border: 1px solid var(--line, #e4ebe6);
+    border-radius: var(--radius, 12px);
+    background: var(--bg-soft, #e9edf3);
+  }
+
+  .content-page__cover img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .content-page__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .content-page__cta--inline {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .content-page__section + .content-page__section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line, #e4ebe6);
+  }
+
+  .content-page__section h2 {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.65rem;
+  }
+
+  .content-page__section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  .content-page__heading-anchor {
+    margin-left: 0.35em;
+    color: var(--accent, #3d6eb5);
+    font-size: 0.75em;
+    font-weight: 550;
+    opacity: 0;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .content-page__section h2:hover .content-page__heading-anchor,
+  .content-page__heading-anchor:focus-visible {
+    opacity: 0.65;
+  }
+
+  .content-page__section p {
+    line-height: 1.6;
+    color: var(--muted, #5c6a7c);
+  }
+
+  .content-page__section ul {
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+    color: var(--muted, #5c6a7c);
+  }
+
+  .content-page__section li::marker {
+    color: var(--accent, #3d6eb5);
+  }
+
+  .content-page__section li + li {
+    margin-top: 0.35rem;
+  }
+
+  .content-page__sources a {
+    color: var(--accent, #3d6eb5);
+    text-underline-offset: 0.15em;
+  }
+
+  .content-page__sources a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .content-page[data-compare] .content-page__inner {
+    max-width: 64rem;
+  }
+
+  .content-page[data-feature] .content-page__inner {
+    width: 100%;
+    max-width: var(--shell, 70rem);
+    padding-inline: var(--gutter, 1.5rem);
+  }
+
+  .content-page[data-feature] {
+    padding-inline: 0;
+  }
+
+  .content-page[data-feature] .content-page__header {
+    max-width: 60rem;
+  }
+
+  .content-page[data-feature] .content-page__sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 3.5rem;
+    border-top: 1px solid var(--line, #e4ebe6);
+  }
+
+  .content-page[data-feature] .content-page__sections .content-page__section {
+    margin: 0;
+    padding: 2.25rem 0;
+    border-top: 0;
+  }
+
+  .content-page[data-feature]
+    .content-page__sections
+    .content-page__section:nth-child(n + 3) {
+    border-top: 1px solid var(--line, #e4ebe6);
+  }
+
+  .content-page[data-compare] .content-page__header {
+    max-width: 50rem;
+  }
+
+  .content-page__compare-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0.15rem 0 1.35rem;
+    color: var(--ink, #1c2430);
+    font-family: var(--mono, ui-monospace, monospace);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .content-page__compare-lockup > span:not(.content-page__compare-vs) {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--line, #e4ebe6);
+    border-radius: 6px;
+    background: var(--bg-elevated, #fff);
+  }
+
+  .content-page__compare-vs {
+    color: var(--faint, #69778b);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+
+  .content-page[data-compare] .content-page__compare {
+    padding: 1.4rem;
+    border: 1px solid var(--line, #e4ebe6);
+    border-radius: var(--radius, 12px);
+    background: var(--bg-elevated, #fff);
+  }
+
+  .content-page[data-compare] .content-page__sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2.5rem;
+    margin-top: 2.75rem;
+    border-top: 1px solid var(--line, #e4ebe6);
+  }
+
+  .content-page[data-compare] .content-page__sections .content-page__section {
+    margin: 0;
+    padding: 2rem 0;
+    border-top: 0;
+  }
+
+  .content-page[data-compare] .content-page__sections .content-page__section:nth-child(n + 3) {
+    border-top: 1px solid var(--line, #e4ebe6);
+  }
+
+  .content-page[data-compare] .content-page__switch {
+    margin-top: 0.75rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--line, #e4ebe6);
+  }
+
+  .content-page[data-article] {
+    background: var(--bg, #f3f5f8);
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--line, #d5dbe5) 38%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--line, #d5dbe5) 38%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 32px 32px;
+  }
+
+  .content-page[data-article] .content-page__inner {
+    --article-pad: clamp(1.5rem, 5vw, 4rem);
+    max-width: var(--shell, 70rem);
+    padding: var(--article-pad);
+    border: 1px solid color-mix(in srgb, var(--line, #e4ebe6) 85%, transparent);
+    border-radius: clamp(14px, 2vw, 22px);
+    background: var(--bg-elevated, #fff);
+    box-shadow: 0 24px 70px -48px rgba(28, 36, 48, 0.42);
+  }
+
+  .content-page[data-article] .content-page__header {
+    padding-top: clamp(0.75rem, 3vw, 2rem);
+    margin-bottom: 2.5rem;
+  }
+
+  .content-page[data-article] h1 {
+    max-width: 62rem;
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .content-page[data-article] .content-page__lead {
+    max-width: 60rem;
+    font-size: clamp(1.08rem, 2vw, 1.25rem);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .content-page[data-article] .content-page__section + .content-page__section {
+    margin-top: 2.75rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .content-page[data-article] .content-page__section h2 {
+    margin-bottom: 0.9rem;
+    color: var(--ink, #1c2430);
+    font-size: clamp(1.35rem, 3vw, 1.65rem);
+    line-height: 1.25;
+  }
+
+  .content-page[data-article] .content-page__section p,
+  .content-page[data-article] .content-page__section li {
+    color: color-mix(in srgb, var(--ink, #1c2430) 82%, transparent);
+    font-size: 1.025rem;
+    line-height: 1.78;
+  }
+
+  .content-page[data-article] .content-page__section p {
+    max-width: 60rem;
+    text-wrap: pretty;
+  }
+
+  .content-page[data-article] .content-page__section--opening {
+    padding: 1.25rem 1.35rem;
+    border: 1px solid color-mix(in srgb, var(--accent, #3d6eb5) 24%, var(--line, #e4ebe6));
+    border-left: 3px solid var(--accent, #3d6eb5);
+    border-radius: var(--radius, 12px);
+    background: color-mix(in srgb, var(--accent, #3d6eb5) 5%, var(--bg-elevated, #fff));
+  }
+
+  .content-page[data-article] .content-page__section ul {
+    margin-top: 1rem;
+  }
+
+  .content-page[data-article] .content-page__section li + li {
+    margin-top: 0.6rem;
+  }
+
+  .content-page__switch-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+  }
+
+  .content-page__switch-list li {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm, 8px);
+    border: 1px solid var(--line, #e4ebe6);
+    background: var(--bg-elevated, #fff);
+    color: var(--ink, #1c2430);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .content-page__switch-list li::before {
+    content: '→ ';
+    color: var(--accent, #3d6eb5);
+    font-weight: 700;
+  }
+
+  .content-page__table-wrap {
+    overflow-x: auto;
+    margin-top: 0.75rem;
+    border: 1px solid var(--line, #e4ebe6);
+    border-radius: var(--radius-sm, 8px);
+    background: var(--bg-elevated, #fff);
+  }
+
+  .content-page__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .content-page__table th,
+  .content-page__table td {
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1px solid var(--line, #e4ebe6);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .content-page__table tr:last-child th,
+  .content-page__table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .content-page__table thead th {
+    color: var(--faint, #8794a6);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    background: var(--bg, #f3f5f8);
+  }
+
+  .content-page__table tbody th {
+    color: var(--ink, #1c2430);
+    font-weight: 550;
+    width: 28%;
+  }
+
+  .content-page__table-us {
+    background: color-mix(in srgb, var(--accent, #3d6eb5) 6%, transparent);
+    font-weight: 550;
+    color: var(--ink, #1c2430);
+  }
+
+  .content-page__verdict {
+    margin-top: 1.5rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--radius-sm, 8px);
+    border: 1px solid color-mix(in srgb, var(--accent, #3d6eb5) 25%, var(--line, #e4ebe6));
+    background: color-mix(in srgb, var(--accent, #3d6eb5) 8%, var(--bg-elevated, #fff));
+  }
+
+  .content-page__verdict-kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent, #3d6eb5);
+    margin-bottom: 0.35rem;
+  }
+
+  .content-page__verdict-body {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink, #1c2430);
+    font-weight: 550;
+  }
+
+  .content-page__mid-cta {
+    margin-top: 2rem;
+    padding: 1.35rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid var(--line, #e4ebe6);
+    background: var(--bg-elevated, #fff);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .content-page__mid-cta-title {
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+    color: var(--ink, #1c2430);
+  }
+
+  .content-page__mid-cta p:not(.content-page__mid-cta-title) {
+    font-size: 0.9375rem;
+    color: var(--muted, #5c6a7c);
+    line-height: 1.5;
+    max-width: 28rem;
+  }
+
+  .content-page__faq-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .content-page__faq details {
+    border: 1px solid var(--line, #e4ebe6);
+    border-radius: var(--radius-sm, 8px);
+    background: var(--bg-elevated, #fff);
+    padding: 0.85rem 1rem;
+  }
+
+  .content-page__faq summary {
+    cursor: pointer;
+    font-weight: 550;
+    color: var(--ink, #1c2430);
+  }
+
+  .content-page__faq p {
+    margin-top: 0.65rem;
+  }
+
+  .content-page__peer-grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+  }
+
+  .content-page__peer-grid a {
+    display: block;
+    padding: 0.75rem 0.85rem;
+    border-radius: var(--radius-sm, 8px);
+    border: 1px solid var(--line, #e4ebe6);
+    background: var(--bg-elevated, #fff);
+    color: var(--accent, #3d6eb5);
+    font-weight: 550;
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+
+  .content-page__peer-grid a:hover {
+    border-color: color-mix(in srgb, var(--accent, #3d6eb5) 35%, var(--line, #e4ebe6));
+    background: color-mix(in srgb, var(--accent, #3d6eb5) 5%, var(--bg-elevated, #fff));
+  }
+
+  .content-page__related {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .content-page__related a {
+    color: var(--accent, #3d6eb5);
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .content-page__related a:hover {
+    text-decoration: underline;
+  }
+
+  .content-page[data-article] .content-page__related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .content-page[data-article] .content-page__related a {
+    display: block;
+    height: 100%;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--line, #e4ebe6);
+    border-radius: var(--radius-sm, 8px);
+    background: var(--bg-elevated, #fff);
+    line-height: 1.45;
+  }
+
+  .content-page[data-article] .content-page__related a::after {
+    content: ' →';
+  }
+
+  .content-page[data-article] .content-page__related a:hover {
+    border-color: color-mix(in srgb, var(--accent, #3d6eb5) 35%, var(--line, #e4ebe6));
+    text-decoration: none;
+  }
+
+  .content-page__foot {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line, #e4ebe6);
+  }
+
+  .content-page__foot p {
+    margin-bottom: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .content-page__foot--article {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line, #e4ebe6);
+    border-radius: var(--radius, 12px);
+    background: var(--bg-soft, #e9edf3);
+  }
+
+  .content-page__foot--article p {
+    margin-bottom: 0.25rem;
+  }
+
+  .content-page__foot--article span {
+    display: block;
+    max-width: 28rem;
+    color: var(--muted, #5c6a7c);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .content-page .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.1rem;
+    border-radius: var(--radius-sm, 8px);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--accent, #3d6eb5);
+    color: #fff;
+    border: 1px solid transparent;
+  }
+
+  .content-page .btn:hover {
+    background: var(--accent-hover, #315c9a);
+  }
+
+  .content-page .btn--ghost {
+    background: transparent;
+    color: var(--ink, #1c2430);
+    border-color: var(--line, #e4ebe6);
+  }
+
+  .content-page .btn--ghost:hover {
+    background: var(--bg-elevated, #fff);
+  }
+
+  .content-page a:focus-visible,
+  .content-page summary:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent, #3d6eb5) 45%, transparent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 40rem) {
+    .content-page {
+      padding-inline: 0.75rem;
+    }
+
+    .content-page[data-article] .content-page__inner {
+      padding: 1.25rem;
+      border-radius: 14px;
+    }
+
+    .content-page__meta span + span::before {
+      display: none;
+    }
+
+    .content-page[data-compare] .content-page__sections {
+      grid-template-columns: 1fr;
+    }
+
+    .content-page[data-feature] .content-page__sections {
+      grid-template-columns: 1fr;
+    }
+
+    .content-page[data-feature]
+      .content-page__sections
+      .content-page__section:nth-child(n + 2) {
+      border-top: 1px solid var(--line, #e4ebe6);
+    }
+
+    .content-page[data-compare] .content-page__sections .content-page__section:nth-child(n + 2) {
+      border-top: 1px solid var(--line, #e4ebe6);
+    }
+
+    .content-page[data-compare] .content-page__compare {
+      padding: 1.1rem;
+    }
+
+    .content-page[data-compare] .content-page__table-wrap {
+      overflow: visible;
+      border: 0;
+      background: transparent;
+    }
+
+    .content-page[data-compare] .content-page__table,
+    .content-page[data-compare] .content-page__table tbody,
+    .content-page[data-compare] .content-page__table tr,
+    .content-page[data-compare] .content-page__table th,
+    .content-page[data-compare] .content-page__table td {
+      display: block;
+      width: 100%;
+    }
+
+    .content-page[data-compare] .content-page__table thead {
+      display: none;
+    }
+
+    .content-page[data-compare] .content-page__table tr {
+      margin-top: 0.75rem;
+      overflow: hidden;
+      border: 1px solid var(--line, #e4ebe6);
+      border-radius: var(--radius-sm, 8px);
+      background: var(--bg-elevated, #fff);
+    }
+
+    .content-page[data-compare] .content-page__table th,
+    .content-page[data-compare] .content-page__table td {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid var(--line, #e4ebe6);
+    }
+
+    .content-page[data-compare] .content-page__table tbody th {
+      background: var(--bg-soft, #e9edf3);
+    }
+
+    .content-page[data-compare] .content-page__table td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--faint, #69778b);
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .content-page[data-compare] .content-page__table tr > :last-child {
+      border-bottom: 0;
+    }
+
+    .content-page[data-article] .content-page__section p,
+    .content-page[data-article] .content-page__section li {
+      font-size: 1rem;
+      line-height: 1.72;
+    }
+
+    .content-page__foot--article {
+      align-items: stretch;
+      padding: 1rem;
+    }
+
+    .content-page[data-article] .content-page__related {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  async function applySiteConfig() {
+    try {
+      const res = await fetch('/site.config.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const cfg = await res.json();
+      const downloads = cfg.downloads;
+      if (downloads && typeof downloads === 'object') {
+        if (typeof downloads.mac === 'string' && downloads.mac) {
+          document.querySelectorAll('[data-download="mac"]').forEach((el) => {
+            el.setAttribute('href', downloads.mac);
+          });
+        }
+        if (typeof downloads.win === 'string' && downloads.win) {
+          document.querySelectorAll('[data-download="win"]').forEach((el) => {
+            el.setAttribute('href', downloads.win);
+          });
+        }
+      }
+    } catch {
+      /* keep build-time fallbacks */
+    }
+  }
+  applySiteConfig();
+
+  let readingProgressCleanup: (() => void) | undefined;
+
+  function setupReadingProgress() {
+    readingProgressCleanup?.();
+
+    const article = document.querySelector<HTMLElement>(
+      '.content-page[data-long-article] .content-page__inner',
+    );
+    const bar = document.querySelector<HTMLElement>('.content-page__reading-progress span');
+    if (!article || !bar) return;
+
+    const update = () => {
+      const start = article.offsetTop;
+      const distance = Math.max(article.offsetHeight - window.innerHeight, 1);
+      const progress = Math.min(Math.max((window.scrollY - start) / distance, 0), 1);
+      bar.style.transform = `scaleX(${progress})`;
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    readingProgressCleanup = () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+    update();
+  }
+
+  document.addEventListener('astro:page-load', setupReadingProgress);
+  setupReadingProgress();
+</script>

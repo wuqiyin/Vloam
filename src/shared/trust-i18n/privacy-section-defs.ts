@@ -1,0 +1,345 @@
+import type { EuLocale } from './eu-trust-context';
+import type { SectionDef } from './eu-trust-assemble';
+
+const L = (
+  es: string,
+  fr: string,
+  de: string,
+  pt: string,
+  it: string,
+  nl: string,
+  pl: string,
+  ro: string,
+): Record<EuLocale, string> => ({ es, fr, de, pt, it, nl, pl, ro });
+
+export const PRIVACY_META: Record<EuLocale, { title: string; description: string; heading: string }> = {
+  es: {
+    title: 'Política de privacidad — VloamClip, datos y pagos',
+    description:
+      'Cómo {{product}} ({{desc}}) recopila, usa y protege datos personales. Pagos con tarjeta vía Waffo Pancake; no guardamos números completos.',
+    heading: 'Política de privacidad',
+  },
+  fr: {
+    title: 'Politique de confidentialité — VloamClip, données et paiements',
+    description:
+      'Comment {{product}} ({{desc}}) collecte, utilise et protège les données. Paiements par carte via Waffo Pancake ; pas de numéros complets stockés.',
+    heading: 'Politique de confidentialité',
+  },
+  de: {
+    title: 'Datenschutzerklärung — VloamClip, Daten & Zahlungen',
+    description:
+      'Wie {{product}} ({{desc}}) personenbezogene Daten erhebt, nutzt und schützt. Kartenzahlung über Waffo Pancake; keine vollständigen Kartennummern.',
+    heading: 'Datenschutzerklärung',
+  },
+  pt: {
+    title: 'Política de privacidade — VloamClip, dados e pagamentos',
+    description:
+      'Como o {{product}} ({{desc}}) recolhe, usa e protege dados pessoais. Pagamentos com cartão via Waffo Pancake; não armazenamos números completos.',
+    heading: 'Política de privacidade',
+  },
+  it: {
+    title: 'Informativa privacy — VloamClip, dati e pagamenti',
+    description:
+      'Come {{product}} ({{desc}}) raccoglie, usa e protegge i dati personali. Pagamenti con carta tramite Waffo Pancake; nessun numero completo memorizzato.',
+    heading: 'Informativa privacy',
+  },
+  nl: {
+    title: 'Privacybeleid — VloamClip, gegevens en betalingen',
+    description:
+      'Hoe {{product}} ({{desc}}) persoonsgegevens verzamelt, gebruikt en beschermt. Kaartbetalingen via Waffo Pancake; geen volledige kaartnummers.',
+    heading: 'Privacybeleid',
+  },
+  pl: {
+    title: 'Polityka prywatności — VloamClip, dane i płatności',
+    description:
+      'Jak {{product}} ({{desc}}) zbiera, wykorzystuje i chroni dane osobowe. Płatności kartą przez Waffo Pancake; nie przechowujemy pełnych numerów.',
+    heading: 'Polityka prywatności',
+  },
+  ro: {
+    title: 'Politica de confidențialitate — VloamClip, date și plăți',
+    description:
+      'Cum {{product}} ({{desc}}) colectează, folosește și protejează datele personale. Plăți cu cardul prin Waffo Pancake; nu stocăm numere complete.',
+    heading: 'Politica de confidențialitate',
+  },
+};
+
+const LOCAL_FIRST = L(
+  `La aplicación de escritorio es local por defecto: historial del portapapeles, favoritos y datos de la cola permanecen en su dispositivo y no se suben a nuestros servidores por defecto.`,
+  `L’application de bureau est locale par défaut : historique du presse-papiers, favoris et file de collage restent sur votre appareil et ne sont pas téléversés sur nos serveurs par défaut.`,
+  `Die Desktop-App ist standardmäßig lokal: Zwischenablaufverlauf, Favoriten und Warteschlangendaten bleiben auf Ihrem Gerät und werden standardmäßig nicht auf unsere Server hochgeladen.`,
+  `A aplicação de desktop é local por predefinição: histórico da área de transferência, favoritos e dados da fila permanecem no dispositivo e não são enviados aos nossos servidores por predefinição.`,
+  `L’app desktop è local-first per impostazione predefinita: cronologia appunti, preferiti e dati della coda restano sul dispositivo e non vengono caricati sui nostri server per impostazione predefinita.`,
+  `De desktop-app is standaard lokaal: klembordgeschiedenis, favorieten en wachtrijgegevens blijven op uw apparaat en worden standaard niet naar onze servers geüpload.`,
+  `Aplikacja desktopowa domyślnie działa lokalnie: historia schowka, ulubione i dane kolejki pozostają na urządzeniu i domyślnie nie są wysyłane na nasze serwery.`,
+  `Aplicația desktop este local-first implicit: istoricul clipboardului, favoritele și datele cozii rămân pe dispozitiv și nu sunt încărcate pe serverele noastre implicit.`,
+);
+
+export const PRIVACY_SECTION_DEFS: SectionDef[] = [
+  {
+    h: L('Resumen', 'Aperçu', 'Überblick', 'Resumo', 'Panoramica', 'Overzicht', 'Podsumowanie', 'Prezentare generală'),
+    b: L(
+      `{{legalName}} («nosotros») respeta su privacidad. Esta política explica cómo recopilamos, usamos, almacenamos y compartimos datos personales cuando utiliza {{product}} (el «Servicio») y los derechos que puede tener.\n\nLea esta política antes de usar el Servicio. Al usarlo, reconoce esta política. Le avisaremos de cambios importantes.`,
+      `{{legalName}} (« nous ») respecte votre vie privée. Cette politique explique comment nous collectons, utilisons, stockons et partageons les données personnelles lorsque vous utilisez {{product}} (le « Service ») et vos droits.\n\nVeuillez lire cette politique avant d’utiliser le Service. En l’utilisant, vous reconnaissez cette politique. Nous vous informerons des changements importants.`,
+      `{{legalName}} („wir“) respektiert Ihre Privatsphäre. Diese Erklärung erläutert, wie wir personenbezogene Daten erheben, nutzen, speichern und teilen, wenn Sie {{product}} (den „Dienst“) nutzen, und welche Rechte Sie haben.\n\nBitte lesen Sie diese Erklärung vor der Nutzung. Mit der Nutzung erkennen Sie sie an. Wir informieren über wesentliche Änderungen.`,
+      `{{legalName}} («nós») respeita a sua privacidade. Esta política explica como recolhemos, usamos, armazenamos e partilhamos dados pessoais quando utiliza o {{product}} (o «Serviço») e os direitos que pode ter.\n\nLeia esta política antes de usar o Serviço. Ao usá-lo, reconhece esta política. Avisaremos sobre alterações importantes.`,
+      `{{legalName}} («noi») rispetta la tua privacy. Questa informativa spiega come raccogliamo, usiamo, conserviamo e condividiamo i dati personali quando usi {{product}} (il «Servizio») e i diritti che puoi avere.\n\nLeggi questa informativa prima di usare il Servizio. Usandolo, riconosci questa informativa. Ti informeremo su modifiche importanti.`,
+      `{{legalName}} («wij») respecteert uw privacy. Dit beleid legt uit hoe wij persoonsgegevens verzamelen, gebruiken, opslaan en delen wanneer u {{product}} (de «Dienst») gebruikt, en welke rechten u heeft.\n\nLees dit beleid vóór gebruik. Door de Dienst te gebruiken erkent u dit beleid. We stellen u op de hoogte van materiële wijzigingen.`,
+      `{{legalName}} („my”) szanuje Twoją prywatność. Niniejsza polityka wyjaśnia, jak zbieramy, wykorzystujemy, przechowujemy i udostępniamy dane osobowe, gdy korzystasz z {{product}} („Usługa”), oraz jakie masz prawa.\n\nPrzeczytaj politykę przed użyciem Usługi. Korzystając, akceptujesz politykę. Poinformujemy o istotnych zmianach.`,
+      `{{legalName}} („noi”) vă respectă confidențialitatea. Această politică explică modul în care colectăm, folosim, stocăm și partajăm date personale când utilizați {{product}} („Serviciul”) și drepturile pe care le puteți avea.\n\nCitiți politica înainte de utilizare. Prin utilizare, confirmați politica. Vă vom anunța despre modificări importante.`,
+    ),
+  },
+  {
+    h: L(
+      '1. Responsable del tratamiento',
+      '1. Responsable du traitement',
+      '1. Verantwortlicher',
+      '1. Responsável pelo tratamento',
+      '1. Titolare del trattamento',
+      '1. Verwerkingsverantwoordelijke',
+      '1. Administrator danych',
+      '1. Operator de date',
+    ),
+    b: L(
+      `El responsable del tratamiento del Servicio es:\n- Nombre: {{legalName}}\n- País/región: {{country}}\n- Correo de privacidad: {{privacy}}\n- Delegado de protección de datos (DPO): No designado`,
+      `Le responsable du traitement du Service est :\n- Nom : {{legalName}}\n- Pays/région : {{country}}\n- E-mail confidentialité : {{privacy}}\n- Délégué à la protection des données (DPO) : Non désigné`,
+      `Verantwortlicher für den Dienst:\n- Name: {{legalName}}\n- Land/Region: {{country}}\n- Datenschutz-E-Mail: {{privacy}}\n- Datenschutzbeauftragter (DSB): Nicht bestellt`,
+      `O responsável pelo tratamento do Serviço é:\n- Nome: {{legalName}}\n- País/região: {{country}}\n- E-mail de privacidade: {{privacy}}\n- Encarregado de proteção de dados (DPO): Não nomeado`,
+      `Il titolare del trattamento del Servizio è:\n- Nome: {{legalName}}\n- Paese/regione: {{country}}\n- E-mail privacy: {{privacy}}\n- Responsabile della protezione dei dati (DPO): Non nominato`,
+      `De verwerkingsverantwoordelijke voor de Dienst is:\n- Naam: {{legalName}}\n- Land/regio: {{country}}\n- Privacy-e-mail: {{privacy}}\n- Functionaris gegevensbescherming (FG): Niet aangesteld`,
+      `Administratorem danych Usługi jest:\n- Nazwa: {{legalName}}\n- Kraj/region: {{country}}\n- E-mail prywatności: {{privacy}}\n- Inspektor ochrony danych (IOD): Nie powołany`,
+      `Operatorul de date pentru Serviciu este:\n- Nume: {{legalName}}\n- Țară/regiune: {{country}}\n- E-mail confidențialitate: {{privacy}}\n- Responsabil cu protecția datelor (DPO): Nenumit`,
+    ),
+  },
+  {
+    h: L(
+      '2. Datos personales que recopilamos',
+      '2. Données personnelles collectées',
+      '2. Erhobene personenbezogene Daten',
+      '2. Dados pessoais que recolhemos',
+      '2. Dati personali raccolti',
+      '2. Persoonsgegevens die we verzamelen',
+      '2. Gromadzone dane osobowe',
+      '2. Date personale colectate',
+    ),
+    b: L(
+      `2.1 Información que usted proporciona\n- Cuenta: correo, nombre visible (si aplica), contraseña (almacenada cifrada/hash).\n- Pago: importe, estado, correo de facturación. No almacenamos números completos de tarjeta; los datos de tarjeta los gestiona nuestro procesador de pagos (véase sección 5).\n- Comunicaciones: formularios, correos y tickets de soporte.\n\n2.2 Información recopilada automáticamente\n- Dispositivo y red: IP, tipo de dispositivo, SO, navegador, zona horaria (principalmente del sitio web).\n- Uso: páginas vistas, clics de descarga y navegación.\n- Registros: tiempos de solicitud, errores y rendimiento (sitio y APIs de soporte).\n\n${LOCAL_FIRST.es}`,
+      `2.1 Informations que vous fournissez\n- Compte : e-mail, nom affiché (le cas échéant), mot de passe (stocké haché/chiffré).\n- Paiement : montant, statut, e-mail de facturation. Nous ne stockons pas les numéros de carte complets — les données de carte sont traitées par notre processeur (section 5).\n- Communications : formulaires, e-mails et tickets support.\n\n2.2 Informations collectées automatiquement\n- Appareil et réseau : IP, type d’appareil, OS, navigateur, fuseau horaire (surtout depuis le site).\n- Usage : pages vues, clics de téléchargement, navigation.\n- Journaux : timing des requêtes, erreurs et performance (site et API support).\n\n${LOCAL_FIRST.fr}`,
+      `2.1 Von Ihnen bereitgestellte Informationen\n- Konto: E-Mail, Anzeigename (falls vorhanden), Passwort (gehasht/verschlüsselt gespeichert).\n- Zahlung: Betrag, Status, Rechnungs-E-Mail. Wir speichern keine vollständigen Kartennummern — Kartendaten verarbeitet unser Zahlungsdienstleister (Abschnitt 5).\n- Kommunikation: Feedback-Formulare, E-Mails und Support-Tickets.\n\n2.2 Automatisch erhobene Informationen\n- Gerät und Netzwerk: IP, Gerätetyp, OS, Browser, Zeitzone (hauptsächlich Website).\n- Nutzung: Seitenaufrufe, Download-Klicks, Navigation.\n- Protokolle: Anfragezeiten, Fehler und Performance (Website und Support-APIs).\n\n${LOCAL_FIRST.de}`,
+      `2.1 Informação que fornece\n- Conta: e-mail, nome apresentado (se aplicável), palavra-passe (armazenada com hash/encriptação).\n- Pagamento: montante, estado, e-mail de faturação. Não armazenamos números completos de cartão — dados de cartão tratados pelo processador (secção 5).\n- Comunicações: formulários, e-mails e tickets de suporte.\n\n2.2 Informação recolhida automaticamente\n- Dispositivo e rede: IP, tipo de dispositivo, SO, browser, fuso horário (principalmente do site).\n- Utilização: páginas vistas, cliques de transferência, navegação.\n- Registos: tempos de pedido, erros e desempenho (site e APIs de suporte).\n\n${LOCAL_FIRST.pt}`,
+      `2.1 Informazioni fornite\n- Account: e-mail, nome visualizzato (se presente), password (memorizzata hash/cifrata).\n- Pagamento: importo, stato, e-mail di fatturazione. Non memorizziamo numeri di carta completi — i dati carta sono gestiti dal processore (sezione 5).\n- Comunicazioni: moduli, e-mail e ticket di supporto.\n\n2.2 Informazioni raccolte automaticamente\n- Dispositivo e rete: IP, tipo dispositivo, OS, browser, fuso orario (principalmente dal sito).\n- Utilizzo: pagine viste, clic download, navigazione.\n- Log: tempi richiesta, errori e performance (sito e API supporto).\n\n${LOCAL_FIRST.it}`,
+      `2.1 Informatie die u verstrekt\n- Account: e-mail, weergavenaam (indien van toepassing), wachtwoord (gehasht/versleuteld opgeslagen).\n- Betaling: bedrag, status, facturatie-e-mail. We slaan geen volledige kaartnummers op — kaartgegevens worden verwerkt door onze betalingsverwerker (sectie 5).\n- Communicatie: feedbackformulieren, e-mails en supporttickets.\n\n2.2 Automatisch verzamelde informatie\n- Apparaat en netwerk: IP, apparaattype, OS, browser, tijdzone (voornamelijk website).\n- Gebruik: paginaweergaven, downloadklikken, navigatie.\n- Logboeken: request-timing, fouten en prestaties (website en support-API’s).\n\n${LOCAL_FIRST.nl}`,
+      `2.1 Informacje podawane przez Ciebie\n- Konto: e-mail, nazwa wyświetlana (jeśli dotyczy), hasło (przechowywane jako hash/szyfrowane).\n- Płatność: kwota, status, e-mail rozliczeniowy. Nie przechowujemy pełnych numerów kart — dane karty obsługuje procesor płatności (sekcja 5).\n- Komunikacja: formularze, e-maile i zgłoszenia do wsparcia.\n\n2.2 Informacje zbierane automatycznie\n- Urządzenie i sieć: IP, typ urządzenia, OS, przeglądarka, strefa czasowa (głównie ze strony).\n- Użycie: wyświetlenia stron, kliknięcia pobierania, nawigacja.\n- Logi: czasy żądań, błędy i wydajność (strona i API wsparcia).\n\n${LOCAL_FIRST.pl}`,
+      `2.1 Informații furnizate de dvs.\n- Cont: e-mail, nume afișat (dacă există), parolă (stocată hash/cryptată).\n- Plată: sumă, stare, e-mail de facturare. Nu stocăm numere complete de card — datele cardului sunt procesate de procesatorul de plăți (secțiunea 5).\n- Comunicări: formulare, e-mailuri și tichete suport.\n\n2.2 Informații colectate automat\n- Dispozitiv și rețea: IP, tip dispozitiv, OS, browser, fus orar (în principal de pe site).\n- Utilizare: pagini vizualizate, clicuri descărcare, navigare.\n- Jurnale: timpi cereri, erori și performanță (site și API suport).\n\n${LOCAL_FIRST.ro}`,
+    ),
+  },
+  {
+    h: L(
+      '3. Cómo usamos los datos personales',
+      '3. Utilisation des données personnelles',
+      '3. Nutzung personenbezogener Daten',
+      '3. Como usamos dados pessoais',
+      '3. Uso dei dati personali',
+      '3. Hoe we persoonsgegevens gebruiken',
+      '3. Wykorzystanie danych osobowych',
+      '3. Cum folosim datele personale',
+    ),
+    b: L(
+      `| Finalidad | Base legal |\n| --- | --- |\n| Prestar y mantener el Servicio | Contrato |\n| Facturación y pagos | Contrato |\n| Atención al cliente | Contrato / interés legítimo |\n| Avisos del servicio (facturación, seguridad, políticas) | Interés legítimo |\n| Seguridad y prevención del fraude | Interés legítimo |\n| Mejora del producto y analítica | Interés legítimo |\n| Cumplimiento legal | Obligación legal |\n\nPodemos agregar o anonimizar datos para estadísticas. Esos datos no le identifican razonablemente.`,
+      `| Finalité | Base légale |\n| --- | --- |\n| Fournir et maintenir le Service | Contrat |\n| Facturation et paiements | Contrat |\n| Support client | Contrat / intérêt légitime |\n| Avis de service (facturation, sécurité, politiques) | Intérêt légitime |\n| Sécurité et prévention de la fraude | Intérêt légitime |\n| Amélioration produit et analytique | Intérêt légitime |\n| Conformité légale | Obligation légale |\n\nNous pouvons agréger ou anonymiser des données à des fins statistiques. Ces données ne permettent pas de vous identifier raisonnablement.`,
+      `| Zweck | Rechtsgrundlage |\n| --- | --- |\n| Bereitstellung und Betrieb des Dienstes | Vertrag |\n| Abrechnung und Zahlungen | Vertrag |\n| Kundensupport | Vertrag / berechtigtes Interesse |\n| Servicehinweise (Abrechnung, Sicherheit, Richtlinien) | Berechtigtes Interesse |\n| Sicherheit und Betrugsprävention | Berechtigtes Interesse |\n| Produktverbesserung und Analyse | Berechtigtes Interesse |\n| Rechtliche Compliance | Rechtliche Pflicht |\n\nWir können Daten aggregieren oder anonymisieren. Solche Daten identifizieren Sie nicht angemessen.`,
+      `| Finalidade | Base legal |\n| --- | --- |\n| Prestar e manter o Serviço | Contrato |\n| Faturação e pagamentos | Contrato |\n| Apoio ao cliente | Contrato / interesse legítimo |\n| Avisos de serviço (faturação, segurança, políticas) | Interesse legítimo |\n| Segurança e prevenção de fraude | Interesse legítimo |\n| Melhoria do produto e analítica | Interesse legítimo |\n| Conformidade legal | Obrigação legal |\n\nPodemos agregar ou anonimizar dados para estatísticas. Esses dados não o identificam de forma razoável.`,
+      `| Finalità | Base giuridica |\n| --- | --- |\n| Fornire e mantenere il Servizio | Contratto |\n| Fatturazione e pagamenti | Contratto |\n| Assistenza clienti | Contratto / interesse legittimo |\n| Avvisi di servizio (fatturazione, sicurezza, policy) | Interesse legittimo |\n| Sicurezza e prevenzione frodi | Interesse legittimo |\n| Miglioramento prodotto e analitica | Interesse legittimo |\n| Conformità legale | Obbligo legale |\n\nPossiamo aggregare o anonimizzare dati per statistiche. Tali dati non identificano ragionevolmente l’utente.`,
+      `| Doel | Rechtsgrond |\n| --- | --- |\n| Dienst leveren en onderhouden | Contract |\n| Facturatie en betalingen | Contract |\n| Klantensupport | Contract / gerechtvaardigd belang |\n| Serviceberichten (facturatie, beveiliging, beleid) | Gerechtvaardigd belang |\n| Beveiliging en fraudepreventie | Gerechtvaardigd belang |\n| Productverbetering en analytics | Gerechtvaardigd belang |\n| Wettelijke naleving | Wettelijke verplichting |\n\nWe kunnen gegevens aggregeren of anonimiseren. Dergelijke gegevens identificeren u niet redelijk.`,
+      `| Cel | Podstawa prawna |\n| --- | --- |\n| Świadczenie i utrzymanie Usługi | Umowa |\n| Rozliczenia i płatności | Umowa |\n| Wsparcie klienta | Umowa / prawnie uzasadniony interes |\n| Powiadomienia serwisowe (rozliczenia, bezpieczeństwo, polityki) | Prawnie uzasadniony interes |\n| Bezpieczeństwo i zapobieganie oszustwom | Prawnie uzasadniony interes |\n| Ulepszanie produktu i analityka | Prawnie uzasadniony interes |\n| Zgodność prawna | Obowiązek prawny |\n\nMożemy agregować lub anonimizować dane do statystyk. Takie dane nie identyfikują Cię w rozsądny sposób.`,
+      `| Scop | Temei legal |\n| --- | --- |\n| Furnizarea și menținerea Serviciului | Contract |\n| Facturare și plăți | Contract |\n| Suport clienți | Contract / interes legitim |\n| Notificări de serviciu (facturare, securitate, politici) | Interes legitim |\n| Securitate și prevenire fraudă | Interes legitim |\n| Îmbunătățire produs și analiză | Interes legitim |\n| Conformitate legală | Obligație legală |\n\nPutem agrega sau anonimiza date pentru statistici. Astfel de date nu vă identifică în mod rezonabil.`,
+    ),
+  },
+  {
+    h: L(
+      '4. Cookies y seguimiento',
+      '4. Cookies et suivi',
+      '4. Cookies und Tracking',
+      '4. Cookies e rastreio',
+      '4. Cookie e tracciamento',
+      '4. Cookies en tracking',
+      '4. Pliki cookie i śledzenie',
+      '4. Cookie-uri și urmărire',
+    ),
+    b: L(
+      `| Tipo | Finalidad | Se puede desactivar |\n| --- | --- | --- |\n| Estrictamente necesarias | Función básica del sitio, seguridad | No |\n| Funcionales | Preferencia de idioma | Sí |\n| Analíticas | Tráfico anónimo, rendimiento, seguridad | Sí |\n| Marketing | No se usan actualmente | — |\n\nEl sitio puede usar registros e infraestructura de Cloudflare (véase su política de privacidad). Puede limitar cookies no esenciales en el navegador.`,
+      `| Type | Finalité | Désactivable |\n| --- | --- | --- |\n| Strictement nécessaires | Fonctionnement du site, sécurité | Non |\n| Fonctionnels | Préférence de langue | Oui |\n| Analytiques | Trafic anonyme, performance, sécurité | Oui |\n| Marketing | Non utilisés actuellement | — |\n\nLe site peut utiliser les journaux et l’infrastructure Cloudflare (voir leur politique). Vous pouvez limiter les cookies non essentiels dans le navigateur.`,
+      `| Typ | Zweck | Deaktivierbar |\n| --- | --- | --- |\n| Unbedingt erforderlich | Kernfunktion, Sicherheit | Nein |\n| Funktional | Spracheinstellung | Ja |\n| Analyse | An anonymer Traffic, Performance, Sicherheit | Ja |\n| Marketing | Derzeit nicht verwendet | — |\n\nDie Website kann Cloudflare-Infrastruktur nutzen (siehe deren Datenschutzerklärung). Nicht essenzielle Cookies können im Browser eingeschränkt werden.`,
+      `| Tipo | Finalidade | Pode desativar |\n| --- | --- | --- |\n| Estritamente necessários | Função do site, segurança | Não |\n| Funcionais | Preferência de idioma | Sim |\n| Analíticos | Tráfego anónimo, desempenho, segurança | Sim |\n| Marketing | Não usados atualmente | — |\n\nO site pode usar registos e infraestrutura Cloudflare (ver política de privacidade). Pode limitar cookies não essenciais no browser.`,
+      `| Tipo | Finalità | Disattivabile |\n| --- | --- | --- |\n| Strettamente necessari | Funzione del sito, sicurezza | No |\n| Funzionali | Preferenza lingua | Sì |\n| Analitici | Traffico anonimo, performance, sicurezza | Sì |\n| Marketing | Non usati oggi | — |\n\nIl sito può usare log e infrastruttura Cloudflare (vedi policy). Puoi limitare cookie non essenziali nel browser.`,
+      `| Type | Doel | Uitschakelbaar |\n| --- | --- | --- |\n| Strikt noodzakelijk | Kernfunctie site, beveiliging | Nee |\n| Functioneel | Taalvoorkeur | Ja |\n| Analytisch | Anoniem verkeer, prestaties, beveiliging | Ja |\n| Marketing | Vandaag niet gebruikt | — |\n\nDe website kan Cloudflare-infrastructuur gebruiken (zie hun privacybeleid). Beperk niet-essentiële cookies in de browser.`,
+      `| Typ | Cel | Można wyłączyć |\n| --- | --- | --- |\n| Ściśle niezbędne | Działanie strony, bezpieczeństwo | Nie |\n| Funkcjonalne | Preferencja języka | Tak |\n| Analityczne | Anonimowy ruch, wydajność, bezpieczeństwo | Tak |\n| Marketing | Obecnie nieużywane | — |\n\nStrona może korzystać z infrastruktury Cloudflare (zob. politykę). Możesz ograniczyć nieistotne pliki cookie w przeglądarce.`,
+      `| Tip | Scop | Poate fi dezactivat |\n| --- | --- | --- |\n| Strict necesare | Funcție site, securitate | Nu |\n| Funcționale | Preferință limbă | Da |\n| Analitice | Trafic anonim, performanță, securitate | Da |\n| Marketing | Neutilizate acum | — |\n\nSite-ul poate folosi infrastructură Cloudflare (vezi politica). Puteți limita cookie-urile neesențiale în browser.`,
+    ),
+  },
+  {
+    h: L(
+      '5. Compartición y divulgación',
+      '5. Partage et divulgation',
+      '5. Weitergabe und Offenlegung',
+      '5. Partilha e divulgação',
+      '5. Condivisione e divulgazione',
+      '5. Delen en openbaarmaking',
+      '5. Udostępnianie i ujawnianie',
+      '5. Partajare și divulgare',
+    ),
+    b: L(
+      `No vendemos su información personal, incluida la «venta» según leyes como la CCPA. Solo compartimos información:\n- Con proveedores (nube, pagos, soporte, almacenamiento, CDN/seguridad) bajo confidencialidad. Los datos de tarjeta los procesa exclusivamente nuestro procesador conforme a PCI-DSS, Waffo Pancake, y no se almacenan en nuestros servidores.\n- Cuando lo exija la ley, una orden judicial o autoridad competente.\n- En fusión o adquisición, con aviso y protecciones continuas.\n- Con su consentimiento previo para otros fines.`,
+      `Nous ne vendons pas vos données personnelles, y compris la « vente » au sens de lois comme le CCPA. Nous partageons uniquement :\n- Avec des prestataires (cloud, paiements, support, stockage, CDN/sécurité) sous confidentialité. Les données de carte sont traitées exclusivement par notre processeur conforme PCI-DSS, Waffo Pancake, et ne sont pas stockées sur nos serveurs.\n- Lorsque la loi, une ordonnance ou une autorité compétente l’exige.\n- Lors d’une fusion ou acquisition, avec avis et protections maintenues.\n- Avec votre consentement préalable pour d’autres finalités.`,
+      `Wir verkaufen Ihre personenbezogenen Daten nicht, einschließlich „Verkauf“ im Sinne von Gesetzen wie dem CCPA. Wir teilen Informationen nur:\n- Mit Dienstleistern (Cloud, Zahlungen, Support, Speicher, CDN/Sicherheit) unter Vertraulichkeit. Kartendaten verarbeitet ausschließlich unser PCI-DSS-konformer Prozessor Waffo Pancake und werden nicht auf unseren Servern gespeichert.\n- Wenn gesetzlich, per Gerichtsbeschluss oder Behörde erforderlich.\n- Bei Fusion oder Übernahme mit Hinweis und fortgesetzten Schutzmaßnahmen.\n- Mit Ihrer vorherigen Einwilligung für andere Zwecke.`,
+      `Não vendemos os seus dados pessoais, incluindo «venda» nos termos de leis como a CCPA. Partilhamos informação apenas:\n- Com fornecedores (cloud, pagamentos, suporte, armazenamento, CDN/segurança) sob confidencialidade. Dados de cartão são processados exclusivamente pelo processador conforme PCI-DSS, Waffo Pancake, e não são armazenados nos nossos servidores.\n- Quando exigido por lei, ordem judicial ou autoridade competente.\n- Em fusão ou aquisição, com aviso e proteções mantidas.\n- Com o seu consentimento prévio para outros fins.`,
+      `Non vendiamo i tuoi dati personali, inclusa la «vendita» ai sensi di leggi come il CCPA. Condividiamo informazioni solo:\n- Con fornitori (cloud, pagamenti, supporto, storage, CDN/sicurezza) sotto riservatezza. I dati carta sono elaborati esclusivamente dal processore conforme PCI-DSS, Waffo Pancake, e non sono memorizzati sui nostri server.\n- Quando richiesto da legge, ordine del tribunale o autorità competente.\n- In fusione o acquisizione, con avviso e tutele continue.\n- Con il tuo consenso preventivo per altri scopi.`,
+      `We verkopen uw persoonsgegevens niet, inclusief «verkoop» onder wetten zoals de CCPA. We delen informatie alleen:\n- Met dienstverleners (cloud, betalingen, support, opslag, CDN/beveiliging) onder geheimhouding. Kaartgegevens worden uitsluitend verwerkt door onze PCI-DSS-conforme verwerker Waffo Pancake en niet op onze servers opgeslagen.\n- Wanneer vereist door wet, rechterlijke uitspraak of bevoegde autoriteit.\n- Bij fusie of overname, met kennisgeving en voortdurende bescherming.\n- Met uw voorafgaande toestemming voor andere doeleinden.`,
+      `Nie sprzedajemy Twoich danych osobowych, w tym «sprzedaży» w rozumieniu ustaw takich jak CCPA. Udostępniamy informacje tylko:\n- Dostawcom (chmura, płatności, wsparcie, magazyn, CDN/bezpieczeństwo) pod poufnością. Dane karty przetwarza wyłącznie procesor zgodny z PCI-DSS, Waffo Pancake, i nie są przechowywane na naszych serwerach.\n- Gdy wymaga tego prawo, nakaz sądu lub organ.\n- Przy fuzji lub przejęciu, z powiadomieniem i dalszą ochroną.\n- Za Twoją uprzednią zgodą w innych celach.`,
+      `Nu vindem informațiile dvs. personale, inclusiv «vânzarea» conform legilor precum CCPA. Partajăm informații doar:\n- Cu furnizori (cloud, plăți, suport, stocare, CDN/securitate) sub confidențialitate. Datele cardului sunt procesate exclusiv de procesatorul conform PCI-DSS, Waffo Pancake, și nu sunt stocate pe serverele noastre.\n- Când legea, o ordonanță sau autoritatea competentă o cere.\n- La fuziune sau achiziție, cu notificare și protecții continue.\n- Cu consimțământul dvs. prealabil pentru alte scopuri.`,
+    ),
+  },
+  {
+    h: L('6. Seguridad', '6. Sécurité', '6. Sicherheit', '6. Segurança', '6. Sicurezza', '6. Beveiliging', '6. Bezpieczeństwo', '6. Securitate'),
+    b: L(
+      `- Cifrado en tránsito: TLS / HTTPS.\n- Almacenamiento: contraseñas y secretos similares con hash o cifrado.\n- Control de acceso: mínimo privilegio.\n- Los datos de tarjeta no pasan por nuestros servidores.\n\nSi ocurre un incidente de seguridad que afecte sus derechos, le notificaremos a usted y a las autoridades según corresponda en un plazo de {{breachNoticeHours}} horas desde el descubrimiento cuando aplique. Mantenga sus credenciales confidenciales.`,
+      `- Chiffrement en transit : TLS / HTTPS.\n- Stockage : mots de passe et secrets similaires hachés ou chiffrés.\n- Contrôle d’accès : moindre privilège.\n- Les données de carte ne transitent pas par nos serveurs.\n\nEn cas d’incident de sécurité affectant vos droits, nous vous notifierons ainsi que les autorités requises dans les {{breachNoticeHours}} heures suivant la découverte le cas échéant. Gardez vos identifiants confidentiels.`,
+      `- Transportverschlüsselung: TLS / HTTPS.\n- Speicherung: Passwörter und ähnliche Geheimnisse gehasht oder verschlüsselt.\n- Zugriffskontrolle: geringste Rechte.\n- Kartendaten passieren unsere Server nicht.\n\nBei Sicherheitsvorfällen, die Ihre Rechte betreffen, informieren wir Sie und Behörden innerhalb von {{breachNoticeHours}} Stunden nach Entdeckung, soweit anwendbar. Halten Sie Zugangsdaten geheim.`,
+      `- Encriptação em trânsito: TLS / HTTPS.\n- Armazenamento: palavras-passe e segredos similares com hash ou encriptação.\n- Controlo de acesso: mínimo privilégio.\n- Dados de cartão não passam pelos nossos servidores.\n\nSe ocorrer incidente de segurança que afete os seus direitos, notificaremos você e autoridades conforme exigido em {{breachNoticeHours}} horas após descoberta, quando aplicável. Mantenha credenciais confidenciais.`,
+      `- Crittografia in transito: TLS / HTTPS.\n- Archiviazione: password e segreti simili hashati o cifrati.\n- Controllo accessi: minimo privilegio.\n- I dati carta non passano dai nostri server.\n\nIn caso di incidente di sicurezza che incide sui tuoi diritti, ti notifieremo e le autorità entro {{breachNoticeHours}} ore dalla scoperta ove applicabile. Mantieni riservate le credenziali.`,
+      `- Transportversleuteling: TLS / HTTPS.\n- Opslag: wachtwoorden en vergelijkbare geheimen gehasht of versleuteld.\n- Toegangscontrole: minimale rechten.\n- Kaartgegevens raken onze servers niet.\n\nBij een beveiligingsincident dat uw rechten raakt, informeren we u en autoriteiten binnen {{breachNoticeHours}} uur na ontdekking waar van toepassing. Houd inloggegevens vertrouwelijk.`,
+      `- Szyfrowanie w transmisji: TLS / HTTPS.\n- Przechowywanie: hasła i podobne sekrety hashowane lub szyfrowane.\n- Kontrola dostępu: minimalne uprawnienia.\n- Dane karty nie przechodzą przez nasze serwery.\n\nW razie incydentu bezpieczeństwa wpływającego na Twoje prawa powiadomimy Cię i organy w ciągu {{breachNoticeHours}} godzin od wykrycia, gdy ma to zastosowanie. Zachowaj poufność danych logowania.`,
+      `- Criptare în tranzit: TLS / HTTPS.\n- Stocare: parole și secrete similare hash/cryptate.\n- Control acces: privilegiu minim.\n- Datele cardului nu trec prin serverele noastre.\n\nDacă apare un incident de securitate care vă afectează drepturile, vă vom notifica pe dvs. și autoritățile în {{breachNoticeHours}} ore de la descoperire, când se aplică. Păstrați confidențiale credențialele.`,
+    ),
+  },
+  {
+    h: L('7. Conservación', '7. Conservation', '7. Aufbewahrung', '7. Conservação', '7. Conservazione', '7. Bewaring', '7. Przechowywanie', '7. Păstrare'),
+    b: L(
+      `| Tipo de dato | Conservación | Tras el plazo |\n| --- | --- | --- |\n| Datos de cuenta | Mientras esté activa; {{accountRetentionDays}} días tras la baja | Eliminar o anonimizar |\n| Registros de transacciones | Normalmente {{transactionRetentionYears}} años (legal/fiscal) | Eliminar o archivar |\n| Soporte / feedback | {{feedbackRetentionYears}} años | Eliminación segura |\n| Registros de auditoría | {{securityLogRetentionMonths}} meses | Eliminación segura |\n| Datos en el dispositivo | Bajo su control | Desinstalar o borrar localmente |`,
+      `| Type de donnée | Conservation | Après expiration |\n| --- | --- | --- |\n| Données de compte | Tant que actif ; {{accountRetentionDays}} jours après suppression | Supprimer ou anonymiser |\n| Transactions | En général {{transactionRetentionYears}} ans (légal/fiscal) | Supprimer ou archiver |\n| Support / retours | {{feedbackRetentionYears}} ans | Suppression sécurisée |\n| Journaux d’audit | {{securityLogRetentionMonths}} mois | Suppression sécurisée |\n| Données sur l’appareil | Sous votre contrôle | Désinstaller ou effacer localement |`,
+      `| Datentyp | Aufbewahrung | Nach Ablauf |\n| --- | --- | --- |\n| Kontodaten | Solange aktiv; {{accountRetentionDays}} Tage nach Löschung | Löschen oder anonymisieren |\n| Transaktionen | Typisch {{transactionRetentionYears}} Jahre (rechtlich/steuerlich) | Löschen oder archivieren |\n| Support / Feedback | {{feedbackRetentionYears}} Jahre | Sichere Löschung |\n| Sicherheits-Audit-Logs | {{securityLogRetentionMonths}} Monate | Sichere Löschung |\n| Daten auf dem Gerät | Unter Ihrer Kontrolle | Deinstallieren oder lokal löschen |`,
+      `| Tipo de dado | Conservação | Após expiração |\n| --- | --- | --- |\n| Dados de conta | Enquanto ativa; {{accountRetentionDays}} dias após eliminação | Eliminar ou anonimizar |\n| Transações | Normalmente {{transactionRetentionYears}} anos (legal/fiscal) | Eliminar ou arquivar |\n| Suporte / feedback | {{feedbackRetentionYears}} anos | Eliminação segura |\n| Registos de auditoria | {{securityLogRetentionMonths}} meses | Eliminação segura |\n| Dados no dispositivo | Sob seu controlo | Desinstalar ou limpar localmente |`,
+      `| Tipo di dato | Conservazione | Dopo scadenza |\n| --- | --- | --- |\n| Dati account | Finché attivo; {{accountRetentionDays}} giorni dopo eliminazione | Eliminare o anonimizzare |\n| Transazioni | Di solito {{transactionRetentionYears}} anni (legale/fiscale) | Eliminare o archiviare |\n| Supporto / feedback | {{feedbackRetentionYears}} anni | Cancellazione sicura |\n| Log di audit | {{securityLogRetentionMonths}} mesi | Cancellazione sicura |\n| Dati sul dispositivo | Sotto il tuo controllo | Disinstallare o cancellare localmente |`,
+      `| Gegevenstype | Bewaring | Na afloop |\n| --- | --- | --- |\n| Accountgegevens | Zolang actief; {{accountRetentionDays}} dagen na verwijdering | Verwijderen of anonimiseren |\n| Transacties | Meestal {{transactionRetentionYears}} jaar (wettelijk/fiscaal) | Verwijderen of archiveren |\n| Support / feedback | {{feedbackRetentionYears}} jaar | Veilige verwijdering |\n| Beveiligingsauditlogs | {{securityLogRetentionMonths}} maanden | Veilige verwijdering |\n| Gegevens op apparaat | Onder uw controle | Deïnstalleren of lokaal wissen |`,
+      `| Typ danych | Okres | Po wygaśnięciu |\n| --- | --- | --- |\n| Dane konta | Dopóki aktywne; {{accountRetentionDays}} dni po usunięciu | Usunąć lub zanonimizować |\n| Transakcje | Zwykle {{transactionRetentionYears}} lat (prawo/podatki) | Usunąć lub zarchiwizować |\n| Wsparcie / opinie | {{feedbackRetentionYears}} lat | Bezpieczne usunięcie |\n| Logi audytu | {{securityLogRetentionMonths}} miesięcy | Bezpieczne usunięcie |\n| Dane na urządzeniu | Pod Twoją kontrolą | Odinstalować lub wyczyścić lokalnie |`,
+      `| Tip de date | Păstrare | După expirare |\n| --- | --- | --- |\n| Date cont | Cât timp e activ; {{accountRetentionDays}} zile după ștergere | Ștergere sau anonimizare |\n| Tranzacții | De obicei {{transactionRetentionYears}} ani (legal/fiscal) | Ștergere sau arhivare |\n| Suport / feedback | {{feedbackRetentionYears}} ani | Ștergere securizată |\n| Jurnale audit | {{securityLogRetentionMonths}} luni | Ștergere securizată |\n| Date pe dispozitiv | Sub controlul dvs. | Dezinstalare sau ștergere locală |`,
+    ),
+  },
+  {
+    h: L('8. Sus derechos', '8. Vos droits', '8. Ihre Rechte', '8. Os seus direitos', '8. I tuoi diritti', '8. Uw rechten', '8. Twoje prawa', '8. Drepturile dvs.'),
+    b: L(
+      `Para ejercer los derechos siguientes, contacte {{privacy}}. Procuramos responder en {{rightsResponseDays}} días naturales.\n\n| Derecho | Descripción |\n| --- | --- |\n| Información | Saber qué recopilamos y cómo lo usamos |\n| Acceso | Obtener copia de sus datos |\n| Rectificación | Corregir datos inexactos o incompletos |\n| Supresión | Solicitar eliminación en ciertos casos |\n| Limitación | Pausar el tratamiento en ciertos casos |\n| Portabilidad | Recibir datos en formato legible por máquina |\n| Oposición | Oponerse a tratamientos por interés legítimo o marketing |\n| Retirar consentimiento | Retirar tratamientos basados en consentimiento |\n\nTambién puede reclamar ante su autoridad de protección de datos local.`,
+      `Pour exercer les droits ci-dessous, contactez {{privacy}}. Nous visons une réponse sous {{rightsResponseDays}} jours calendaires.\n\n| Droit | Description |\n| --- | --- |\n| Information | Savoir ce que nous collectons et comment nous l’utilisons |\n| Accès | Obtenir une copie de vos données |\n| Rectification | Corriger des données inexactes ou incomplètes |\n| Effacement | Demander la suppression dans certains cas |\n| Limitation | Suspendre le traitement dans certains cas |\n| Portabilité | Recevoir vos données dans un format lisible par machine |\n| Opposition | S’opposer au traitement par intérêt légitime ou marketing |\n| Retrait du consentement | Retirer un traitement basé sur le consentement |\n\nVous pouvez aussi saisir votre autorité de protection des données locale.`,
+      `Zur Ausübung der folgenden Rechte kontaktieren Sie {{privacy}}. Wir antworten innerhalb von {{rightsResponseDays}} Kalendertagen.\n\n| Recht | Beschreibung |\n| --- | --- |\n| Information | Wissen, was wir erheben und wie wir es nutzen |\n| Auskunft | Kopie Ihrer personenbezogenen Daten erhalten |\n| Berichtigung | Unrichtige oder unvollständige Daten korrigieren |\n| Löschung | Löschung in bestimmten Fällen verlangen |\n| Einschränkung | Verarbeitung in bestimmten Fällen aussetzen |\n| Datenübertragbarkeit | Daten in maschinenlesbarem Format erhalten |\n| Widerspruch | Widerspruch gegen berechtigtes Interesse oder Marketing |\n| Widerruf der Einwilligung | Einwilligungsbasierte Verarbeitung widerrufen |\n\nSie können sich auch bei Ihrer Datenschutzaufsicht beschweren.`,
+      `Para exercer os direitos abaixo, contacte {{privacy}}. Respondemos em {{rightsResponseDays}} dias de calendário.\n\n| Direito | Descrição |\n| --- | --- |\n| Informação | Saber o que recolhemos e como usamos |\n| Acesso | Obter cópia dos seus dados |\n| Retificação | Corrigir dados inexatos ou incompletos |\n| Apagamento | Pedir eliminação em certos casos |\n| Limitação | Suspender tratamento em certos casos |\n| Portabilidade | Receber dados em formato legível por máquina |\n| Oposição | Opor-se a tratamento por interesse legítimo ou marketing |\n| Retirar consentimento | Retirar tratamento baseado em consentimento |\n\nTambém pode reclamar junto da autoridade de proteção de dados local.`,
+      `Per esercitare i diritti seguenti, contatta {{privacy}}. Rispondiamo entro {{rightsResponseDays}} giorni di calendario.\n\n| Diritto | Descrizione |\n| --- | --- |\n| Informazione | Sapere cosa raccogliamo e come lo usiamo |\n| Accesso | Ottenere copia dei tuoi dati |\n| Rettifica | Correggere dati inesatti o incompleti |\n| Cancellazione | Richiedere eliminazione in certi casi |\n| Limitazione | Sospendere trattamento in certi casi |\n| Portabilità | Ricevere dati in formato leggibile da macchina |\n| Opposizione | Opporsi a trattamento per interesse legittimo o marketing |\n| Revoca consenso | Revocare trattamento basato su consenso |\n\nPuoi anche reclamare presso l’autorità locale per la protezione dei dati.`,
+      `Neem contact op met {{privacy}} om onderstaande rechten uit te oefenen. We streven naar antwoord binnen {{rightsResponseDays}} kalenderdagen.\n\n| Recht | Beschrijving |\n| --- | --- |\n| Informatie | Weten wat we verzamelen en hoe we het gebruiken |\n| Inzage | Kopie van uw gegevens verkrijgen |\n| Rectificatie | Onjuiste of onvolledige gegevens corrigeren |\n| Wissing | Verwijdering verzoeken in bepaalde gevallen |\n| Beperking | Verwerking pauzeren in bepaalde gevallen |\n| Overdraagbaarheid | Gegevens in machineleesbaar formaat ontvangen |\n| Bezwaar | Bezwaar tegen gerechtvaardigd belang of marketing |\n| Toestemming intrekken | Verwerking op basis van toestemming intrekken |\n\nU kunt ook klagen bij uw lokale toezichthouder.`,
+      `Aby skorzystać z poniższych praw, napisz na {{privacy}}. Odpowiadamy w ciągu {{rightsResponseDays}} dni kalendarzowych.\n\n| Prawo | Opis |\n| --- | --- |\n| Informacja | Wiedzieć, co zbieramy i jak używamy |\n| Dostęp | Uzyskać kopię danych |\n| Sprostowanie | Poprawić nieprawidłowe lub niekompletne dane |\n| Usunięcie | Żądać usunięcia w określonych przypadkach |\n| Ograniczenie | Wstrzymać przetwarzanie w określonych przypadkach |\n| Przenoszenie | Otrzymać dane w formacie maszynowym |\n| Sprzeciw | Sprzeciwić się przetwarzaniu z uzasadnionego interesu lub marketingu |\n| Cofnięcie zgody | Cofnąć przetwarzanie oparte na zgodzie |\n\nMożesz też złożyć skargę do lokalnego organu ochrony danych.`,
+      `Pentru drepturile de mai jos, contactați {{privacy}}. Răspundem în {{rightsResponseDays}} zile calendaristice.\n\n| Drept | Descriere |\n| --- | --- |\n| Informare | Să știți ce colectăm și cum folosim |\n| Acces | Copie a datelor personale |\n| Rectificare | Corectarea datelor inexacte sau incomplete |\n| Ștergere | Solicitarea ștergerii în anumite cazuri |\n| Restricționare | Suspendarea prelucrării în anumite cazuri |\n| Portabilitate | Date în format lizibil automat |\n| Opoziție | Opoziție la interes legitim sau marketing |\n| Retragere consimțământ | Retragerea prelucrării bazate pe consimțământ |\n\nPuteți depune plângere la autoritatea locală de protecție a datelor.`,
+    ),
+  },
+  {
+    h: L('9. Marketing', '9. Marketing', '9. Marketing', '9. Marketing', '9. Marketing', '9. Marketing', '9. Marketing', '9. Marketing'),
+    b: L(
+      `No enviamos mensajes de marketing sin su consentimiento. Los avisos esenciales del servicio (facturación, seguridad, políticas) no son marketing. Si añadimos correo de marketing, incluirá opción de baja.`,
+      `Nous n’envoyons pas de messages marketing sans votre consentement. Les avis essentiels du service (facturation, sécurité, politiques) ne sont pas du marketing. Si nous ajoutons des e-mails marketing, une option de désabonnement sera incluse.`,
+      `Wir senden keine Marketingnachrichten ohne Ihre Einwilligung. Wesentliche Servicehinweise (Abrechnung, Sicherheit, Richtlinien) sind kein Marketing. Falls wir später Marketing-E-Mails hinzufügen, gibt es eine Abmeldeoption.`,
+      `Não enviamos mensagens de marketing sem o seu consentimento. Avisos essenciais do serviço (faturação, segurança, políticas) não são marketing. Se adicionarmos e-mail de marketing, incluirá opção de cancelamento.`,
+      `Non inviamo messaggi di marketing senza il tuo consenso. Gli avvisi essenziali di servizio (fatturazione, sicurezza, policy) non sono marketing. Se aggiungiamo e-mail di marketing, includerà opzione di disiscrizione.`,
+      `We sturen geen marketingberichten zonder uw toestemming. Essentiële serviceberichten (facturatie, beveiliging, beleid) zijn geen marketing. Als we later marketing-e-mail toevoegen, is er een afmeldoptie.`,
+      `Nie wysyłamy wiadomości marketingowych bez Twojej zgody. Istotne powiadomienia serwisowe (rozliczenia, bezpieczeństwo, polityki) nie są marketingiem. Jeśli dodamy e-mail marketingowy, będzie opcja wypisania.`,
+      `Nu trimitem mesaje de marketing fără consimțământul dvs. Notificările esențiale de serviciu (facturare, securitate, politici) nu sunt marketing. Dacă adăugăm e-mail de marketing, va include opțiune de dezabonare.`,
+    ),
+  },
+  {
+    h: L(
+      '10. Transferencias internacionales',
+      '10. Transferts internationaux',
+      '10. Internationale Übermittlungen',
+      '10. Transferências internacionais',
+      '10. Trasferimenti internazionali',
+      '10. Internationale doorgiften',
+      '10. Transfery międzynarodowe',
+      '10. Transferuri internaționale',
+    ),
+    b: L(
+      `Nuestro sitio, CDN, almacenamiento o procesador de pagos pueden tratar datos fuera de {{country}} (por ejemplo vía Cloudflare o infraestructura de Waffo Pancake). En transferencias internacionales usamos garantías contractuales y estándar del sector y solo transferimos a destinatarios con protección adecuada.`,
+      `Notre site, CDN, stockage ou processeur de paiements peut traiter des données hors {{country}} (par exemple via Cloudflare ou l’infrastructure Waffo Pancake). Lors de transferts internationaux, nous utilisons des garanties contractuelles et des normes sectorielles et ne transférons qu’à des destinataires offrant une protection adéquate.`,
+      `Unsere Website, CDN, Speicher oder Zahlungsdienstleister können Daten außerhalb von {{country}} verarbeiten (z. B. über Cloudflare oder Waffo-Pancake-Infrastruktur). Bei internationalen Übermittlungen nutzen wir vertragliche und branchenübliche Schutzmaßnahmen und übermitteln nur an Empfänger mit angemessenem Schutz.`,
+      `O nosso site, CDN, armazenamento ou processador de pagamentos pode tratar dados fora de {{country}} (por exemplo via Cloudflare ou infraestrutura Waffo Pancake). Em transferências internacionais usamos garantias contratuais e padrões do setor e só transferimos para destinatários com proteção adequada.`,
+      `Il nostro sito, CDN, storage o processore pagamenti può trattare dati al di fuori di {{country}} (ad esempio via Cloudflare o infrastruttura Waffo Pancake). Nei trasferimenti internazionali usiamo garanzie contrattuali e standard di settore e trasferiamo solo a destinatari con protezione adeguata.`,
+      `Onze website, CDN, opslag of betalingsverwerker kan gegevens buiten {{country}} verwerken (bijv. via Cloudflare of Waffo Pancake-infrastructuur). Bij internationale doorgiften gebruiken we contractuele en sectorstandaard waarborgen en geven we alleen door aan ontvangers met passende bescherming.`,
+      `Nasza strona, CDN, magazyn lub procesor płatności może przetwarzać dane poza {{country}} (np. przez Cloudflare lub infrastrukturę Waffo Pancake). Przy transferach międzynarodowych stosujemy gwarancje umowne i standardy branżowe i przekazujemy dane tylko odbiorcom z odpowiednią ochroną.`,
+      `Site-ul, CDN-ul, stocarea sau procesatorul de plăți pot prelucra date în afara {{country}} (de ex. prin Cloudflare sau infrastructura Waffo Pancake). La transferuri internaționale folosim garanții contractuale și standarde din industrie și transferăm doar către destinatari cu protecție adecvată.`,
+    ),
+  },
+  {
+    h: L(
+      '11. Privacidad de menores',
+      '11. Confidentialité des enfants',
+      '11. Datenschutz von Kindern',
+      '11. Privacidade de menores',
+      '11. Privacy dei minori',
+      '11. Privacy van kinderen',
+      '11. Prywatność dzieci',
+      '11. Confidențialitatea copiilor',
+    ),
+    b: L(
+      `El Servicio está destinado a usuarios de {{minAge}} años o más. No recopilamos a sabiendas datos de menores por debajo de esa edad. Si cree que un menor nos proporcionó datos, contacte {{privacy}} y los eliminaremos con prontitud.`,
+      `Le Service s’adresse aux utilisateurs de {{minAge}} ans ou plus. Nous ne collectons pas sciemment d’informations auprès d’enfants en dessous de cet âge. Si vous pensez qu’un mineur nous a fourni des données, contactez {{privacy}} et nous les supprimerons rapidement.`,
+      `Der Dienst richtet sich an Nutzer ab {{minAge}} Jahren. Wir erheben wissentlich keine Daten von Kindern unter diesem Alter. Wenn Sie glauben, dass ein Minderjähriger uns Daten übermittelt hat, kontaktieren Sie {{privacy}} — wir löschen sie umgehend.`,
+      `O Serviço destina-se a utilizadores com {{minAge}} anos ou mais. Não recolhemos intencionalmente dados de crianças abaixo dessa idade. Se acredita que um menor nos forneceu dados, contacte {{privacy}} e eliminaremos de imediato.`,
+      `Il Servizio è destinato a utenti di almeno {{minAge}} anni. Non raccogliamo consapevolmente dati di minori sotto tale età. Se ritieni che un minore ci abbia fornito dati, contatta {{privacy}} e li elimineremo prontamente.`,
+      `De Dienst is bedoeld voor gebruikers van {{minAge}} jaar of ouder. We verzamelen niet bewust gegevens van kinderen onder die leeftijd. Als u denkt dat een minderjarige gegevens heeft verstrekt, neem contact op met {{privacy}} — we verwijderen ze snel.`,
+      `Usługa jest przeznaczona dla użytkowników w wieku co najmniej {{minAge}} lat. Nie zbieramy świadomie danych dzieci poniżej tego wieku. Jeśli uważasz, że nieletni przekazał nam dane, napisz na {{privacy}} — usuniemy je niezwłocznie.`,
+      `Serviciul este destinat utilizatorilor de {{minAge}} ani sau mai mult. Nu colectăm în mod conștient date de la copii sub această vârstă. Dacă credeți că un minor ne-a furnizat date, contactați {{privacy}} și le vom șterge prompt.`,
+    ),
+  },
+  {
+    h: L(
+      '12. Enlaces de terceros',
+      '12. Liens tiers',
+      '12. Links Dritter',
+      '12. Ligações de terceiros',
+      '12. Link di terze parti',
+      '12. Links naar derden',
+      '12. Linki stron trzecich',
+      '12. Linkuri către terți',
+    ),
+    b: L(
+      `El Servicio puede enlazar a terceros (descargas, pago). Esta política solo aplica a la información que recopilamos directamente. No somos responsables de las prácticas de terceros; revise sus políticas antes de usarlas.`,
+      `Le Service peut contenir des liens vers des tiers (hébergement de téléchargements, paiement). Cette politique s’applique uniquement aux informations que nous collectons directement. Nous ne sommes pas responsables des pratiques des tiers ; consultez leurs politiques avant utilisation.`,
+      `Der Dienst kann Links zu Dritten enthalten (Download-Hosting, Zahlung). Diese Erklärung gilt nur für Informationen, die wir direkt erheben. Wir sind nicht verantwortlich für Praktiken Dritter; prüfen Sie deren Richtlinien vor der Nutzung.`,
+      `O Serviço pode ligar a terceiros (alojamento de transferências, pagamento). Esta política aplica-se apenas à informação que recolhemos diretamente. Não somos responsáveis pelas práticas de terceiros; reveja as respetivas políticas antes de usar.`,
+      `Il Servizio può collegarsi a terze parti (hosting download, pagamento). Questa informativa si applica solo alle informazioni che raccogliamo direttamente. Non siamo responsabili delle pratiche di terzi; consulta le loro policy prima dell’uso.`,
+      `De Dienst kan linken naar derden (downloadhosting, betaling). Dit beleid geldt alleen voor informatie die wij direct verzamelen. Wij zijn niet verantwoordelijk voor praktijken van derden; lees hun beleid vóór gebruik.`,
+      `Usługa może linkować do stron trzecich (hosting pobrań, płatność). Niniejsza polityka dotyczy tylko informacji zbieranych bezpośrednio przez nas. Nie odpowiadamy za praktyki stron trzecich; zapoznaj się z ich politykami przed użyciem.`,
+      `Serviciul poate conține linkuri către terți (găzduire descărcări, plată). Această politică se aplică doar informațiilor pe care le colectăm direct. Nu suntem responsabili pentru practicile terților; consultați politicile lor înainte de utilizare.`,
+    ),
+  },
+  {
+    h: L('13. Cambios', '13. Modifications', '13. Änderungen', '13. Alterações', '13. Modifiche', '13. Wijzigingen', '13. Zmiany', '13. Modificări'),
+    b: L(
+      `En cambios importantes, avisaremos al menos {{privacyChangeNoticeDays}} días antes por el sitio o su correo registrado y actualizaremos la fecha «Última actualización». El uso continuado tras la fecha efectiva implica aceptación.`,
+      `Pour des modifications importantes, nous préviendrons au moins {{privacyChangeNoticeDays}} jours à l’avance via le site ou votre e-mail enregistré et mettrons à jour la date « Dernière mise à jour ». L’utilisation continue après la date d’effet vaut acceptation.`,
+      `Bei wesentlichen Änderungen informieren wir mindestens {{privacyChangeNoticeDays}} Tage im Voraus über die Website oder Ihre registrierte E-Mail und aktualisieren das Datum „Zuletzt aktualisiert“. Fortgesetzte Nutzung nach dem Wirksamkeitsdatum gilt als Zustimmung.`,
+      `Em alterações importantes, avisaremos pelo menos {{privacyChangeNoticeDays}} dias antes pelo site ou e-mail registado e atualizaremos a data «Última atualização». O uso continuado após a data efetiva implica aceitação.`,
+      `Per modifiche importanti, avviseremo almeno {{privacyChangeNoticeDays}} giorni prima tramite sito o e-mail registrata e aggiorneremo la data «Ultimo aggiornamento». L’uso continuato dopo la data effettiva costituisce accettazione.`,
+      `Bij materiële wijzigingen stellen we u minstens {{privacyChangeNoticeDays}} dagen van tevoren op de hoogte via de site of uw geregistreerde e-mail en werken we de datum «Laatst bijgewerkt» bij. Voortgezet gebruik na de ingangsdatum geldt als acceptatie.`,
+      `Przy istotnych zmianach powiadomimy co najmniej {{privacyChangeNoticeDays}} dni wcześniej przez stronę lub zarejestrowany e-mail i zaktualizujemy datę «Ostatnia aktualizacja». Dalsze korzystanie po dacie wejścia w życie oznacza akceptację.`,
+      `Pentru modificări importante, vom anunța cu cel puțin {{privacyChangeNoticeDays}} zile înainte prin site sau e-mail înregistrat și vom actualiza data «Ultima actualizare». Utilizarea continuă după data efectivă constituie acceptare.`,
+    ),
+  },
+  {
+    h: L('14. Contacto', '14. Contact', '14. Kontakt', '14. Contacto', '14. Contatti', '14. Contact', '14. Kontakt', '14. Contact'),
+    b: L(
+      `- Privacidad: {{privacy}}\n- Soporte: {{support}}\n- Nombre: {{legalName}}\n- Sitio web: {{site}}\n- O use el formulario de comentarios de este sitio\n\nEsta política no constituye asesoramiento legal. {{legalName}} · {{site}}`,
+      `- Confidentialité : {{privacy}}\n- Assistance : {{support}}\n- Nom : {{legalName}}\n- Site web : {{site}}\n- Ou utilisez le formulaire de retour sur ce site\n\nCette politique ne constitue pas un conseil juridique. {{legalName}} · {{site}}`,
+      `- Datenschutz: {{privacy}}\n- Support: {{support}}\n- Name: {{legalName}}\n- Website: {{site}}\n- Oder nutzen Sie das Feedback-Formular auf dieser Website\n\nDiese Erklärung ist keine Rechtsberatung. {{legalName}} · {{site}}`,
+      `- Privacidade: {{privacy}}\n- Suporte: {{support}}\n- Nome: {{legalName}}\n- Site: {{site}}\n- Ou use o formulário de feedback deste site\n\nEsta política não constitui aconselhamento jurídico. {{legalName}} · {{site}}`,
+      `- Privacy: {{privacy}}\n- Supporto: {{support}}\n- Nome: {{legalName}}\n- Sito web: {{site}}\n- Oppure usa il modulo feedback su questo sito\n\nQuesta informativa non è consulenza legale. {{legalName}} · {{site}}`,
+      `- Privacy: {{privacy}}\n- Support: {{support}}\n- Naam: {{legalName}}\n- Website: {{site}}\n- Of gebruik het feedbackformulier op deze site\n\nDit beleid is geen juridisch advies. {{legalName}} · {{site}}`,
+      `- Prywatność: {{privacy}}\n- Wsparcie: {{support}}\n- Nazwa: {{legalName}}\n- Strona: {{site}}\n- Lub formularz opinii na tej stronie\n\nPolityka nie stanowi porady prawnej. {{legalName}} · {{site}}`,
+      `- Confidențialitate: {{privacy}}\n- Suport: {{support}}\n- Nume: {{legalName}}\n- Site: {{site}}\n- Sau formularul de feedback de pe acest site\n\nPolitica nu constituie consultanță juridică. {{legalName}} · {{site}}`,
+    ),
+  },
+];

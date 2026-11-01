@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@vloamclip/layouts/BaseLayout.astro';
+import ChangelogPage from '@shared/content/ChangelogPage.astro';
+import { readChangelog } from '@shared/content/read-changelog';
+import { readSiteDownloads } from '@shared/content/site-downloads';
+import { getLang, useTranslations, localePath } from '@vloamclip/i18n/ui';
+import { prefixedLocales } from '@vloamclip/i18n/config';
+import { shellAlternatePaths } from '@shared/locale-paths';
+
+export function getStaticPaths() {
+  return prefixedLocales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const downloads = readSiteDownloads('vloamclip');
+const { entries } = readChangelog('vloamclip');
+---
+
+<BaseLayout
+  title={t.changelog.title}
+  description={t.changelog.description}
+  faq={[]}
+  alternatePaths={shellAlternatePaths('changelog/')}
+>
+  <ChangelogPage
+    title={t.changelog.title}
+    description={t.changelog.description}
+    heading={t.changelog.heading}
+    lead={t.changelog.lead}
+    entries={entries}
+    lang={lang}
+    homeHref={localePath(lang)}
+    labels={t.changelog}
+    siteName="VloamClip"
+    downloadMac={downloads.mac}
+    downloadWin={downloads.win}
+  />
+</BaseLayout>

@@ -1,0 +1,80 @@
+---
+export type FeedbackLabels = {
+  title: string;
+  sub: string;
+  contentLabel: string;
+  contentPlaceholder: string;
+  contactLabel: string;
+  contactPlaceholder: string;
+  submit: string;
+  sending: string;
+  success: string;
+  errorGeneric: string;
+  errorContact: string;
+  errorContent: string;
+};
+
+interface Props {
+  appName: string;
+  apiUrl?: string;
+  labels: FeedbackLabels;
+}
+
+const {
+  appName,
+  apiUrl = 'https://api.vloam.com/v1/feedback/submit',
+  labels,
+} = Astro.props;
+---
+
+<section
+  id="feedback"
+  class="feedback"
+  data-feedback-root
+  data-app-name={appName}
+  data-api-url={apiUrl}
+  data-sending={labels.sending}
+  data-success={labels.success}
+  data-error-generic={labels.errorGeneric}
+  data-error-contact={labels.errorContact}
+  data-error-content={labels.errorContent}
+>
+  <div class="feedback__inner">
+    <header class="feedback__intro">
+      <h2>{labels.title}</h2>
+      <p>{labels.sub}</p>
+    </header>
+
+    <form class="feedback__form" data-feedback-form novalidate>
+      <label class="feedback__field">
+        <span>{labels.contentLabel}</span>
+        <textarea
+          name="content"
+          rows="5"
+          maxlength="2000"
+          required
+          placeholder={labels.contentPlaceholder}
+        ></textarea>
+      </label>
+      <label class="feedback__field">
+        <span>{labels.contactLabel}</span>
+        <input
+          type="text"
+          name="contact"
+          required
+          autocomplete="email"
+          inputmode="email"
+          placeholder={labels.contactPlaceholder}
+        />
+      </label>
+      <div class="feedback__actions">
+        <button type="submit" class="btn" data-feedback-submit>{labels.submit}</button>
+        <p class="feedback__status" data-feedback-status hidden></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import './feedback-form';
+</script>

@@ -1,0 +1,73 @@
+---
+import './site-nav.css';
+import type { SiteNavConfig } from './site-nav-types';
+
+interface Props extends SiteNavConfig {}
+
+const {
+  siteName,
+  homeHref,
+  links,
+  localeLinks,
+  currentLocale,
+  langLabel,
+  downloadHref,
+  downloadLabel,
+  navAria,
+  menuLabel,
+} = Astro.props;
+---
+
+<header class="site-nav">
+  <div class="site-nav__inner">
+    <a class="site-nav__brand" href={homeHref}>
+      <img src="/appicon.png" alt="" width="26" height="26" />
+      {siteName}
+    </a>
+
+    <nav class="site-nav__links" aria-label={navAria}>
+      {
+        links.map((link) => (
+          <a href={link.href} class:list={[link.isActive && 'is-active']}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <details class="site-nav__drawer">
+      <summary>{menuLabel}</summary>
+      <nav class="site-nav__drawer-panel" aria-label={navAria}>
+        {
+          links.map((link) => (
+            <a href={link.href} class:list={[link.isActive && 'is-active']}>
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+    </details>
+
+    <div class="site-nav__end">
+      <div class="site-nav__lang">
+        <label class="site-nav__lang-label visually-hidden" for="site-lang-select">{langLabel}</label>
+        <select
+          id="site-lang-select"
+          class="site-nav__lang-select"
+          name="language"
+          aria-label={langLabel}
+          onchange="window.location.href = this.value + window.location.search"
+        >
+          {
+            localeLinks.map((link) => (
+              <option value={link.href} selected={link.code === currentLocale}>
+                {link.label}
+              </option>
+            ))
+          }
+        </select>
+      </div>
+      <a class="site-nav__cta" href={downloadHref}>{downloadLabel}</a>
+    </div>
+  </div>
+</header>

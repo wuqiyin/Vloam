@@ -1,0 +1,282 @@
+---
+import type { FeatureIndexItem } from './feature-index';
+
+interface Props {
+  heading: string;
+  lead: string;
+  items: FeatureIndexItem[];
+  homeHref: string;
+  downloadMac: string;
+  downloadWin: string;
+  variant?: 'default' | 'alternatives' | 'guides';
+  labels: {
+    downloadMac: string;
+    downloadWin: string;
+    explore: string;
+    backHome: string;
+  };
+}
+
+const {
+  heading,
+  lead,
+  items,
+  homeHref,
+  downloadMac,
+  downloadWin,
+  labels,
+  variant = 'default',
+} = Astro.props;
+const isZh = Astro.url.pathname.startsWith('/zh/');
+const formatDate = (value: string) =>
+  new Intl.DateTimeFormat(isZh ? 'zh-CN' : 'en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${value}T00:00:00Z`));
+---
+
+<main class="features-index" data-variant={variant}>
+  <div class="features-index__inner">
+    <h1>{heading}</h1>
+    <p class="features-index__lead">{lead}</p>
+
+    <div class="features-index__grid">
+      {
+        items.map((item) => (
+          <a class="features-index__card" href={item.href}>
+            {
+              variant === 'alternatives' ? (
+                <div class="features-index__compare-mark" aria-hidden="true">
+                  <span>{item.kicker.replace(/ ALTERNATIVE| 替代/g, '')}</span>
+                  <span>VS</span>
+                  <span>VloamClip</span>
+                </div>
+              ) : (
+                <p class="kicker">{item.kicker}</p>
+              )
+            }
+            <h2>{item.title}</h2>
+            <p>{item.description}</p>
+            {
+              variant === 'guides' && (item.publishedDate || item.readingMinutes) && (
+                <p class="features-index__meta">
+                  {item.publishedDate && <time datetime={item.publishedDate}>{formatDate(item.publishedDate)}</time>}
+                  {item.readingMinutes && (
+                    <span>{item.readingMinutes} {isZh ? '分钟阅读' : 'min read'}</span>
+                  )}
+                </p>
+              )
+            }
+            <span class="features-index__more">{labels.explore}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="features-index__cta" data-guide-cta={variant === 'guides' || undefined}>
+      {
+        variant !== 'guides' && (
+          <>
+            <a class="btn" data-download="mac" href={downloadMac} rel="noopener noreferrer">
+              {labels.downloadMac}
+            </a>
+            <a class="btn btn--ghost" data-download="win" href={downloadWin} rel="noopener noreferrer">
+              {labels.downloadWin}
+            </a>
+          </>
+        )
+      }
+      <a class="btn btn--ghost" href={homeHref}>{labels.backHome}</a>
+    </div>
+  </div>
+</main>
+
+<style>
+  .features-index {
+    padding: clamp(2rem, 6vw, 3.5rem) 0 4rem;
+    background: var(--bg, #f3f5f8);
+    min-height: calc(100vh - 4rem);
+  }
+
+  .features-index__inner {
+    width: 100%;
+    max-width: var(--shell, 70rem);
+    margin: 0 auto;
+    padding-inline: var(--gutter, 1.25rem);
+  }
+
+  .features-index h1 {
+    font-size: clamp(1.85rem, 4vw, 2.5rem);
+    letter-spacing: -0.04em;
+    margin-bottom: 0.75rem;
+  }
+
+  .features-index__lead {
+    color: var(--muted, #5c6a7c);
+    line-height: 1.55;
+    max-width: 40rem;
+    margin-bottom: 2rem;
+  }
+
+  .features-index__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .features-index__card {
+    display: block;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--line, #d5dbe5);
+    border-radius: var(--radius, 12px);
+    background: var(--bg-elevated, #fff);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .features-index__card:hover {
+    border-color: var(--accent, #3d6eb5);
+    box-shadow: 0 10px 24px -18px rgba(28, 36, 48, 0.35);
+  }
+
+  .features-index__card:focus-visible {
+    outline: 3px solid var(--accent-ring, rgba(61, 110, 181, 0.22));
+    outline-offset: 3px;
+  }
+
+  .features-index[data-variant='guides'] .features-index__card:first-child {
+    grid-column: 1 / -1;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border-color: color-mix(in srgb, var(--accent, #3d6eb5) 28%, var(--line, #d5dbe5));
+  }
+
+  .features-index[data-variant='guides'] .features-index__card:first-child h2 {
+    max-width: 42rem;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+  }
+
+  .features-index__compare-mark {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--faint, #69778b);
+    font-family: var(--mono, ui-monospace, monospace);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .features-index__compare-mark span:nth-child(2) {
+    color: var(--accent, #3d6eb5);
+  }
+
+  .features-index__card .kicker {
+    margin-bottom: 0.5rem;
+    color: var(--accent, #3d6eb5);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+  }
+
+  .features-index__card h2 {
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.45rem;
+  }
+
+  .features-index__card p {
+    color: var(--muted, #5c6a7c);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .features-index__card .features-index__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin-top: 0.85rem;
+    color: var(--faint, #69778b);
+    font-family: var(--mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+  }
+
+  .features-index__more {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: var(--accent, #3d6eb5);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .features-index__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .features-index__cta[data-guide-cta] {
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--line, #d5dbe5);
+  }
+
+  .features-index .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.1rem;
+    border-radius: var(--radius-sm, 8px);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--accent, #3d6eb5);
+    color: #fff;
+    border: 1px solid transparent;
+  }
+
+  .features-index .btn--ghost {
+    background: transparent;
+    color: var(--ink, #1c2430);
+    border-color: var(--line, #d5dbe5);
+  }
+
+  @media (max-width: 44rem) {
+    .features-index__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .features-index[data-variant='guides'] .features-index__card:first-child {
+      grid-column: auto;
+    }
+  }
+</style>
+
+<script>
+  async function applySiteConfig() {
+    try {
+      const res = await fetch('/site.config.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const cfg = await res.json();
+      const downloads = cfg.downloads;
+      if (!downloads || typeof downloads !== 'object') return;
+      if (typeof downloads.mac === 'string' && downloads.mac) {
+        document.querySelectorAll('[data-download="mac"]').forEach((el) => {
+          el.setAttribute('href', downloads.mac);
+        });
+      }
+      if (typeof downloads.win === 'string' && downloads.win) {
+        document.querySelectorAll('[data-download="win"]').forEach((el) => {
+          el.setAttribute('href', downloads.win);
+        });
+      }
+    } catch {
+      /* keep build-time fallbacks */
+    }
+  }
+  applySiteConfig();
+</script>
