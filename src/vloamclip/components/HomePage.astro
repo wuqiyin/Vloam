@@ -36,8 +36,6 @@ const featuresHref = `${localePath(lang)}#features`;
 const pricingHref = `${localePath(lang)}#pricing`;
 const termsHref = lang === 'en' ? '/terms/' : `/${lang}/terms/`;
 const privacyHref = lang === 'en' ? '/privacy/' : `/${lang}/privacy/`;
-const queueHref = `${localePath(lang)}#features`;
-const guideHref = lang === 'en' ? '/articles/' : `/${lang}/articles/`;
 const checkoutProductKey = lang === 'zh' ? 'vloamclip_zh' : 'vloamclip';
 const showcases = SHOWCASE_IDS.map((id) => t.features.rows.find((row) => row.id === id)).filter(
   (row): row is (typeof t.features.rows)[number] => row != null,
@@ -68,12 +66,7 @@ const shotAlt = {
             </div>
             <h1>{t.hero.h1}</h1>
             <p class="hero__tagline">{t.hero.tagline}</p>
-            <p class="hero__sub">
-              {t.hero.sub}{' '}
-              <a class="hero__value-link" href={queueHref}>{t.hero.valueFeature}</a>
-              <span class="hero__cta-sep" aria-hidden="true">·</span>
-              <a class="hero__value-link" href={guideHref}>{t.hero.valueGuide}</a>
-            </p>
+            <p class="hero__sub">{t.hero.sub}</p>
             {
               t.hero.definition && (
                 <p class="hero__definition">{t.hero.definition}</p>

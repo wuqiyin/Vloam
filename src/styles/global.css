@@ -37,6 +37,11 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
+section[id],
+div[id] {
+  scroll-margin-top: 5rem;
+}
+
 body {
   min-height: 100vh;
   display: flex;
