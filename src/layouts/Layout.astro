@@ -207,13 +207,13 @@ const structuredData = {
           <nav class="nav-links" id="siteNav">
             {isClip && clipT ? (
               <>
-                <a href={articlesUrl}>{t.nav.notes}</a>
                 <a href={changelogHref} class:list={[{ "is-active": isChangelog }]}>{clipT.nav.changelog}</a>
               </>
             ) : (
               <>
+                <a href={clipUrl}>VloamClip</a>
+                <a href={dbUrl} target="_blank" rel="noopener">VloamDb</a>
                 <a href={articlesUrl}>{t.nav.notes}</a>
-                <a href={securityUrl}>{t.nav.security}</a>
                 <a href={aboutUrl}>{t.nav.about}</a>
               </>
             )}
