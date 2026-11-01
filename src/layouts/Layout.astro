@@ -44,6 +44,10 @@ const clipT = isClip ? useClipTranslations(lang) : null;
 const clipHomeHref = isClip ? clipLocalePath(lang) : clipUrl;
 const changelogHref = isClip ? clipLocalePath(lang, 'changelog/') : '';
 const downloadHref = `${clipHomeHref}#get`;
+const absClipUrl = new URL(clipUrl, siteUrl).href;
+const ogImage = isClip
+  ? (lang === defaultLocale ? 'https://vloam.com/clip/og.jpg' : `https://vloam.com/clip/og/${lang}.jpg`)
+  : 'https://vloam.com/appicon.png';
 
 const isChangelog = pathname.includes('changelog');
 
@@ -59,7 +63,6 @@ const structuredData = {
       "description": t.meta.description,
       "sameAs": [
         dbUrl,
-        clipUrl,
         mermaidUrl,
         adhdUrl,
         bpdUrl,
@@ -87,8 +90,13 @@ const structuredData = {
       "name": "VloamClip",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "macOS, Windows",
-      "url": clipUrl,
-      "description": t.products.clip.desc
+      "url": absClipUrl,
+      "description": t.products.clip.desc,
+      "offers": {
+        "@type": "Offer",
+        "price": "5.99",
+        "priceCurrency": "USD"
+      }
     },
     {
       "@type": "WebApplication",
@@ -164,13 +172,14 @@ const structuredData = {
     {locales.filter(l => l !== lang).map(l => (
       <meta property="og:locale:alternate" content={ogLocales[l]} />
     ))}
-    <meta property="og:image" content="https://vloam.com/favicon.svg" />
+    <meta property="og:image" content={ogImage} />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary" />
+    <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={pageTitle} />
     <meta property="twitter:description" content={pageDesc} />
+    <meta property="twitter:image" content={ogImage} />
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
