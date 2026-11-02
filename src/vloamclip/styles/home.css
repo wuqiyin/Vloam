@@ -1476,11 +1476,11 @@
       text-align: center;
     }
 
-    .hero__rail :global(.paste-flow--stack) {
+    .hero__rail .paste-flow--stack {
       align-items: center;
     }
 
-    .hero__rail :global(.paste-flow--stack .paste-flow__sep) {
+    .hero__rail .paste-flow--stack .paste-flow__sep {
       margin-left: 0;
     }
 

@@ -1,43 +1,37 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import ArticleLayout from '../components/ArticleLayout.astro';
 import { defaultLocale } from '../i18n/config';
 import { useTranslations } from '../i18n/translations';
-import '../styles/global.css';
 
 const t = useTranslations(defaultLocale);
 ---
 
-<Layout lang={defaultLocale}>
-  <div class="container article-page">
-    <header class="article-header">
-      <span class="section-label">Legal Terms</span>
-      <h1>{t.termsPage.title}</h1>
-      <p class="article-subtitle">{t.termsPage.subtitle}</p>
-      <div class="article-date-meta">{t.termsPage.updatedDate}</div>
-    </header>
+<ArticleLayout
+  lang={defaultLocale}
+  label="Legal Terms"
+  title={t.termsPage.title}
+  subtitle={t.termsPage.subtitle}
+  updatedDate={t.termsPage.updatedDate}
+>
+  {t.termsPage.sections.map((sec) => (
+    <section class="content-block">
+      <h2>{sec.title}</h2>
+      <p>{sec.content}</p>
+      {sec.points && (
+        <ul class="policy-points">
+          {sec.points.map((pt) => (
+            <li>
+              <span class="bullet-dot">›</span>
+              <span>{pt}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ))}
 
-    <div class="article-body">
-      {t.termsPage.sections.map((sec) => (
-        <section class="content-block">
-          <h2>{sec.title}</h2>
-          <p>{sec.content}</p>
-          {sec.points && (
-            <ul class="policy-points">
-              {sec.points.map((pt) => (
-                <li>
-                  <span class="bullet-dot">›</span>
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ))}
-
-      <section class="content-block contact-block">
-        <h2>Legal Contact</h2>
-        <p>For questions or notices regarding these terms, please contact our legal desk at <a href="mailto:support@vloam.com" class="text-primary font-bold">support@vloam.com</a>.</p>
-      </section>
-    </div>
-  </div>
-</Layout>
+  <section class="content-block contact-block">
+    <h2>Legal Contact</h2>
+    <p>For questions or notices regarding these terms, please contact our legal desk at <a href="mailto:support@vloam.com" class="inline-link font-bold">support@vloam.com</a>.</p>
+  </section>
+</ArticleLayout>

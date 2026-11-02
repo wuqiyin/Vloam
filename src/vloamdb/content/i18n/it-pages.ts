@@ -112,7 +112,7 @@ export const itPages: Record<string, ContentPageData> = {
         label: "Modalità sola lettura in produzione",
       },
       {
-        href: "/it/guides/mysql-client-mac/",
+        href: "/it/db/articles/mysql-client-mac/",
         label: "Come scegliere un client MySQL su Mac",
       },
     ],
@@ -426,8 +426,8 @@ export const itPages: Record<string, ContentPageData> = {
       },
     ],
   },
-  "guides/mysql-client-mac": {
-    category: "guides",
+  "articles/mysql-client-mac": {
+    category: "articles",
     slug: "mysql-client-mac",
     order: 20,
     title: "Client MySQL per Mac: guida e download prova | VloamDb",
@@ -461,7 +461,7 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/guides/mysql-client-recommendations/",
+        href: "/it/db/articles/mysql-client-recommendations/",
         label: "Confronto dei migliori client MySQL",
       },
       {
@@ -557,7 +557,7 @@ export const itPages: Record<string, ContentPageData> = {
         label: "Alternativa a Navicat",
       },
       {
-        href: "/it/guides/mysql-client-mac/",
+        href: "/it/db/articles/mysql-client-mac/",
         label: "Client MySQL per Mac",
       },
     ],
@@ -723,7 +723,7 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/guides/mysql-client-windows/",
+        href: "/it/db/articles/mysql-client-windows/",
         label: "Client MySQL per Windows",
       },
       {
@@ -826,7 +826,7 @@ export const itPages: Record<string, ContentPageData> = {
         label: "Ricerca tabelle con doppio Shift",
       },
       {
-        href: "/it/guides/mysql-client-mac/",
+        href: "/it/db/articles/mysql-client-mac/",
         label: "Client MySQL per Mac",
       },
     ],
@@ -902,7 +902,7 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/guides/mysql-client-windows/",
+        href: "/it/db/articles/mysql-client-windows/",
         label: "Client MySQL per Windows",
       },
       {
@@ -978,14 +978,14 @@ export const itPages: Record<string, ContentPageData> = {
         label: "Alternativa a MySQL Workbench",
       },
       {
-        href: "/it/guides/mysql-client-windows/",
+        href: "/it/db/articles/mysql-client-windows/",
         label: "Guida al client MySQL per Windows",
       },
     ],
     peerLinks: peerLinks("heidi-sql", PEER_LABELS),
   },
-  "guides/mysql-client-windows": {
-    category: "guides",
+  "articles/mysql-client-windows": {
+    category: "articles",
     slug: "mysql-client-windows",
     order: 30,
     title: "Client MySQL per Windows: guida e download prova | VloamDb",
@@ -1015,11 +1015,11 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/guides/mysql-client-recommendations/",
+        href: "/it/db/articles/mysql-client-recommendations/",
         label: "Confronto dei migliori client MySQL",
       },
       {
-        href: "/it/guides/mysql-client-mac/",
+        href: "/it/db/articles/mysql-client-mac/",
         label: "Client MySQL per Mac",
       },
       {
@@ -1028,8 +1028,8 @@ export const itPages: Record<string, ContentPageData> = {
       },
     ],
   },
-  "guides/mysql-client-recommendations": {
-    category: "guides",
+  "articles/mysql-client-recommendations": {
+    category: "articles",
     slug: "mysql-client-recommendations",
     order: 1,
     title: "I migliori client MySQL nel 2026: 6 tool GUI a confronto",
@@ -1162,11 +1162,11 @@ export const itPages: Record<string, ContentPageData> = {
         label: "Alternativa a DBeaver per MySQL",
       },
       {
-        href: "/it/guides/mysql-client-mac/",
+        href: "/it/db/articles/mysql-client-mac/",
         label: "Come scegliere un client MySQL per Mac",
       },
       {
-        href: "/it/guides/mysql-client-windows/",
+        href: "/it/db/articles/mysql-client-windows/",
         label: "Come scegliere un client MySQL per Windows",
       },
       {

@@ -4,7 +4,7 @@ type L = { en: ContentPageData; zh: ContentPageData };
 
 export const mysqlClientRecommendationsGuide: L = {
   en: {
-    category: 'guides',
+    category: 'articles',
     slug: 'mysql-client-recommendations',
     order: 1,
     title: 'Best MySQL Clients in 2026: 6 GUI Tools Compared',
@@ -125,13 +125,13 @@ export const mysqlClientRecommendationsGuide: L = {
     related: [
       { href: '/alternatives/navicat/', label: 'Navicat alternative for MySQL' },
       { href: '/alternatives/dbeaver/', label: 'DBeaver alternative for MySQL' },
-      { href: '/guides/mysql-client-mac/', label: 'How to choose a MySQL client for Mac' },
-      { href: '/guides/mysql-client-windows/', label: 'How to choose a MySQL client for Windows' },
+      { href: '/db/articles/mysql-client-mac/', label: 'How to choose a MySQL client for Mac' },
+      { href: '/db/articles/mysql-client-windows/', label: 'How to choose a MySQL client for Windows' },
       { href: '/features/production-readonly/', label: 'Production read-only connections' },
     ],
   },
   zh: {
-    category: 'guides',
+    category: 'articles',
     slug: 'mysql-client-recommendations',
     order: 1,
     title: '2026 MySQL 客户端推荐：6 款可视化工具怎么选',
@@ -252,8 +252,8 @@ export const mysqlClientRecommendationsGuide: L = {
     related: [
       { href: '/zh/alternatives/navicat/', label: 'Navicat 替代方案' },
       { href: '/zh/alternatives/dbeaver/', label: 'DBeaver 替代方案' },
-      { href: '/zh/guides/mysql-client-mac/', label: 'Mac MySQL 客户端选型' },
-      { href: '/zh/guides/mysql-client-windows/', label: 'Windows MySQL 客户端选型' },
+      { href: '/zh/db/articles/mysql-client-mac/', label: 'Mac MySQL 客户端选型' },
+      { href: '/zh/db/articles/mysql-client-windows/', label: 'Windows MySQL 客户端选型' },
       { href: '/zh/features/production-readonly/', label: 'MySQL 生产库只读连接' },
     ],
   },

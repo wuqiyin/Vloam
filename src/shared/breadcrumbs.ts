@@ -42,8 +42,8 @@ export function buildBreadcrumbEntries(
     if (pathname !== indexPath) {
       entries.push({ name: labels.features, item: abs(indexPath) });
     }
-  } else if (category === 'guides') {
-    const indexPath = localePath(lang, 'guides/');
+  } else if (category === 'guides' || category === 'articles') {
+    const indexPath = localePath(lang, `${category}/`);
     if (pathname !== indexPath) {
       entries.push({ name: labels.guides, item: abs(indexPath) });
     }
@@ -68,6 +68,7 @@ function categoryFromPath(pathname: string): string | null {
   if (/\/alternatives(\/|$)/.test(pathname)) return 'alternatives';
   if (/\/features(\/|$)/.test(pathname)) return 'features';
   if (/\/guides(\/|$)/.test(pathname)) return 'guides';
+  if (/\/articles(\/|$)/.test(pathname)) return 'articles';
   if (/\/changelog\/?$/.test(pathname)) return 'changelog';
   return null;
 }

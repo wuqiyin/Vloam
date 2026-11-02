@@ -89,17 +89,17 @@ const en =
       chooserItems: [
         {
           q: 'I only use MySQL on Mac all week',
-          href: 'guides/mysql-client-mac/',
+          href: 'articles/mysql-client-mac/',
           label: 'Mac MySQL client guide',
         },
         {
           q: 'I need a fast Windows GUI for daily SELECT work',
-          href: 'guides/mysql-client-windows/',
+          href: 'articles/mysql-client-windows/',
           label: 'Windows MySQL client guide',
         },
         {
           q: 'I am comparing Navicat / DBeaver / DataGrip first',
-          href: 'guides/mysql-client-recommendations/',
+          href: 'articles/mysql-client-recommendations/',
           label: 'Best MySQL clients compared',
         },
         {
@@ -119,19 +119,19 @@ const en =
           body: 'Trial download, Double-Shift search, and production read-only in one place.',
         },
         {
-          href: 'guides/mysql-client-recommendations/',
+          href: 'articles/mysql-client-recommendations/',
           kicker: 'Compare',
           title: 'Best MySQL clients in 2026',
           body: 'Six GUIs compared by daily workflow—not feature-list length.',
         },
         {
-          href: 'guides/mysql-client-mac/',
+          href: 'articles/mysql-client-mac/',
           kicker: 'Mac',
           title: 'How to pick a MySQL client on Mac',
           body: 'Apple Silicon, SSH, read-only prod, and a one-hour trial loop.',
         },
         {
-          href: 'guides/mysql-client-windows/',
+          href: 'articles/mysql-client-windows/',
           kicker: 'Windows',
           title: 'Fast MySQL client for Windows 10/11',
           body: 'Lean installers, keyboard search, and staging-first evaluation.',
@@ -178,12 +178,12 @@ const en =
       backHome: 'Back to home',
     },
     guidesIndex: {
-      title: 'MySQL Client Guides for Mac & Windows | VloamDb',
+      title: 'MySQL Client Articles for Mac & Windows | VloamDb',
       description:
-        'Guides to choosing a MySQL GUI on macOS and Windows: SSH, read-only production, keyboard search, and trial downloads.',
-      heading: 'Guides',
+        'Articles on choosing a MySQL GUI on macOS and Windows: SSH, read-only production, keyboard search, and trial downloads.',
+      heading: 'Articles',
       lead: 'Practical ways to choose, test, and use a MySQL client without getting lost in feature lists.',
-      learnMore: 'Read guide',
+      learnMore: 'Read article',
       backHome: 'Back to home',
     },
     features: {
@@ -522,17 +522,17 @@ const zh =
       chooserItems: [
         {
           q: '一整周只在 Mac 上用 MySQL',
-          href: 'guides/mysql-client-mac/',
+          href: 'articles/mysql-client-mac/',
           label: 'Mac MySQL 客户端指南',
         },
         {
           q: 'Windows 上要快、要跑日常 SELECT',
-          href: 'guides/mysql-client-windows/',
+          href: 'articles/mysql-client-windows/',
           label: 'Windows MySQL 客户端指南',
         },
         {
           q: '先想对比 Navicat / DBeaver / DataGrip',
-          href: 'guides/mysql-client-recommendations/',
+          href: 'articles/mysql-client-recommendations/',
           label: '6 款客户端对比',
         },
         {
@@ -552,19 +552,19 @@ const zh =
           body: '试用下载、双击 Shift 搜表、生产只读，一页说清。',
         },
         {
-          href: 'guides/mysql-client-recommendations/',
+          href: 'articles/mysql-client-recommendations/',
           kicker: '对比',
           title: '2026 MySQL 客户端怎么选',
           body: '按日常流程比 6 款 GUI，而不是比功能目录长度。',
         },
         {
-          href: 'guides/mysql-client-mac/',
+          href: 'articles/mysql-client-mac/',
           kicker: 'Mac',
           title: 'Mac 上怎么选 MySQL 客户端',
           body: 'Apple Silicon、SSH、生产只读，以及一小时试用流程。',
         },
         {
-          href: 'guides/mysql-client-windows/',
+          href: 'articles/mysql-client-windows/',
           kicker: 'Windows',
           title: 'Windows 上选轻量 MySQL 客户端',
           body: '轻安装包、键盘搜表、先连 Staging 再决定。',
@@ -611,12 +611,12 @@ const zh =
       backHome: '返回首页',
     },
     guidesIndex: {
-      title: 'MySQL 客户端选型指南 — Mac / Windows | VloamDb',
+      title: 'MySQL 客户端文章 — Mac / Windows | VloamDb',
       description:
         'macOS 与 Windows 上如何选择 MySQL 图形客户端：SSH 隧道、生产只读、键盘搜表与 VloamDb 试用下载说明，含安装包链接。',
-      heading: '指南',
+      heading: '文章',
       lead: '从真实工作流出发，帮你选择、测试并用好日常 MySQL 桌面工具。',
-      learnMore: '阅读指南',
+      learnMore: '阅读全文',
       backHome: '返回首页',
     },
     features: {

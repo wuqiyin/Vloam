@@ -4,7 +4,7 @@ type L = { en: ContentPageData; zh: ContentPageData };
 
 export const mysqlClientMacGuide: L = {
   en: {
-    category: 'guides',
+    category: 'articles',
     slug: 'mysql-client-mac',
     order: 20,
     title: 'Fast MySQL Client for Mac — Download & Compare | VloamDb',
@@ -66,13 +66,13 @@ export const mysqlClientMacGuide: L = {
     ],
     related: [
       { href: '/mysql-client/', label: 'MySQL client hub & downloads' },
-      { href: '/guides/mysql-client-recommendations/', label: 'Best MySQL clients compared' },
+      { href: '/db/articles/mysql-client-recommendations/', label: 'Best MySQL clients compared' },
       { href: '/alternatives/navicat/', label: 'Navicat alternative' },
       { href: '/changelog/', label: 'Release notes' },
     ],
   },
   zh: {
-    category: 'guides',
+    category: 'articles',
     slug: 'mysql-client-mac',
     order: 20,
     title: '2026 Mac 上怎么选 MySQL 客户端（含下载试用）| VloamDb',
@@ -130,7 +130,7 @@ export const mysqlClientMacGuide: L = {
     ],
     related: [
       { href: '/zh/mysql-client/', label: 'MySQL 客户端选型与下载' },
-      { href: '/zh/guides/mysql-client-recommendations/', label: '6 款 MySQL 客户端对比' },
+      { href: '/zh/db/articles/mysql-client-recommendations/', label: '6 款 MySQL 客户端对比' },
       { href: '/zh/alternatives/navicat/', label: 'Navicat 替代' },
       { href: '/zh/changelog/', label: '更新日志' },
     ],

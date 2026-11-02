@@ -112,7 +112,7 @@ export const ptPages: Record<string, ContentPageData> = {
         label: "Modo só de leitura em produção",
       },
       {
-        href: "/pt/guides/mysql-client-mac/",
+        href: "/pt/db/articles/mysql-client-mac/",
         label: "Como escolher um cliente MySQL no Mac",
       },
     ],
@@ -426,8 +426,8 @@ export const ptPages: Record<string, ContentPageData> = {
       },
     ],
   },
-  "guides/mysql-client-mac": {
-    category: "guides",
+  "articles/mysql-client-mac": {
+    category: "articles",
     slug: "mysql-client-mac",
     order: 20,
     title: "Cliente MySQL rápido para Mac: guia | VloamDb",
@@ -461,7 +461,7 @@ export const ptPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/pt/guides/mysql-client-recommendations/",
+        href: "/pt/db/articles/mysql-client-recommendations/",
         label: "Melhores clientes MySQL comparados",
       },
       {
@@ -557,7 +557,7 @@ export const ptPages: Record<string, ContentPageData> = {
         label: "Alternativa ao Navicat",
       },
       {
-        href: "/pt/guides/mysql-client-mac/",
+        href: "/pt/db/articles/mysql-client-mac/",
         label: "Cliente MySQL para Mac",
       },
     ],
@@ -723,7 +723,7 @@ export const ptPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/pt/guides/mysql-client-windows/",
+        href: "/pt/db/articles/mysql-client-windows/",
         label: "Cliente MySQL para Windows",
       },
       {
@@ -826,7 +826,7 @@ export const ptPages: Record<string, ContentPageData> = {
         label: "Pesquisa de tabelas com Duplo-Shift",
       },
       {
-        href: "/pt/guides/mysql-client-mac/",
+        href: "/pt/db/articles/mysql-client-mac/",
         label: "Cliente MySQL para Mac",
       },
     ],
@@ -902,7 +902,7 @@ export const ptPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/pt/guides/mysql-client-windows/",
+        href: "/pt/db/articles/mysql-client-windows/",
         label: "Cliente MySQL para Windows",
       },
       {
@@ -978,14 +978,14 @@ export const ptPages: Record<string, ContentPageData> = {
         label: "Alternativa ao MySQL Workbench",
       },
       {
-        href: "/pt/guides/mysql-client-windows/",
+        href: "/pt/db/articles/mysql-client-windows/",
         label: "Guia do cliente MySQL para Windows",
       },
     ],
     peerLinks: peerLinks("heidi-sql", PEER_LABELS),
   },
-  "guides/mysql-client-windows": {
-    category: "guides",
+  "articles/mysql-client-windows": {
+    category: "articles",
     slug: "mysql-client-windows",
     order: 30,
     title: "Cliente MySQL rápido no Windows | VloamDb",
@@ -1015,11 +1015,11 @@ export const ptPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/pt/guides/mysql-client-recommendations/",
+        href: "/pt/db/articles/mysql-client-recommendations/",
         label: "Melhores clientes MySQL comparados",
       },
       {
-        href: "/pt/guides/mysql-client-mac/",
+        href: "/pt/db/articles/mysql-client-mac/",
         label: "Cliente MySQL para Mac",
       },
       {
@@ -1028,8 +1028,8 @@ export const ptPages: Record<string, ContentPageData> = {
       },
     ],
   },
-  "guides/mysql-client-recommendations": {
-    category: "guides",
+  "articles/mysql-client-recommendations": {
+    category: "articles",
     slug: "mysql-client-recommendations",
     order: 1,
     title: "Melhores clientes MySQL em 2026: 6 ferramentas GUI",
@@ -1162,11 +1162,11 @@ export const ptPages: Record<string, ContentPageData> = {
         label: "Alternativa ao DBeaver para MySQL",
       },
       {
-        href: "/pt/guides/mysql-client-mac/",
+        href: "/pt/db/articles/mysql-client-mac/",
         label: "Como escolher um cliente MySQL para Mac",
       },
       {
-        href: "/pt/guides/mysql-client-windows/",
+        href: "/pt/db/articles/mysql-client-windows/",
         label: "Como escolher um cliente MySQL para Windows",
       },
       {

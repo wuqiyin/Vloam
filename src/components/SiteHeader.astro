@@ -1,0 +1,181 @@
+---
+import { locales, localeNames, defaultLocale, type Locale } from '../i18n/config';
+
+interface Props {
+  lang: Locale;
+  pathname: string;
+  pageSuffix: string;
+  isClip: boolean;
+  isDb: boolean;
+  clipT: any;
+  dbT: any;
+  mainT: any;
+  homeUrl: string;
+  aboutUrl: string;
+  clipUrl: string;
+  dbUrl: string;
+  clipHomeHref: string;
+  dbHomeHref: string;
+  clipArticlesHref: string;
+  dbArticlesHref: string;
+  changelogHref: string;
+  downloadHref: string;
+  isClipArticles: boolean;
+  isDbArticles: boolean;
+  isChangelog: boolean;
+  navHomeLabel: string;
+}
+
+const {
+  lang,
+  pathname,
+  pageSuffix,
+  isClip,
+  isDb,
+  clipT,
+  dbT,
+  mainT,
+  homeUrl,
+  aboutUrl,
+  clipUrl,
+  dbUrl,
+  clipHomeHref,
+  dbHomeHref,
+  clipArticlesHref,
+  dbArticlesHref,
+  changelogHref,
+  downloadHref,
+  isClipArticles,
+  isDbArticles,
+  isChangelog,
+  navHomeLabel,
+} = Astro.props;
+
+const headerThemeClass = isDb ? 'theme-db' : isClip ? 'theme-clip' : '';
+---
+
+<header class:list={['site-header', headerThemeClass]}>
+  <div class="container header-inner">
+    {isClip && clipT ? (
+      <a href={clipHomeHref} class="brand-product brand-clip" title="VloamClip">
+        <span class="product-icon-wrap">
+          <img src="/appicon.png" alt="VloamClip Icon" width="20" height="20" class="product-icon" />
+        </span>
+        <span class="product-title">VloamClip</span>
+        <span class="product-badge">v1.1.5</span>
+      </a>
+    ) : isDb && dbT ? (
+      <a href={dbHomeHref} class="brand-product brand-db" title="VloamDb">
+        <span class="product-icon-wrap">
+          <img src="/vloamdb/appicon.png" alt="VloamDb Icon" width="20" height="20" class="product-icon" />
+        </span>
+        <span class="product-title">VloamDb</span>
+        <span class="product-badge">v3.3.7</span>
+      </a>
+    ) : (
+      <a href={homeUrl} class="brand" title="Vloam Home">
+        <img src="/favicon.svg" alt="Vloam Logo" width="32" height="32" />
+        <span>Vloam</span>
+      </a>
+    )}
+
+    <div class="header-right">
+      <nav class="nav-links" id="siteNav">
+        {isClip && clipT ? (
+          <>
+            <a href={clipHomeHref} class:list={[{ "is-active": pathname === 'clip' }]}>{navHomeLabel}</a>
+            <a href={clipArticlesHref} class:list={[{ "is-active": isClipArticles }]}>{clipT.nav.guides}</a>
+            <a href={changelogHref} class:list={[{ "is-active": isChangelog }]}>{clipT.nav.changelog}</a>
+          </>
+        ) : isDb && dbT ? (
+          <>
+            <a href={dbHomeHref} class:list={[{ "is-active": pathname === 'db' }]}>{navHomeLabel}</a>
+            <a href={dbArticlesHref} class:list={[{ "is-active": isDbArticles }]}>{dbT.nav.guides}</a>
+            <a href={changelogHref} class:list={[{ "is-active": isChangelog }]}>{dbT.nav.changelog}</a>
+          </>
+        ) : (
+          <>
+            <a href={clipUrl}>VloamClip</a>
+            <a href={dbUrl}>VloamDb</a>
+            <a href={aboutUrl}>{mainT.nav.about}</a>
+          </>
+        )}
+      </nav>
+
+      {(isClip && clipT) || (isDb && dbT) ? (
+        <a href={downloadHref} class="btn-header-cta" title="Download for macOS & Windows">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>{(isDb && dbT ? dbT : clipT!).download.macShort} / {(isDb && dbT ? dbT : clipT!).download.winShort}</span>
+        </a>
+      ) : null}
+
+      <div class="lang-switch-wrapper">
+        <select
+          aria-label="Language Selector"
+          class="lang-select"
+          onchange="window.location.href = this.value"
+        >
+          {locales.map((l) => (
+            <option
+              value={l === defaultLocale ? `/${pageSuffix}` : `/${l}/${pageSuffix}`}
+              selected={l === lang}
+            >
+              {localeNames[l]}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <button
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="siteNav"
+      >
+        <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('mobileMenuBtn');
+    const nav = document.getElementById('siteNav');
+    if (!btn || !nav) return;
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = nav.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target) && !btn.contains(e.target)) {
+        nav.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>

@@ -1,8 +1,7 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import ArticleLayout from '../../components/ArticleLayout.astro';
 import { prefixedLocales, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
-import '../../styles/global.css';
 
 export function getStaticPaths() {
   return prefixedLocales.map((lang) => ({
@@ -19,37 +18,32 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<Layout lang={lang}>
-  <div class="container article-page">
-    <header class="article-header">
-      <span class="section-label">{lang === 'zh' ? '合规与隐私承诺' : 'Compliance & Trust'}</span>
-      <h1>{t.privacyPage.title}</h1>
-      <p class="article-subtitle">{t.privacyPage.subtitle}</p>
-      <div class="article-date-meta">{t.privacyPage.updatedDate}</div>
-    </header>
+<ArticleLayout
+  lang={lang}
+  label={lang === 'zh' ? '合规与隐私承诺' : 'Compliance & Trust'}
+  title={t.privacyPage.title}
+  subtitle={t.privacyPage.subtitle}
+  updatedDate={t.privacyPage.updatedDate}
+>
+  {t.privacyPage.sections.map((sec) => (
+    <section class="content-block">
+      <h2>{sec.title}</h2>
+      <p>{sec.content}</p>
+      {sec.points && (
+        <ul class="policy-points">
+          {sec.points.map((pt) => (
+            <li>
+              <span class="bullet-dot">›</span>
+              <span>{pt}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ))}
 
-    <div class="article-body">
-      {t.privacyPage.sections.map((sec) => (
-        <section class="content-block">
-          <h2>{sec.title}</h2>
-          <p>{sec.content}</p>
-          {sec.points && (
-            <ul class="policy-points">
-              {sec.points.map((pt) => (
-                <li>
-                  <span class="bullet-dot">›</span>
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ))}
-
-      <section class="content-block contact-block">
-        <h2>{lang === 'zh' ? '隐私联络通道' : 'Direct Privacy Inquiries'}</h2>
-        <p>{lang === 'zh' ? '如需进一步咨询个人数据相关事宜，请直接发送邮件至' : 'If you have any questions or data requests, contact our privacy engineering team directly at'} <a href="mailto:support@vloam.com" class="text-primary font-bold">support@vloam.com</a>。</p>
-      </section>
-    </div>
-  </div>
-</Layout>
+  <section class="content-block contact-block">
+    <h2>{lang === 'zh' ? '隐私联络通道' : 'Direct Privacy Inquiries'}</h2>
+    <p>{lang === 'zh' ? '如您对个人数据权益有任何疑问或诉求，请随时致信隐私安全工程团队' : 'If you have any questions or data requests, contact our privacy engineering team directly at'} <a href="mailto:support@vloam.com" class="inline-link font-bold">support@vloam.com</a>。</p>
+  </section>
+</ArticleLayout>

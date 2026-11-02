@@ -13,7 +13,7 @@ export type IndexItem = {
 
 export function indexFromPages(
   pages: Record<string, LocalizedPage>,
-  category: 'features' | 'alternatives' | 'guides',
+  category: 'features' | 'alternatives' | 'guides' | 'articles',
   lang: Locale,
   pathFor: (lang: Locale, category: string, slug: string) => string,
 ): IndexItem[] {

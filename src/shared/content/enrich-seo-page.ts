@@ -62,7 +62,7 @@ function defaultFaq(lang: Locale, slug: string) {
 
 function defaultTags(category: ContentPageData['category'], slug: string): string[] {
   const base =
-    category === 'guides'
+    category === 'guides' || category === 'articles'
       ? ['mysql-client', 'guide']
       : category === 'alternatives'
         ? ['mysql-client', 'alternative']

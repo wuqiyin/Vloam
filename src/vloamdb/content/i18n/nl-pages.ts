@@ -112,7 +112,7 @@ export const nlPages: Record<string, ContentPageData> = {
         label: "Productie alleen-lezenmodus",
       },
       {
-        href: "/nl/guides/mysql-client-mac/",
+        href: "/nl/db/articles/mysql-client-mac/",
         label: "Hoe kies je een MySQL-client op Mac",
       },
     ],
@@ -426,8 +426,8 @@ export const nlPages: Record<string, ContentPageData> = {
       },
     ],
   },
-  "guides/mysql-client-mac": {
-    category: "guides",
+  "articles/mysql-client-mac": {
+    category: "articles",
     slug: "mysql-client-mac",
     order: 20,
     title: "Snelle MySQL-client voor Mac | VloamDb",
@@ -461,7 +461,7 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/guides/mysql-client-recommendations/",
+        href: "/nl/db/articles/mysql-client-recommendations/",
         label: "Beste MySQL-clients vergeleken",
       },
       {
@@ -557,7 +557,7 @@ export const nlPages: Record<string, ContentPageData> = {
         label: "Navicat-alternatief",
       },
       {
-        href: "/nl/guides/mysql-client-mac/",
+        href: "/nl/db/articles/mysql-client-mac/",
         label: "MySQL-client voor Mac",
       },
     ],
@@ -723,7 +723,7 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/guides/mysql-client-windows/",
+        href: "/nl/db/articles/mysql-client-windows/",
         label: "MySQL-client voor Windows",
       },
       {
@@ -826,7 +826,7 @@ export const nlPages: Record<string, ContentPageData> = {
         label: "Dubbele-Shift tabelzoeken",
       },
       {
-        href: "/nl/guides/mysql-client-mac/",
+        href: "/nl/db/articles/mysql-client-mac/",
         label: "MySQL-client voor Mac",
       },
     ],
@@ -902,7 +902,7 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/guides/mysql-client-windows/",
+        href: "/nl/db/articles/mysql-client-windows/",
         label: "MySQL-client voor Windows",
       },
       {
@@ -978,14 +978,14 @@ export const nlPages: Record<string, ContentPageData> = {
         label: "MySQL Workbench-alternatief",
       },
       {
-        href: "/nl/guides/mysql-client-windows/",
+        href: "/nl/db/articles/mysql-client-windows/",
         label: "Windows MySQL-clientgids",
       },
     ],
     peerLinks: peerLinks("heidi-sql", PEER_LABELS),
   },
-  "guides/mysql-client-windows": {
-    category: "guides",
+  "articles/mysql-client-windows": {
+    category: "articles",
     slug: "mysql-client-windows",
     order: 30,
     title: "Snelle MySQL-client voor Windows | VloamDb",
@@ -1015,11 +1015,11 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/guides/mysql-client-recommendations/",
+        href: "/nl/db/articles/mysql-client-recommendations/",
         label: "Beste MySQL-clients vergeleken",
       },
       {
-        href: "/nl/guides/mysql-client-mac/",
+        href: "/nl/db/articles/mysql-client-mac/",
         label: "MySQL-client voor Mac",
       },
       {
@@ -1028,8 +1028,8 @@ export const nlPages: Record<string, ContentPageData> = {
       },
     ],
   },
-  "guides/mysql-client-recommendations": {
-    category: "guides",
+  "articles/mysql-client-recommendations": {
+    category: "articles",
     slug: "mysql-client-recommendations",
     order: 1,
     title: "Beste MySQL-clients in 2026: 6 GUI-tools vergeleken",
@@ -1162,11 +1162,11 @@ export const nlPages: Record<string, ContentPageData> = {
         label: "DBeaver-alternatief voor MySQL",
       },
       {
-        href: "/nl/guides/mysql-client-mac/",
+        href: "/nl/db/articles/mysql-client-mac/",
         label: "Hoe kies je een MySQL-client voor Mac",
       },
       {
-        href: "/nl/guides/mysql-client-windows/",
+        href: "/nl/db/articles/mysql-client-windows/",
         label: "Hoe kies je een MySQL-client voor Windows",
       },
       {

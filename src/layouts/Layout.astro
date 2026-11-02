@@ -3,6 +3,8 @@ import { locales, localeNames, localeTags, ogLocales, defaultLocale, type Locale
 import { useTranslations } from '../i18n/translations';
 import { useTranslations as useClipTranslations, localePath as clipLocalePath } from '../vloamclip/i18n/ui';
 import { useTranslations as useDbTranslations, localePath as dbLocalePath } from '../vloamdb/i18n/ui';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -45,7 +47,7 @@ const clipT = isClip ? useClipTranslations(lang) : null;
 const dbT = isDb ? useDbTranslations(lang) : null;
 const clipHomeHref = isClip ? clipLocalePath(lang) : clipUrl;
 const dbHomeHref = isDb ? dbLocalePath(lang) : dbUrl;
-const dbArticlesHref = isDb ? dbLocalePath(lang, 'guides/') : `${dbUrl}guides/`;
+const dbArticlesHref = isDb ? dbLocalePath(lang, 'articles/') : `${dbUrl}articles/`;
 const clipArticlesHref = isClip ? clipLocalePath(lang, 'articles/') : '';
 const changelogHref = isClip
   ? clipLocalePath(lang, 'changelog/')
@@ -62,7 +64,7 @@ const ogImage = isClip
     : 'https://vloam.com/appicon.png';
 
 const isClipArticles = pathname.includes('clip/articles');
-const isDbArticles = pathname.includes('db/guides');
+const isDbArticles = pathname.includes('db/articles');
 const isChangelog = pathname.includes('changelog');
 const navHomeLabel = lang === 'zh' ? '首页' : 'Home';
 
@@ -204,184 +206,47 @@ const structuredData = {
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        {isClip && clipT ? (
-          <a href={clipHomeHref} class="brand-product" title="VloamClip">
-            <span class="product-icon-wrap">
-              <img src="/appicon.png" alt="VloamClip Icon" width="20" height="20" class="product-icon" />
-            </span>
-            <span class="product-title">VloamClip</span>
-            <span class="product-badge">v1.1.5</span>
-          </a>
-        ) : isDb && dbT ? (
-          <a href={dbHomeHref} class="brand-product" title="VloamDb">
-            <span class="product-icon-wrap">
-              <img src="/vloamdb/appicon.png" alt="VloamDb Icon" width="20" height="20" class="product-icon" />
-            </span>
-            <span class="product-title">VloamDb</span>
-            <span class="product-badge">v3.3.7</span>
-          </a>
-        ) : (
-          <a href={homeUrl} class="brand">
-            <img src="/favicon.svg" alt="Vloam Logo" width="32" height="32" />
-            <span>Vloam</span>
-          </a>
-        )}
-
-        <div class="header-right">
-          <nav class="nav-links" id="siteNav">
-            {isClip && clipT ? (
-              <>
-                <a href={clipHomeHref} class:list={[{ "is-active": pathname === 'clip' }]}>{navHomeLabel}</a>
-                <a href={clipArticlesHref} class:list={[{ "is-active": isClipArticles }]}>{clipT.nav.guides}</a>
-                <a href={changelogHref} class:list={[{ "is-active": isChangelog }]}>{clipT.nav.changelog}</a>
-              </>
-            ) : isDb && dbT ? (
-              <>
-                <a href={dbHomeHref} class:list={[{ "is-active": pathname === 'db' }]}>{navHomeLabel}</a>
-                <a href={dbArticlesHref} class:list={[{ "is-active": isDbArticles }]}>{dbT.nav.guides}</a>
-                <a href={changelogHref} class:list={[{ "is-active": isChangelog }]}>{dbT.nav.changelog}</a>
-              </>
-            ) : (
-              <>
-                <a href={clipUrl}>VloamClip</a>
-                <a href={dbUrl}>VloamDb</a>
-                <a href={aboutUrl}>{t.nav.about}</a>
-              </>
-            )}
-          </nav>
-
-          {(isClip && clipT) || (isDb && dbT) ? (
-            <a href={downloadHref} class="btn-header-cta" title="Download for macOS & Windows">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>{(isDb && dbT ? dbT : clipT!).download.macShort} / {(isDb && dbT ? dbT : clipT!).download.winShort}</span>
-            </a>
-          ) : null}
-
-          <div class="lang-switch-wrapper">
-            <select
-              aria-label="Language Selector"
-              class="lang-select"
-              onchange="window.location.href = this.value"
-            >
-              {locales.map((l) => (
-                <option
-                  value={l === defaultLocale ? `/${pageSuffix}` : `/${l}/${pageSuffix}`}
-                  selected={l === lang}
-                >
-                  {localeNames[l]}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <button
-            class="mobile-menu-btn"
-            id="mobileMenuBtn"
-            type="button"
-            aria-label="Toggle navigation menu"
-            aria-expanded="false"
-            aria-controls="siteNav"
-          >
-            <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
+    <SiteHeader
+      lang={lang}
+      pathname={pathname}
+      pageSuffix={pageSuffix}
+      isClip={isClip}
+      isDb={isDb}
+      clipT={clipT}
+      dbT={dbT}
+      mainT={t}
+      homeUrl={homeUrl}
+      aboutUrl={aboutUrl}
+      clipUrl={clipUrl}
+      dbUrl={dbUrl}
+      clipHomeHref={clipHomeHref}
+      dbHomeHref={dbHomeHref}
+      clipArticlesHref={clipArticlesHref}
+      dbArticlesHref={dbArticlesHref}
+      changelogHref={changelogHref}
+      downloadHref={downloadHref}
+      isClipArticles={isClipArticles}
+      isDbArticles={isDbArticles}
+      isChangelog={isChangelog}
+      navHomeLabel={navHomeLabel}
+    />
 
     <main>
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <div class="brand">
-              <img src="/favicon.svg" alt="Vloam Logo" width="28" height="28" />
-              <span>Vloam</span>
-            </div>
-            <p>{t.footer.brandDesc}</p>
-          </div>
-          <div class="footer-columns">
-            <div class="footer-col">
-              <h5>{t.footer.devTitle}</h5>
-              <ul>
-                <li><a href={dbUrl}>VloamDb (MySQL Client)</a></li>
-                <li><a href={clipUrl}>VloamClip (Clipboard)</a></li>
-                <li><a href={`${clipUrl}articles/`}>VloamClip Articles</a></li>
-                <li><a href={`${clipUrl}changelog/`}>VloamClip Changelog</a></li>
-                <li><a href={`${dbUrl}guides/`}>VloamDb Articles</a></li>
-                <li><a href={`${dbUrl}changelog/`}>VloamDb Changelog</a></li>
-              </ul>
-            </div>
-            <div class="footer-col">
-              <h5>{t.footer.healthTitle}</h5>
-              <ul>
-                <li><a href={mermaidUrl} target="_blank" rel="noopener">Vloam Mermaid (Editor)</a></li>
-                <li><a href={adhdUrl} target="_blank" rel="noopener">ADHD Assessment Test</a></li>
-                <li><a href={bpdUrl} target="_blank" rel="noopener">BPD Screening Test</a></li>
-                <li><a href={kinkUrl} target="_blank" rel="noopener">KinkTest (Intimate Dynamics)</a></li>
-                <li><a href={`${adhdUrl}about/`} target="_blank" rel="noopener">ADHD Clinical Criteria</a></li>
-                <li><a href={`${bpdUrl}about/`} target="_blank" rel="noopener">BPD Assessment Scale</a></li>
-              </ul>
-            </div>
-            <div class="footer-col">
-              <h5>{t.footer.trustTitle}</h5>
-              <ul>
-                <li><a href={securityUrl}>{t.footer.security}</a></li>
-                <li><a href={aboutUrl}>{t.footer.about}</a></li>
-                <li><a href={privacyUrl}>{t.footer.privacy}</a></li>
-                <li><a href={termsUrl}>{t.footer.terms}</a></li>
-                <li><a href="mailto:support@vloam.com">{t.footer.contact}</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Vloam Studio. {t.footer.rights}</span>
-          <span>{t.footer.motto}</span>
-        </div>
-      </div>
-    </footer>
-
-    <script is:inline>
-      const btn = document.getElementById('mobileMenuBtn');
-      const nav = document.getElementById('siteNav');
-      if (btn && nav) {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isOpen = nav.classList.toggle('is-open');
-          btn.setAttribute('aria-expanded', String(isOpen));
-        });
-
-        document.addEventListener('click', (e) => {
-          if (!nav.contains(e.target) && !btn.contains(e.target)) {
-            nav.classList.remove('is-open');
-            btn.setAttribute('aria-expanded', 'false');
-          }
-        });
-
-        nav.querySelectorAll('a').forEach((link) => {
-          link.addEventListener('click', () => {
-            nav.classList.remove('is-open');
-            btn.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-    </script>
+    <SiteFooter
+      t={t}
+      dbUrl={dbUrl}
+      clipUrl={clipUrl}
+      mermaidUrl={mermaidUrl}
+      adhdUrl={adhdUrl}
+      bpdUrl={bpdUrl}
+      kinkUrl={kinkUrl}
+      securityUrl={securityUrl}
+      aboutUrl={aboutUrl}
+      privacyUrl={privacyUrl}
+      termsUrl={termsUrl}
+    />
   </body>
 </html>

@@ -162,7 +162,7 @@ const navicatPage: EnZh = {
         { href: '/mysql-client/', label: 'MySQL client hub & downloads' },
         { href: '/features/shift-search/', label: 'Double-Shift table search' },
         { href: '/features/production-readonly/', label: 'Production read-only mode' },
-        { href: '/guides/mysql-client-mac/', label: 'How to pick a MySQL client on Mac' },
+        { href: '/db/articles/mysql-client-mac/', label: 'How to pick a MySQL client on Mac' },
       ],
     },
     zh: {
@@ -251,7 +251,7 @@ const navicatPage: EnZh = {
         { href: '/zh/mysql-client/', label: 'MySQL 客户端选型与下载' },
         { href: '/zh/features/shift-search/', label: '双击 Shift 搜表' },
         { href: '/zh/features/production-readonly/', label: '生产库只读模式' },
-        { href: '/zh/guides/mysql-client-mac/', label: 'Mac 上怎么选 MySQL 客户端' },
+        { href: '/zh/db/articles/mysql-client-mac/', label: 'Mac 上怎么选 MySQL 客户端' },
       ],
     },
 };
@@ -266,16 +266,16 @@ export const DB_SEO_PAGES: Record<string, LocalizedPage> = {
   'features/results-grid': assemble('features/results-grid', resultsGridPage),
   'features/import-export': assemble('features/import-export', importExportPage),
   'features/themes-and-shortcuts': assemble('features/themes-and-shortcuts', themesAndShortcutsPage),
-  'guides/mysql-client-mac': assemble('guides/mysql-client-mac', mysqlClientMacGuide),
+  'articles/mysql-client-mac': assemble('articles/mysql-client-mac', mysqlClientMacGuide),
   'alternatives/tableplus': assemble('alternatives/tableplus', tableplusPage),
   'alternatives/beekeeper-studio': assemble('alternatives/beekeeper-studio', beekeeperPage),
   'alternatives/dbeaver': assemble('alternatives/dbeaver', dbeaverPage),
   'alternatives/datagrip': assemble('alternatives/datagrip', datagripPage),
   'alternatives/mysql-workbench': assemble('alternatives/mysql-workbench', mysqlWorkbenchPage),
   'alternatives/heidi-sql': assemble('alternatives/heidi-sql', heidiSqlPage),
-  'guides/mysql-client-windows': assemble('guides/mysql-client-windows', mysqlWindowsGuide),
-  'guides/mysql-client-recommendations': assemble(
-    'guides/mysql-client-recommendations',
+  'articles/mysql-client-windows': assemble('articles/mysql-client-windows', mysqlWindowsGuide),
+  'articles/mysql-client-recommendations': assemble(
+    'articles/mysql-client-recommendations',
     mysqlClientRecommendationsGuide,
   ),
 };

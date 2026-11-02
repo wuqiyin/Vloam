@@ -113,7 +113,7 @@ export function sourcesForPage(key: string, lang: Locale): ContentRelatedLink[] 
     return out;
   }
 
-  if (key.startsWith('guides/')) {
+  if (key.startsWith('articles/')) {
     return [MYSQL_DOCS, home, pricing, ...COMMUNITY_SOURCES];
   }
 

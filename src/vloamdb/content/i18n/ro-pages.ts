@@ -112,7 +112,7 @@ export const roPages: Record<string, ContentPageData> = {
         label: "Mod doar citire pentru producție",
       },
       {
-        href: "/ro/guides/mysql-client-mac/",
+        href: "/ro/db/articles/mysql-client-mac/",
         label: "Cum alegi un client MySQL pe Mac",
       },
     ],
@@ -426,8 +426,8 @@ export const roPages: Record<string, ContentPageData> = {
       },
     ],
   },
-  "guides/mysql-client-mac": {
-    category: "guides",
+  "articles/mysql-client-mac": {
+    category: "articles",
     slug: "mysql-client-mac",
     order: 20,
     title: "Client MySQL rapid pentru Mac | VloamDb",
@@ -461,7 +461,7 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/guides/mysql-client-recommendations/",
+        href: "/ro/db/articles/mysql-client-recommendations/",
         label: "Cei mai buni clienți MySQL comparați",
       },
       {
@@ -557,7 +557,7 @@ export const roPages: Record<string, ContentPageData> = {
         label: "Alternativă la Navicat",
       },
       {
-        href: "/ro/guides/mysql-client-mac/",
+        href: "/ro/db/articles/mysql-client-mac/",
         label: "Client MySQL pentru Mac",
       },
     ],
@@ -723,7 +723,7 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/guides/mysql-client-windows/",
+        href: "/ro/db/articles/mysql-client-windows/",
         label: "Client MySQL pentru Windows",
       },
       {
@@ -826,7 +826,7 @@ export const roPages: Record<string, ContentPageData> = {
         label: "Căutare tabele dublu-Shift",
       },
       {
-        href: "/ro/guides/mysql-client-mac/",
+        href: "/ro/db/articles/mysql-client-mac/",
         label: "Client MySQL pentru Mac",
       },
     ],
@@ -902,7 +902,7 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/guides/mysql-client-windows/",
+        href: "/ro/db/articles/mysql-client-windows/",
         label: "Client MySQL pentru Windows",
       },
       {
@@ -978,14 +978,14 @@ export const roPages: Record<string, ContentPageData> = {
         label: "Alternativă la MySQL Workbench",
       },
       {
-        href: "/ro/guides/mysql-client-windows/",
+        href: "/ro/db/articles/mysql-client-windows/",
         label: "Ghid client MySQL pe Windows",
       },
     ],
     peerLinks: peerLinks("heidi-sql", PEER_LABELS),
   },
-  "guides/mysql-client-windows": {
-    category: "guides",
+  "articles/mysql-client-windows": {
+    category: "articles",
     slug: "mysql-client-windows",
     order: 30,
     title: "Client MySQL rapid pentru Windows | VloamDb",
@@ -1015,11 +1015,11 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/guides/mysql-client-recommendations/",
+        href: "/ro/db/articles/mysql-client-recommendations/",
         label: "Cei mai buni clienți MySQL comparați",
       },
       {
-        href: "/ro/guides/mysql-client-mac/",
+        href: "/ro/db/articles/mysql-client-mac/",
         label: "Client MySQL pentru Mac",
       },
       {
@@ -1028,8 +1028,8 @@ export const roPages: Record<string, ContentPageData> = {
       },
     ],
   },
-  "guides/mysql-client-recommendations": {
-    category: "guides",
+  "articles/mysql-client-recommendations": {
+    category: "articles",
     slug: "mysql-client-recommendations",
     order: 1,
     title: "Cei mai buni clienți MySQL în 2026: 6 instrumente GUI comparate",
@@ -1162,11 +1162,11 @@ export const roPages: Record<string, ContentPageData> = {
         label: "Alternativă la DBeaver pentru MySQL",
       },
       {
-        href: "/ro/guides/mysql-client-mac/",
+        href: "/ro/db/articles/mysql-client-mac/",
         label: "Cum alegi un client MySQL pentru Mac",
       },
       {
-        href: "/ro/guides/mysql-client-windows/",
+        href: "/ro/db/articles/mysql-client-windows/",
         label: "Cum alegi un client MySQL pentru Windows",
       },
       {

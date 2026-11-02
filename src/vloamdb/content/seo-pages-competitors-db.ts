@@ -98,7 +98,7 @@ export const datagripPage: L = {
     peerLinks: dbPeerLinks('en', 'datagrip'),
     related: [
       { href: '/features/shift-search/', label: 'Double-Shift table search' },
-      { href: '/guides/mysql-client-mac/', label: 'MySQL client for Mac' },
+      { href: '/db/articles/mysql-client-mac/', label: 'MySQL client for Mac' },
     ],
   },
   zh: {
@@ -152,7 +152,7 @@ export const datagripPage: L = {
     peerLinks: dbPeerLinks('zh', 'datagrip'),
     related: [
       { href: '/zh/features/shift-search/', label: '双击 Shift 搜表' },
-      { href: '/zh/guides/mysql-client-mac/', label: 'Mac MySQL 客户端' },
+      { href: '/zh/db/articles/mysql-client-mac/', label: 'Mac MySQL 客户端' },
     ],
   },
 };
@@ -214,7 +214,7 @@ export const mysqlWorkbenchPage: L = {
     ],
     peerLinks: dbPeerLinks('en', 'mysql-workbench'),
     related: [
-      { href: '/guides/mysql-client-windows/', label: 'MySQL client for Windows' },
+      { href: '/db/articles/mysql-client-windows/', label: 'MySQL client for Windows' },
       { href: '/alternatives/dbeaver/', label: 'DBeaver alternative' },
     ],
   },
@@ -264,7 +264,7 @@ export const mysqlWorkbenchPage: L = {
     ],
     peerLinks: dbPeerLinks('zh', 'mysql-workbench'),
     related: [
-      { href: '/zh/guides/mysql-client-windows/', label: 'Windows MySQL 客户端' },
+      { href: '/zh/db/articles/mysql-client-windows/', label: 'Windows MySQL 客户端' },
       { href: '/zh/alternatives/dbeaver/', label: 'DBeaver 替代' },
     ],
   },
@@ -320,7 +320,7 @@ export const heidiSqlPage: L = {
     peerLinks: dbPeerLinks('en', 'heidi-sql'),
     related: [
       { href: '/alternatives/mysql-workbench/', label: 'MySQL Workbench alternative' },
-      { href: '/guides/mysql-client-windows/', label: 'Windows MySQL client guide' },
+      { href: '/db/articles/mysql-client-windows/', label: 'Windows MySQL client guide' },
     ],
   },
   zh: {
@@ -363,7 +363,7 @@ export const heidiSqlPage: L = {
     peerLinks: dbPeerLinks('zh', 'heidi-sql'),
     related: [
       { href: '/zh/alternatives/mysql-workbench/', label: 'MySQL Workbench 替代' },
-      { href: '/zh/guides/mysql-client-windows/', label: 'Windows MySQL 指南' },
+      { href: '/zh/db/articles/mysql-client-windows/', label: 'Windows MySQL 指南' },
     ],
   },
 };

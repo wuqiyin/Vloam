@@ -112,7 +112,7 @@ export const frPages: Record<string, ContentPageData> = {
         label: "Mode lecture seule en production",
       },
       {
-        href: "/fr/guides/mysql-client-mac/",
+        href: "/fr/db/articles/mysql-client-mac/",
         label: "Choisir un client MySQL sur Mac",
       },
     ],
@@ -426,8 +426,8 @@ export const frPages: Record<string, ContentPageData> = {
       },
     ],
   },
-  "guides/mysql-client-mac": {
-    category: "guides",
+  "articles/mysql-client-mac": {
+    category: "articles",
     slug: "mysql-client-mac",
     order: 20,
     title: "Client MySQL rapide pour Mac | VloamDb",
@@ -461,7 +461,7 @@ export const frPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/fr/guides/mysql-client-recommendations/",
+        href: "/fr/db/articles/mysql-client-recommendations/",
         label: "Meilleurs clients MySQL comparés",
       },
       {
@@ -557,7 +557,7 @@ export const frPages: Record<string, ContentPageData> = {
         label: "Alternative à Navicat",
       },
       {
-        href: "/fr/guides/mysql-client-mac/",
+        href: "/fr/db/articles/mysql-client-mac/",
         label: "Client MySQL pour Mac",
       },
     ],
@@ -723,7 +723,7 @@ export const frPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/fr/guides/mysql-client-windows/",
+        href: "/fr/db/articles/mysql-client-windows/",
         label: "Client MySQL pour Windows",
       },
       {
@@ -826,7 +826,7 @@ export const frPages: Record<string, ContentPageData> = {
         label: "Recherche de tables double-Shift",
       },
       {
-        href: "/fr/guides/mysql-client-mac/",
+        href: "/fr/db/articles/mysql-client-mac/",
         label: "Client MySQL pour Mac",
       },
     ],
@@ -902,7 +902,7 @@ export const frPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/fr/guides/mysql-client-windows/",
+        href: "/fr/db/articles/mysql-client-windows/",
         label: "Client MySQL pour Windows",
       },
       {
@@ -978,14 +978,14 @@ export const frPages: Record<string, ContentPageData> = {
         label: "Alternative à MySQL Workbench",
       },
       {
-        href: "/fr/guides/mysql-client-windows/",
+        href: "/fr/db/articles/mysql-client-windows/",
         label: "Guide client MySQL pour Windows",
       },
     ],
     peerLinks: peerLinks("heidi-sql", PEER_LABELS),
   },
-  "guides/mysql-client-windows": {
-    category: "guides",
+  "articles/mysql-client-windows": {
+    category: "articles",
     slug: "mysql-client-windows",
     order: 30,
     title: "Client MySQL rapide pour Windows | VloamDb",
@@ -1015,11 +1015,11 @@ export const frPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/fr/guides/mysql-client-recommendations/",
+        href: "/fr/db/articles/mysql-client-recommendations/",
         label: "Meilleurs clients MySQL comparés",
       },
       {
-        href: "/fr/guides/mysql-client-mac/",
+        href: "/fr/db/articles/mysql-client-mac/",
         label: "Client MySQL pour Mac",
       },
       {
@@ -1028,8 +1028,8 @@ export const frPages: Record<string, ContentPageData> = {
       },
     ],
   },
-  "guides/mysql-client-recommendations": {
-    category: "guides",
+  "articles/mysql-client-recommendations": {
+    category: "articles",
     slug: "mysql-client-recommendations",
     order: 1,
     title: "Meilleurs clients MySQL en 2026 : 6 outils GUI comparés",
@@ -1162,11 +1162,11 @@ export const frPages: Record<string, ContentPageData> = {
         label: "Alternative à DBeaver pour MySQL",
       },
       {
-        href: "/fr/guides/mysql-client-mac/",
+        href: "/fr/db/articles/mysql-client-mac/",
         label: "Comment choisir un client MySQL pour Mac",
       },
       {
-        href: "/fr/guides/mysql-client-windows/",
+        href: "/fr/db/articles/mysql-client-windows/",
         label: "Comment choisir un client MySQL pour Windows",
       },
       {

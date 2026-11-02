@@ -70,7 +70,7 @@ export const tableplusPage: L = {
     peerLinks: dbPeerLinks('en', 'tableplus'),
     related: [
       { href: '/alternatives/navicat/', label: 'Navicat alternative' },
-      { href: '/guides/mysql-client-mac/', label: 'MySQL client for Mac' },
+      { href: '/db/articles/mysql-client-mac/', label: 'MySQL client for Mac' },
     ],
   },
   zh: {
@@ -125,7 +125,7 @@ export const tableplusPage: L = {
     peerLinks: dbPeerLinks('zh', 'tableplus'),
     related: [
       { href: '/zh/alternatives/navicat/', label: 'Navicat 替代' },
-      { href: '/zh/guides/mysql-client-mac/', label: 'Mac MySQL 客户端' },
+      { href: '/zh/db/articles/mysql-client-mac/', label: 'Mac MySQL 客户端' },
     ],
   },
 };
@@ -319,7 +319,7 @@ export const dbeaverPage: L = {
     peerLinks: dbPeerLinks('en', 'dbeaver'),
     related: [
       { href: '/mysql-client/', label: 'MySQL client hub & downloads' },
-      { href: '/guides/mysql-client-windows/', label: 'MySQL client for Windows' },
+      { href: '/db/articles/mysql-client-windows/', label: 'MySQL client for Windows' },
       { href: '/features/shift-search/', label: 'Double-Shift search' },
     ],
   },
@@ -380,7 +380,7 @@ export const dbeaverPage: L = {
     peerLinks: dbPeerLinks('zh', 'dbeaver'),
     related: [
       { href: '/zh/mysql-client/', label: 'MySQL 客户端选型与下载' },
-      { href: '/zh/guides/mysql-client-windows/', label: 'Windows MySQL 客户端' },
+      { href: '/zh/db/articles/mysql-client-windows/', label: 'Windows MySQL 客户端' },
       { href: '/zh/features/shift-search/', label: '双击 Shift 搜表' },
     ],
   },
@@ -388,7 +388,7 @@ export const dbeaverPage: L = {
 
 export const mysqlWindowsGuide: L = {
   en: {
-    category: 'guides',
+    category: 'articles',
     slug: 'mysql-client-windows',
     order: 30,
     title: 'Fast MySQL Client for Windows — Download & Compare | VloamDb',
@@ -446,13 +446,13 @@ export const mysqlWindowsGuide: L = {
     ],
     related: [
       { href: '/mysql-client/', label: 'MySQL client hub & downloads' },
-      { href: '/guides/mysql-client-recommendations/', label: 'Best MySQL clients compared' },
-      { href: '/guides/mysql-client-mac/', label: 'MySQL client for Mac' },
+      { href: '/db/articles/mysql-client-recommendations/', label: 'Best MySQL clients compared' },
+      { href: '/db/articles/mysql-client-mac/', label: 'MySQL client for Mac' },
       { href: '/alternatives/dbeaver/', label: 'DBeaver alternative' },
     ],
   },
   zh: {
-    category: 'guides',
+    category: 'articles',
     slug: 'mysql-client-windows',
     order: 30,
     title: '2026 Windows 上怎么选 MySQL 客户端（含下载试用）| VloamDb',
@@ -502,8 +502,8 @@ export const mysqlWindowsGuide: L = {
     ],
     related: [
       { href: '/zh/mysql-client/', label: 'MySQL 客户端选型与下载' },
-      { href: '/zh/guides/mysql-client-recommendations/', label: '6 款 MySQL 客户端对比' },
-      { href: '/zh/guides/mysql-client-mac/', label: 'Mac MySQL 客户端' },
+      { href: '/zh/db/articles/mysql-client-recommendations/', label: '6 款 MySQL 客户端对比' },
+      { href: '/zh/db/articles/mysql-client-mac/', label: 'Mac MySQL 客户端' },
       { href: '/zh/alternatives/dbeaver/', label: 'DBeaver 替代' },
     ],
   },

@@ -65,10 +65,10 @@ export function buildSiteLinks(lang: Lang, t: SiteUi, pathname: string): SiteLin
       isActive: sectionActive(pathname, ''),
     },
     {
-      key: 'guides',
-      href: localePath(lang, 'guides/'),
+      key: 'articles',
+      href: localePath(lang, 'articles/'),
       label: t.nav.guides,
-      isActive: sectionActive(pathname, 'guides'),
+      isActive: sectionActive(pathname, 'articles'),
     },
     {
       key: 'changelog',
@@ -85,17 +85,17 @@ export function buildFooterGuideLinks(lang: Lang): SiteLinkItem[] {
     lang === 'zh'
       ? [
           { key: 'hub', path: 'mysql-client/', label: 'MySQL 客户端下载' },
-          { key: 'recs', path: 'guides/mysql-client-recommendations/', label: '6 款客户端怎么选' },
-          { key: 'mac', path: 'guides/mysql-client-mac/', label: 'Mac MySQL 客户端' },
-          { key: 'win', path: 'guides/mysql-client-windows/', label: 'Windows MySQL 客户端' },
+          { key: 'recs', path: 'articles/mysql-client-recommendations/', label: '6 款客户端怎么选' },
+          { key: 'mac', path: 'articles/mysql-client-mac/', label: 'Mac MySQL 客户端' },
+          { key: 'win', path: 'articles/mysql-client-windows/', label: 'Windows MySQL 客户端' },
           { key: 'navicat', path: 'alternatives/navicat/', label: 'Navicat 替代' },
           { key: 'dbeaver', path: 'alternatives/dbeaver/', label: 'DBeaver 替代' },
         ]
       : [
           { key: 'hub', path: 'mysql-client/', label: 'MySQL client download' },
-          { key: 'recs', path: 'guides/mysql-client-recommendations/', label: 'Best MySQL clients 2026' },
-          { key: 'mac', path: 'guides/mysql-client-mac/', label: 'MySQL client for Mac' },
-          { key: 'win', path: 'guides/mysql-client-windows/', label: 'MySQL client for Windows' },
+          { key: 'recs', path: 'articles/mysql-client-recommendations/', label: 'Best MySQL clients 2026' },
+          { key: 'mac', path: 'articles/mysql-client-mac/', label: 'MySQL client for Mac' },
+          { key: 'win', path: 'articles/mysql-client-windows/', label: 'MySQL client for Windows' },
           { key: 'navicat', path: 'alternatives/navicat/', label: 'Navicat alternative' },
           { key: 'dbeaver', path: 'alternatives/dbeaver/', label: 'DBeaver alternative' },
         ];

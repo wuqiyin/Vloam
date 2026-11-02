@@ -256,7 +256,7 @@ export function dbLandingPages(config: SiteSeoConfig = dbSeo): LandingPageEntry[
     ...homePages(config),
     ...featuresIndexPages(config),
     ...alternativesIndexPages(config),
-    ...guidesIndexPages(config),
+    ...clipArticlesIndexPages(config),
     ...mysqlHubPages(config),
     ...contentPages(config),
     ...changelogPages(config),

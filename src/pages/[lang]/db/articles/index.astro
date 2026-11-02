@@ -6,13 +6,18 @@ import { contentPagePath } from '@shared/content/paths';
 import { readSiteDownloads } from '@shared/content/site-downloads';
 import { DB_SEO_PAGES } from '@vloamdb/content/seo-pages';
 import { getLang, useTranslations, localePath } from '@vloamdb/i18n/ui';
+import { prefixedLocales } from '@vloamdb/i18n/config';
 import { shellAlternatePaths } from '@shared/locale-paths';
+
+export function getStaticPaths() {
+  return prefixedLocales.map((lang) => ({ params: { lang } }));
+}
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const downloads = readSiteDownloads('vloamdb');
-const items = indexFromPages(DB_SEO_PAGES, 'guides', lang, (l, category, slug) =>
-  contentPagePath(l, category as 'guides', slug, localePath),
+const items = indexFromPages(DB_SEO_PAGES, 'articles', lang, (l, category, slug) =>
+  contentPagePath(l, category as 'articles', slug, localePath),
 );
 const idx = t.guidesIndex;
 ---
@@ -21,7 +26,7 @@ const idx = t.guidesIndex;
   title={idx.title}
   description={idx.description}
   faq={[]}
-  alternatePaths={shellAlternatePaths('guides/', localePath)}
+  alternatePaths={shellAlternatePaths('articles/', localePath)}
 >
   <FeaturesIndexPage
     heading={idx.heading}
