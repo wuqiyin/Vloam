@@ -471,7 +471,7 @@ const en: Translation = {
       },
       {
         q: 'How can I get support or provide feedback?',
-        a: 'You can email our team directly at support@vloam.com or participate via our public GitHub project repositories.',
+        a: 'You can email our team directly at support@vloam.com.',
       },
     ],
   },
@@ -888,7 +888,7 @@ const zh: Translation = {
       },
       {
         q: '如何反馈使用问题或提出建议？',
-        a: '欢迎发送邮件至 support@vloam.com，或通过我们公开的 GitHub 社区提交建议。',
+        a: '欢迎发送邮件至 support@vloam.com。',
       },
     ],
   },
