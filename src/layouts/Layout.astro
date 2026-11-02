@@ -2,6 +2,7 @@
 import { locales, localeNames, localeTags, ogLocales, defaultLocale, type Locale } from '../i18n/config';
 import { useTranslations } from '../i18n/translations';
 import { useTranslations as useClipTranslations, localePath as clipLocalePath } from '../vloamclip/i18n/ui';
+import { useTranslations as useDbTranslations, localePath as dbLocalePath } from '../vloamdb/i18n/ui';
 import '../styles/global.css';
 
 interface Props {
@@ -25,7 +26,7 @@ const pageSuffix = pathname ? `${pathname}/` : '';
 const canonicalPath = lang === defaultLocale ? `/${pageSuffix}` : `/${lang}/${pageSuffix}`;
 const canonicalURL = new URL(canonicalPath, siteUrl);
 
-const dbUrl = lang === defaultLocale ? "https://db.vloam.com/" : `https://db.vloam.com/${lang}/`;
+const dbUrl = lang === defaultLocale ? "/db/" : `/${lang}/db/`;
 const clipUrl = lang === defaultLocale ? "/clip/" : `/${lang}/clip/`;
 const mermaidUrl = lang === defaultLocale ? "https://mermaid.vloam.com/" : `https://mermaid.vloam.com/${lang}/`;
 const adhdUrl = lang === defaultLocale ? "https://adhdtest.vloam.com/" : `https://adhdtest.vloam.com/${lang}/`;
@@ -39,19 +40,31 @@ const privacyUrl = lang === defaultLocale ? "/privacy/" : `/${lang}/privacy/`;
 const termsUrl = lang === defaultLocale ? "/terms/" : `/${lang}/terms/`;
 
 const isClip = pathname === 'clip' || pathname.startsWith('clip/');
+const isDb = pathname === 'db' || pathname.startsWith('db/');
 const clipT = isClip ? useClipTranslations(lang) : null;
+const dbT = isDb ? useDbTranslations(lang) : null;
 const clipHomeHref = isClip ? clipLocalePath(lang) : clipUrl;
-const clipFeaturesHref = isClip ? `${clipHomeHref}#features` : `${clipUrl}#features`;
+const dbHomeHref = isDb ? dbLocalePath(lang) : dbUrl;
+const dbArticlesHref = isDb ? dbLocalePath(lang, 'guides/') : `${dbUrl}guides/`;
 const clipArticlesHref = isClip ? clipLocalePath(lang, 'articles/') : '';
-const changelogHref = isClip ? clipLocalePath(lang, 'changelog/') : '';
-const downloadHref = `${clipHomeHref}#get`;
+const changelogHref = isClip
+  ? clipLocalePath(lang, 'changelog/')
+  : isDb
+    ? dbLocalePath(lang, 'changelog/')
+    : '';
+const downloadHref = isDb ? `${dbHomeHref}#pricing` : `${clipHomeHref}#get`;
 const absClipUrl = new URL(clipUrl, siteUrl).href;
+const absDbUrl = new URL(dbUrl, siteUrl).href;
 const ogImage = isClip
   ? (lang === defaultLocale ? 'https://vloam.com/clip/og.jpg' : `https://vloam.com/clip/og/${lang}.jpg`)
-  : 'https://vloam.com/appicon.png';
+  : isDb
+    ? (lang === defaultLocale ? 'https://vloam.com/db/og.jpg' : `https://vloam.com/db/og/${lang}.jpg`)
+    : 'https://vloam.com/appicon.png';
 
 const isClipArticles = pathname.includes('clip/articles');
+const isDbArticles = pathname.includes('db/guides');
 const isChangelog = pathname.includes('changelog');
+const navHomeLabel = lang === 'zh' ? '首页' : 'Home';
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -64,7 +77,8 @@ const structuredData = {
       "logo": "https://vloam.com/favicon.svg",
       "description": t.meta.description,
       "sameAs": [
-        dbUrl,
+        absDbUrl,
+        absClipUrl,
         mermaidUrl,
         adhdUrl,
         bpdUrl,
@@ -84,7 +98,7 @@ const structuredData = {
       "name": "VloamDb",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Windows",
-      "url": dbUrl,
+      "url": absDbUrl,
       "description": t.products.db.desc
     },
     {
@@ -200,6 +214,14 @@ const structuredData = {
             <span class="product-title">VloamClip</span>
             <span class="product-badge">v1.1.5</span>
           </a>
+        ) : isDb && dbT ? (
+          <a href={dbHomeHref} class="brand-product" title="VloamDb">
+            <span class="product-icon-wrap">
+              <img src="/vloamdb/appicon.png" alt="VloamDb Icon" width="20" height="20" class="product-icon" />
+            </span>
+            <span class="product-title">VloamDb</span>
+            <span class="product-badge">v3.3.7</span>
+          </a>
         ) : (
           <a href={homeUrl} class="brand">
             <img src="/favicon.svg" alt="Vloam Logo" width="32" height="32" />
@@ -211,29 +233,35 @@ const structuredData = {
           <nav class="nav-links" id="siteNav">
             {isClip && clipT ? (
               <>
-                <a href={clipFeaturesHref}>{clipT.nav.features}</a>
+                <a href={clipHomeHref} class:list={[{ "is-active": pathname === 'clip' }]}>{navHomeLabel}</a>
                 <a href={clipArticlesHref} class:list={[{ "is-active": isClipArticles }]}>{clipT.nav.guides}</a>
                 <a href={changelogHref} class:list={[{ "is-active": isChangelog }]}>{clipT.nav.changelog}</a>
+              </>
+            ) : isDb && dbT ? (
+              <>
+                <a href={dbHomeHref} class:list={[{ "is-active": pathname === 'db' }]}>{navHomeLabel}</a>
+                <a href={dbArticlesHref} class:list={[{ "is-active": isDbArticles }]}>{dbT.nav.guides}</a>
+                <a href={changelogHref} class:list={[{ "is-active": isChangelog }]}>{dbT.nav.changelog}</a>
               </>
             ) : (
               <>
                 <a href={clipUrl}>VloamClip</a>
-                <a href={dbUrl} target="_blank" rel="noopener">VloamDb</a>
+                <a href={dbUrl}>VloamDb</a>
                 <a href={aboutUrl}>{t.nav.about}</a>
               </>
             )}
           </nav>
 
-          {isClip && clipT && (
+          {(isClip && clipT) || (isDb && dbT) ? (
             <a href={downloadHref} class="btn-header-cta" title="Download for macOS & Windows">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>{clipT.download.macShort} / {clipT.download.winShort}</span>
+              <span>{(isDb && dbT ? dbT : clipT!).download.macShort} / {(isDb && dbT ? dbT : clipT!).download.winShort}</span>
             </a>
-          )}
+          ) : null}
 
           <div class="lang-switch-wrapper">
             <select
@@ -292,12 +320,12 @@ const structuredData = {
             <div class="footer-col">
               <h5>{t.footer.devTitle}</h5>
               <ul>
-                <li><a href={dbUrl} target="_blank" rel="noopener">VloamDb (MySQL Client)</a></li>
+                <li><a href={dbUrl}>VloamDb (MySQL Client)</a></li>
                 <li><a href={clipUrl}>VloamClip (Clipboard)</a></li>
                 <li><a href={`${clipUrl}articles/`}>VloamClip Articles</a></li>
                 <li><a href={`${clipUrl}changelog/`}>VloamClip Changelog</a></li>
-                <li><a href={`${dbUrl}features/`} target="_blank" rel="noopener">VloamDb Features</a></li>
-                <li><a href={`${dbUrl}alternatives/`} target="_blank" rel="noopener">Navicat / DataGrip Alt</a></li>
+                <li><a href={`${dbUrl}guides/`}>VloamDb Articles</a></li>
+                <li><a href={`${dbUrl}changelog/`}>VloamDb Changelog</a></li>
               </ul>
             </div>
             <div class="footer-col">

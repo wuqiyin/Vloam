@@ -57,15 +57,19 @@ const PRODUCT_CORE: Record<TrustProduct, Record<TrustLang, string>> = {
 
 const SITE_URL: Record<TrustProduct, string> = {
   vloamclip: 'https://vloam.com',
-  vloamdb: 'https://db.vloam.com',
+  vloamdb: 'https://vloam.com/db',
 };
 
+function studioPrivacyPath(lang: TrustLang) {
+  return lang === 'zh' ? 'https://vloam.com/zh/privacy/' : 'https://vloam.com/privacy/';
+}
+
 function privacyUrl(product: TrustProduct, lang: TrustLang) {
-  const base = SITE_URL[product];
   if (product === 'vloamclip') {
-    return `${base.replace(/\/$/, '')}${localePath(lang, 'privacy/')}`;
+    return `${SITE_URL[product].replace(/\/$/, '')}${localePath(lang, 'privacy/')}`;
   }
-  return lang === 'zh' ? `${base}/zh/privacy/` : `${base}/privacy/`;
+  // Db legal pages live on the studio host (not under /db/).
+  return studioPrivacyPath(lang);
 }
 
 function pricingUrl(product: TrustProduct, lang: TrustLang) {
@@ -73,7 +77,7 @@ function pricingUrl(product: TrustProduct, lang: TrustLang) {
   if (product === 'vloamclip') {
     return `${base.replace(/\/$/, '')}${localePath(lang)}#pricing`;
   }
-  return lang === 'zh' ? `${base}/zh/#pricing` : `${base}/#pricing`;
+  return lang === 'zh' ? 'https://vloam.com/zh/db/#pricing' : 'https://vloam.com/db/#pricing';
 }
 
 function entityLine(lang: TrustLang): string {
@@ -479,7 +483,7 @@ function about(product: TrustProduct, lang: TrustLang): TrustPageContent {
 function contact(product: TrustProduct, lang: TrustLang): TrustPageContent {
   const name = PRODUCT_NAME[product][lang];
   const support = TRUST_OPERATOR.emails.support;
-  const site = product === 'vloamclip' ? 'https://vloam.com/clip' : 'https://db.vloam.com';
+  const site = product === 'vloamclip' ? 'https://vloam.com/clip' : 'https://vloam.com/db';
   if (lang === 'zh') {
     return {
       title: `联系 ${name} — 客户端技术支持、一次性解锁与用户反馈`,

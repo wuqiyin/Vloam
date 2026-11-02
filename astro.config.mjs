@@ -30,6 +30,21 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  redirects: {
+    '/db/mysql-client-mac': '/db/guides/mysql-client-mac/',
+    '/db/mysql-client-windows': '/db/guides/mysql-client-windows/',
+    '/db/datagrip-alternative': '/db/alternatives/datagrip/',
+    '/db/tableplus-alternative': '/db/alternatives/tableplus/',
+    '/db/navicat-alternative': '/db/alternatives/navicat/',
+    '/db/mysql-workbench-alternative': '/db/alternatives/mysql-workbench/',
+    '/db/security': '/db/features/production-readonly/',
+    '/db/keyboard-shortcuts': '/db/features/themes-and-shortcuts/',
+    '/db/compare': '/db/alternatives/',
+    '/db/compare/vloamdb-vs-datagrip': '/db/alternatives/datagrip/',
+    '/db/compare/vloamdb-vs-tableplus': '/db/alternatives/tableplus/',
+    '/db/compare/vloamdb-vs-navicat': '/db/alternatives/navicat/',
+    '/db/compare/vloamdb-vs-mysql-workbench': '/db/alternatives/mysql-workbench/',
+  },
   integrations: [
     sitemap({
       i18n: {

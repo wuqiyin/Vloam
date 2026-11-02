@@ -39,27 +39,21 @@ type SiteUi = {
 function sectionActive(pathname: string, section: string): boolean {
   const path = pathname.replace(/\/$/, '') || '/';
   const parts = path.split('/').filter(Boolean);
-  const start = parts[0] && isLocale(parts[0]) ? 1 : 0;
+  let start = parts[0] && isLocale(parts[0]) ? 1 : 0;
+  if (parts[start] === 'clip') start += 1;
   const sectionPart = parts[start];
-  if (section === 'features') {
-    return sectionPart === 'features';
-  }
+  if (!section) return !sectionPart;
   return sectionPart === section;
 }
 
 export function buildSiteLinks(lang: Lang, t: SiteUi, pathname: string): SiteLinkItem[] {
+  const homeLabel = lang === 'zh' ? '首页' : 'Home';
   return [
     {
-      key: 'features',
-      href: localePath(lang, 'features/'),
-      label: t.nav.features,
-      isActive: sectionActive(pathname, 'features'),
-    },
-    {
-      key: 'compare',
-      href: localePath(lang, 'alternatives/'),
-      label: t.nav.compare,
-      isActive: sectionActive(pathname, 'alternatives'),
+      key: 'home',
+      href: localePath(lang),
+      label: homeLabel,
+      isActive: sectionActive(pathname, ''),
     },
     {
       key: 'guides',
@@ -72,12 +66,6 @@ export function buildSiteLinks(lang: Lang, t: SiteUi, pathname: string): SiteLin
       href: localePath(lang, 'changelog/'),
       label: t.nav.changelog,
       isActive: sectionActive(pathname, 'changelog'),
-    },
-    {
-      key: 'about',
-      href: localePath(lang, 'about/'),
-      label: t.nav.about,
-      isActive: sectionActive(pathname, 'about'),
     },
   ];
 }
@@ -151,7 +139,7 @@ export function buildSiteFooter(
     langLabel: t.lang.label,
     familyTitle: t.footer.familyTitle,
     familyLink: {
-      href: lang === 'zh' ? 'https://db.vloam.com/zh/' : 'https://db.vloam.com/',
+      href: lang === 'zh' ? '/zh/db/' : '/db/',
       label: t.footer.familyLabel,
       note: t.footer.familyNote,
     },

@@ -10,6 +10,7 @@ export type ContentPageLabels = {
   compareUs: string;
   faqTitle: string;
   relatedTitle: string;
+  sameTagTitle?: string;
   switchTitle: string;
   comparisonDefaultHeading: string;
   verdictTitle: string;
@@ -30,11 +31,24 @@ interface Props {
   siteName: string;
   downloadMac: string;
   downloadWin: string;
+  /** Same-tag auto recommendations (merged after manual related). */
+  sameTagRelated?: Array<{ href: string; label: string }>;
 }
 
-const { page, homeHref: propHomeHref, labels, siteName, downloadMac, downloadWin } = Astro.props;
+const {
+  page,
+  homeHref: propHomeHref,
+  labels,
+  siteName,
+  downloadMac,
+  downloadWin,
+  sameTagRelated = [],
+} = Astro.props;
 const pathLocale = Astro.url.pathname.match(/^\/([a-z]{2})\//)?.[1];
 const homeHref = propHomeHref ?? (pathLocale ? `/${pathLocale}/clip/` : '/clip/');
+/** Product base path ending with `/` — e.g. `/db/`, `/zh/db/`, `/clip/`. */
+const productBase = homeHref.endsWith('/') ? homeHref : `${homeHref}/`;
+const productPrefix = productBase.includes('/db/') ? 'db' : 'clip';
 const isCompare = page.category === 'alternatives';
 const isArticle = page.category === 'guides' || page.category === 'articles';
 const isFeature = page.category === 'features';
@@ -42,7 +56,8 @@ const hasArticleMeta = Boolean(page.author || page.publishedDate || page.updated
 const hasLongArticle = isArticle && page.sections.length >= 4;
 const isZh = pathLocale === 'zh';
 const ContentRoot = isArticle ? 'article' : 'div';
-const articlesIndexHref = pathLocale ? `/${pathLocale}/clip/articles/` : '/clip/articles/';
+const indexCategory = page.category === 'articles' ? 'articles' : page.category === 'guides' ? 'guides' : 'articles';
+const articlesIndexHref = `${productBase}${indexCategory}/`;
 const articleCover = isArticle ? ogImagePathFromPagePath(Astro.url.pathname) : null;
 const articleLabels = {
   published: labels.publishedLabel ?? (isZh ? '发布于' : 'Published'),
@@ -60,21 +75,23 @@ const formatDate = (value: string) =>
 
 const resolveRelatedHref = (href: string) => {
   if (href.startsWith('http') || href.startsWith('#')) return href;
-  const clean = href.replace(/^\/([a-z]{2}\/)?/, '').replace(/\/$/, '');
-  if (clean.startsWith('guides/') || clean.startsWith('articles/')) {
-    const slug = clean.replace(/^(guides|articles)\//, '');
-    return pathLocale ? `/${pathLocale}/clip/articles/${slug}/` : `/clip/articles/${slug}/`;
+  // Already product-prefixed absolute path.
+  if (href.includes(`/${productPrefix}/`)) return href;
+  const clean = href
+    .replace(/^\/([a-z]{2}\/)?/, '')
+    .replace(/^(clip|db)\//, '')
+    .replace(/\/$/, '');
+  if (productPrefix === 'clip') {
+    if (clean.startsWith('guides/') || clean.startsWith('articles/')) {
+      const slug = clean.replace(/^(guides|articles)\//, '');
+      return `${productBase}articles/${slug}/`;
+    }
+    if (clean === 'changelog') return `${productBase}changelog/`;
+    if (clean.startsWith('alternatives/') || clean.startsWith('features/') || clean === 'clipboard-manager') {
+      return `${productBase}#features`;
+    }
   }
-  if (clean === 'changelog') {
-    return pathLocale ? `/${pathLocale}/clip/changelog/` : '/clip/changelog/';
-  }
-  if (clean.startsWith('alternatives/') || clean.startsWith('features/') || clean === 'clipboard-manager') {
-    return pathLocale ? `/${pathLocale}/clip/#features` : '/clip/#features';
-  }
-  if (!href.includes('/clip/')) {
-    return pathLocale ? `/${pathLocale}/clip/${clean ? clean + '/' : ''}` : `/clip/${clean ? clean + '/' : ''}`;
-  }
-  return href;
+  return `${productBase}${clean ? clean + '/' : ''}`;
 };
 ---
 
@@ -97,9 +114,9 @@ const resolveRelatedHref = (href: string) => {
       {
         isArticle && (
           <nav class="content-page__breadcrumb" aria-label={isZh ? '文章导航' : 'Breadcrumbs'}>
-            <a href={homeHref} class="breadcrumb-item">VloamClip</a>
+            <a href={homeHref} class="breadcrumb-item">{siteName}</a>
             <span class="breadcrumb-sep" aria-hidden="true">/</span>
-            <a href={articlesIndexHref} class="breadcrumb-item">{isZh ? '全部文章' : 'Articles'}</a>
+            <a href={articlesIndexHref} class="breadcrumb-item">{isZh ? (productPrefix === 'db' ? '全部指南' : '全部文章') : (productPrefix === 'db' ? 'Guides' : 'Articles')}</a>
             <span class="breadcrumb-sep" aria-hidden="true">/</span>
             <span class="breadcrumb-current">{page.h1 || (isZh ? '正文' : 'Guide')}</span>
           </nav>
@@ -366,6 +383,21 @@ const resolveRelatedHref = (href: string) => {
           <h2>{labels.relatedTitle}</h2>
           <ul class="content-page__related">
             {page.related.map((link) => (
+              <li>
+                <a href={resolveRelatedHref(link.href)}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      sameTagRelated.length > 0 && (
+        <section class="content-page__section">
+          <h2>{labels.sameTagTitle ?? labels.relatedTitle}</h2>
+          <ul class="content-page__related">
+            {sameTagRelated.map((link) => (
               <li>
                 <a href={resolveRelatedHref(link.href)}>{link.label}</a>
               </li>

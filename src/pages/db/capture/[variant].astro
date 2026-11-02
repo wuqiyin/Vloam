@@ -1,0 +1,40 @@
+---
+import AppWindow from '@vloamdb/components/AppWindow.astro';
+import BaseLayout from '@vloamdb/layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return ['welcome', 'workspace', 'connection', 'search', 'filter', 'sql'].map((variant) => ({
+    params: { variant },
+  }));
+}
+
+const variant = Astro.params.variant as
+  | 'welcome'
+  | 'workspace'
+  | 'connection'
+  | 'search'
+  | 'filter'
+  | 'sql';
+---
+
+<BaseLayout
+  title="Capture"
+  description="Internal product UI capture"
+  noindex
+  hideNav
+>
+  <div class="capture">
+    <AppWindow variant={variant} lang="en" />
+  </div>
+</BaseLayout>
+
+<style>
+  :global(body) {
+    background: #1c2430 !important;
+  }
+
+  .capture {
+    width: 1280px;
+    margin: 2rem auto;
+  }
+</style>

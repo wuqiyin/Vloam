@@ -13,7 +13,7 @@ interface Props {
 const { lang = getLang(Astro.currentLocale) } = Astro.props;
 const t = useTranslations(lang);
 
-const dbUrl = lang === defaultLocale ? "https://db.vloam.com/" : `https://db.vloam.com/${lang}/`;
+const dbUrl = lang === defaultLocale ? "/db/" : `/${lang}/db/`;
 const clipUrl = lang === defaultLocale ? "/clip/" : `/${lang}/clip/`;
 const mermaidUrl = lang === defaultLocale ? "https://mermaid.vloam.com/" : `https://mermaid.vloam.com/${lang}/`;
 const adhdUrl = lang === defaultLocale ? "https://adhdtest.vloam.com/" : `https://adhdtest.vloam.com/${lang}/`;
@@ -150,14 +150,14 @@ const trustPillars = trustPillarsMap[lang] || trustPillarsMap.en;
           </div>
 
           <div class="card-actions">
-            <a href={dbUrl} target="_blank" rel="noopener" class="btn-primary">
+            <a href={dbUrl} class="btn-primary">
               <span>{t.products.db.cta}</span>
               <span>→</span>
             </a>
             <div class="deep-links">
-              <a href={`${dbUrl}features/`} target="_blank" rel="noopener">Features</a>
-              <a href={`${dbUrl}alternatives/`} target="_blank" rel="noopener">Navicat &amp; DataGrip Alt</a>
-              <a href={`${dbUrl}guides/`} target="_blank" rel="noopener">MySQL Guides</a>
+              <a href={`${dbUrl}features/`}>Features</a>
+              <a href={`${dbUrl}alternatives/`}>Navicat &amp; DataGrip Alt</a>
+              <a href={`${dbUrl}guides/`}>MySQL Guides</a>
             </div>
           </div>
         </article>

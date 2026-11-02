@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@vloamdb/layouts/BaseLayout.astro';
+import ChangelogPage from '@shared/content/ChangelogPage.astro';
+import { getLang, useTranslations, localePath } from '@vloamdb/i18n/ui';
+import { prefixedLocales } from '@vloamdb/i18n/config';
+import { readChangelog } from '@shared/content/read-changelog';
+import { readSiteDownloads } from '@shared/content/site-downloads';
+import { shellAlternatePaths } from '@shared/locale-paths';
+
+export function getStaticPaths() {
+  return prefixedLocales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const downloads = readSiteDownloads('vloamdb');
+const { entries } = readChangelog('vloamdb');
+---
+
+<BaseLayout
+  title={t.changelog.title}
+  description={t.changelog.description}
+  alternatePaths={shellAlternatePaths('changelog/', localePath)}
+>
+  <ChangelogPage
+    title={t.changelog.title}
+    description={t.changelog.description}
+    heading={t.changelog.heading}
+    lead={t.changelog.lead}
+    lang={lang}
+    labels={{
+      backHome: t.changelog.backHome,
+      downloadMac: t.changelog.downloadMac,
+      downloadWin: t.changelog.downloadWin,
+      currentVersion: t.changelog.currentVersion,
+      released: t.changelog.released,
+    }}
+    homeHref={localePath(lang)}
+    siteName="VloamDb"
+    downloadMac={downloads.mac}
+    downloadWin={downloads.win}
+    entries={entries}
+  />
+</BaseLayout>

@@ -55,7 +55,8 @@ export function sitemapFilter(page: string) {
 export function sitemapSerialize(config: SiteSeoConfig) {
   const pages = landingPages(config);
   const shallow = isShallowRepo();
-  const latestChangelogDate = readChangelog('vloamclip').entries[0]?.date;
+  const changelogSite = config.product === 'db' ? 'vloamdb' : 'vloamclip';
+  const latestChangelogDate = readChangelog(changelogSite).entries[0]?.date;
 
   return (item: { url: string; lastmod?: string }) => {
     const pathname = new URL(item.url).pathname;
@@ -89,10 +90,11 @@ export function createLandingSchemaEndpoint(config: SiteSeoConfig, deps: Landing
 }
 
 export function createLandingSchemaMap(config: SiteSeoConfig) {
-  const last = gitLastmod(`${config.srcPagesRoot}/clip/index.astro`) ?? new Date();
+  const product = config.product ?? 'clip';
+  const last = gitLastmod(`${config.srcPagesRoot}/${product}/index.astro`) ?? new Date();
   return createSchemaMap({
     siteUrl: config.siteUrl,
-    entries: [{ path: '/clip/schema/page.json', lastModified: last }],
+    entries: [{ path: `/${product}/schema/page.json`, lastModified: last }],
   });
 }
 

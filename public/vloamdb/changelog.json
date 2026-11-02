@@ -1,0 +1,588 @@
+{
+  "entries": [
+    {
+      "version": "3.3.7",
+      "date": "2026-10-24",
+      "highlights": {
+        "en": [
+          "Browse free, run when ready: connect, open tables, and browse results without signing in. Running SQL or WHERE filters starts the 15-day trial (then one-time unlock).",
+          "Double-Shift search lists the same database name once per connection, with the connection name shown so prod/staging look-alikes stay distinct.",
+          "Search palette: keyboard selection no longer stacks a second highlight under a resting mouse cursor.",
+          "Account & pricing copy matches the real gates (SQL console + WHERE run). macOS menu bar adds File, View, and Window beside Edit."
+        ],
+        "zh": [
+          "浏览免费、执行再试用：连接、开表、浏览结果可不登录；执行 SQL 或点 WHERE「运行」时再登录，开启 15 天试用（之后一次性解锁）。",
+          "双击 Shift 搜库：不同连接下的同名库分行显示，副标题为连接名，生产 / 预发不再混在一起。",
+          "搜库弹框：方向键选中时，鼠标停在另一行不再叠出两块高亮。",
+          "账号与定价文案对齐真实权益（SQL 控制台执行 + WHERE 运行）。macOS 菜单补全 File / View / Window。"
+        ],
+        "es": [
+          "Navegar gratis, ejecutar al firmar: conectar, abrir tablas y ver resultados sin iniciar sesión. Ejecutar SQL o filtros WHERE inicia la prueba de 15 días.",
+          "Doble Shift lista el mismo nombre de base una vez por conexión, con el nombre de la conexión visible.",
+          "Paleta de búsqueda: la selección por teclado ya no apila un segundo resaltado bajo el cursor en reposo.",
+          "Textos de cuenta y precios alineados con los límites reales (consola SQL + WHERE). Menú macOS con File, View y Window."
+        ],
+        "fr": [
+          "Naviguer gratuitement, exécuter après connexion : connecter, ouvrir des tables et parcourir sans compte. Exécuter SQL ou WHERE lance l’essai de 15 jours.",
+          "Double Shift liste le même nom de base une fois par connexion, avec le nom de connexion affiché.",
+          "Palette de recherche : la sélection clavier n’empile plus un second surlignage sous le curseur immobile.",
+          "Textes compte / tarifs alignés sur les vrais garde-fous (console SQL + WHERE). Menu macOS : File, View, Window."
+        ],
+        "de": [
+          "Kostenlos browsen, nach Anmeldung ausführen: Verbinden, Tabellen öffnen und Ergebnisse sehen ohne Login. SQL oder WHERE startet die 15-Tage-Testphase.",
+          "Doppel-Shift listet denselben Datenbanknamen einmal pro Verbindung mit Verbindungsnamen.",
+          "Suchpalette: Tastaturauswahl stapelt keinen zweiten Hover-Hintergrund mehr.",
+          "Konto- und Preistexte entsprechen den echten Gates (SQL-Konsole + WHERE). macOS-Menü mit File, View, Window."
+        ],
+        "pt": [
+          "Navegar grátis, executar após entrar: ligar, abrir tabelas e ver resultados sem sessão. Executar SQL ou WHERE inicia o teste de 15 dias.",
+          "Duplo Shift lista o mesmo nome de base uma vez por ligação, com o nome da ligação visível.",
+          "Paleta de pesquisa: a seleção por teclado já não empilha um segundo destaque sob o rato parado.",
+          "Textos de conta e preços alinhados com os limites reais (consola SQL + WHERE). Menu macOS com File, View e Window."
+        ],
+        "it": [
+          "Sfoglia gratis, esegui dopo l’accesso: connetti, apri tabelle e sfoglia senza account. Eseguire SQL o WHERE avvia la prova di 15 giorni.",
+          "Doppio Shift elenca lo stesso nome database una volta per connessione, con il nome connessione visibile.",
+          "Riquadro di ricerca: la selezione da tastiera non sovrappone più un secondo evidenziazione sotto il cursore fermo.",
+          "Testi account/prezzi allineati ai veri limiti (console SQL + WHERE). Menu macOS con File, View e Window."
+        ],
+        "nl": [
+          "Gratis bladeren, uitvoeren na inloggen: verbinden, tabellen openen en resultaten bekijken zonder account. SQL of WHERE start de 15-dagenproef.",
+          "Dubbele Shift toont dezelfde databasenaam per verbinding, met de verbindingsnaam erbij.",
+          "Zoekpalet: toetsenbordselectie stapelt geen tweede highlight meer onder een stilstaande muis.",
+          "Account- en prijsteksten sluiten aan op de echte poorten (SQL-console + WHERE). macOS-menu met File, View en Window."
+        ],
+        "pl": [
+          "Przeglądaj za darmo, uruchamiaj po logowaniu: łącz, otwieraj tabele i przeglądaj wyniki bez konta. SQL lub WHERE zaczyna 15-dniowy okres próbny.",
+          "Podwójny Shift pokazuje tę samą nazwę bazy raz na połączenie, z nazwą połączenia.",
+          "Paleta wyszukiwania: wybór klawiaturą nie dokłada drugiego podświetlenia pod nieruchomym kursorem.",
+          "Teksty konta i cen zgodne z realnymi ograniczeniami (konsola SQL + WHERE). Menu macOS: File, View, Window."
+        ],
+        "ro": [
+          "Răsfoiește gratuit, rulează după autentificare: conectează, deschide tabele și vezi rezultate fără cont. SQL sau WHERE pornește proba de 15 zile.",
+          "Dublu Shift listează același nume de bază o dată pe conexiune, cu numele conexiunii vizibil.",
+          "Paleta de căutare: selecția de pe tastatură nu mai supraimpune un al doilea highlight sub cursorul nemișcat.",
+          "Textele de cont și prețuri aliniate cu limitele reale (consolă SQL + WHERE). Meniu macOS cu File, View și Window."
+        ]
+      }
+    },
+    {
+      "version": "3.3.6",
+      "date": "2026-10-18",
+      "highlights": {
+        "en": [
+          "Settings introduces \"User Guide & Design Philosophy\": deep dive into session isolation, safety-first philosophy, why inline cell editing is avoided, plus a practical SQL Snippets tutorial ($1 placeholders & Tab jumps) and FAQ.",
+          "\"Locate in Sidebar\" for tables and connections: right-click any tab or table to immediately scroll to and highlight its node in the left tree.",
+          "Search Palette (Double Shift) enhancements: added guide card clarifying search scope (tables scoped to current tab's database), ranking rules (exact > prefix > fuzzy), and refresh instructions for renamed databases.",
+          "Redesigned DateTimePicker in Execution History: replaced native browser datetime input with a polished, theme-native picker featuring month calendar navigation, hour/minute steppers, and a quick \"Now\" shortcut."
+        ],
+        "zh": [
+          "设置中心新增「使用指南与设计哲学」：深入阐述会话隔离、安全只读、为什么不支持单元格直改，并附 SQL 代码片段（占位符与 Tab 跳转）实战教程与 FAQ。",
+          "左侧列表支持「快速定位」：右键菜单新增「在左侧列表中定位」，多库多表时一键滚动并高亮当前表或连接节点。",
+          "双击 Shift 搜表弹框增强：新增搜索范围与排序规则说明卡片，明确表仅检索当前 tab 所在库、展示完全匹配优先权重，并补充重命名库的刷新指引。",
+          "执行历史重构时间选择器：替换原生时间控件为定制 DateTimePicker，支持日历月份翻页、时分微调与「此刻」快捷选择，UI 细节更精致。"
+        ],
+        "es": [
+          "La configuración añade \"Guía de uso y filosofía de diseño\": profundiza en el aislamiento de sesiones, la seguridad primero, por qué se evita editar celdas directamente, tutorial de snippets SQL (marcadores $1 y Tab) y FAQ.",
+          "\"Localizar en la barra lateral\" para tablas y conexiones: haz clic derecho para desplazarte y resaltar inmediatamente su nodo en el árbol izquierdo.",
+          "Cuadro de búsqueda (Doble Shift) mejorado: tarjeta explicativa sobre el alcance (tablas limitadas a la base de la pestaña activa), reglas de ordenación y cómo refrescar bases renombradas.",
+          "Selector de fecha y hora rediseñado en el historial: sustituye el control nativo por un DateTimePicker integrado con calendario mensual, ajuste de horas/minutos y botón \"Ahora\"."
+        ],
+        "fr": [
+          "Les Réglages intègrent « Guide d’utilisation & philosophie de conception » : analyse approfondie de l’isolation des sessions, de la sécurité d’abord, pourquoi l’édition directe en cellule est évitée, tutoriel de snippets SQL ($1 et Tab) et FAQ.",
+          "« Localiser dans la barre latérale » : clic droit sur un onglet ou une table pour faire défiler et surligner instantanément son nœud dans l’arborescence gauche.",
+          "Palette de recherche (Double Shift) enrichie : encadré expliquant le périmètre (tables limitées à la base de l’onglet actif), les règles de tri et le rafraîchissement des bases renommées.",
+          "Sélecteur DateTime repensé dans l’historique : remplace le champ natif par un sélecteur sur mesure avec calendrier mensuel, réglage heure/minute et raccourci « À l’instant »."
+        ],
+        "de": [
+          "Einstellungen bieten jetzt „Benutzerhandbuch & Designphilosophie“: tiefer Einblick in Sitzungsisolierung, Sicherheit zuerst, warum direkte Zellbearbeitung vermieden wird, Snippet-Tutorial ($1 und Tab) und FAQ.",
+          "„In Seitenleiste lokalisieren“ für Tabellen und Verbindungen: Rechtsklick scrollt direkt zum Knoten im linken Baum und hebt ihn hervor.",
+          "Suchpalette (Doppel-Shift) verbessert: Hinweisbox zum Suchbereich (Tabellen auf aktuellen Tab beschränkt), Sortierregeln und Synchronisation umbenannter Datenbanken.",
+          "Überarbeiteter DateTimePicker im Ausführungsverlauf: nativer Browser-Input durch maßgeschneiderte Datum- & Zeitauswahl mit Monatskalender, Stunden-/Minutenregler und „Jetzt“-Button ersetzt."
+        ],
+        "pt": [
+          "As Definições incluem \"Guia do utilizador e filosofia de design\": análise sobre isolamento de sessões, segurança em primeiro lugar, por que evitamos edição direta em células, tutorial de snippets SQL ($1 e Tab) e FAQ.",
+          "\"Localizar na barra lateral\" para tabelas e ligações: clique com o botão direito para rolar e destacar imediatamente o nó na árvore esquerda.",
+          "Caixa de pesquisa (Duplo Shift) aprimorada: cartão explicativo sobre o escopo (tabelas da base do separador atual), regras de ordenação e instruções para atualizar bases renomeadas.",
+          "Seletor de data e hora redesenhado no histórico: substitui o controle nativo por um DateTimePicker integrado com calendário mensal, ajuste de hora/minuto e atalho \"Agora\"."
+        ],
+        "it": [
+          "Le Impostazioni introducono \"Guida utente e filosofia di progettazione\": approfondimento su isolamento delle sessioni, sicurezza prima di tutto, perché si evita la modifica diretta delle celle, tutorial snippet SQL ($1 e Tab) e FAQ.",
+          "\"Individua nella barra laterale\" per tabelle e connessioni: clic destro per scorrere ed evidenziare immediatamente il nodo nell’albero a sinistra.",
+          "Riquadro di ricerca (Doppio Shift) migliorato: scheda con dettagli sull'ambito (tabelle della scheda corrente), regole di ordinamento e istruzioni per aggiornare i database rinominati.",
+          "DateTimePicker riprogettato nella cronologia: sostituisce il campo nativo con un selettore integrato con calendario mensile, selezione ora/minuto e scorciatoia \"Adesso\"."
+        ],
+        "nl": [
+          "Instellingen bevat nu \"Gebruikershandleiding & Ontwerpfilosofie\": diepere uitleg over sessie-isolatie, veiligheid eerst, waarom directe celbewerking wordt vermeden, snippet-handleiding ($1 en Tab) en FAQ.",
+          "\"Lokaliseren in zijbalk\" voor tabellen en verbindingen: klik met de rechtermuisknop om direct naar het knooppunt in de linkerstructuur te scrollen en het te markeren.",
+          "Zoekpalet (Dubbele Shift) verbeterd: uitleg over het zoekbereik (tabellen beperkt tot de huidige database), rangschikkingsregels en vernieuwinstructies voor hernoemde databases.",
+          "Vernieuwde DateTimePicker in uitvoeringsgeschiedenis: vervangt het standaard browser-invoerveld door een thema-eigen kiezer met maandkalender, tijdkeuze en knop \"Nu\"."
+        ],
+        "pl": [
+          "Ustawienia zawierają „Podręcznik użytkownika i filozofię projektowania”: szczegóły izolacji sesji, bezpieczeństwa przede wszystkim, braku bezpośredniej edycji komórek, samouczek snippetów SQL ($1 i Tab) oraz FAQ.",
+          "„Zlokalizuj na pasku bocznym” dla tabel i połączeń: kliknij prawym przyciskiem, aby natychmiast przewinąć i podświetlić węzeł w lewym drzewie.",
+          "Paleta wyszukiwania (Podwójny Shift) ulepszona: sekcja wyjaśniająca zakres (tabele ograniczone do bazy w bieżącej karcie), reguły sortowania i instrukcje odświeżania zmienionych nazw baz.",
+          "Przeprojektowany DateTimePicker w historii zapytań: zastępuje natywną kontrolkę eleganckim selektorem z kalendarzem miesięcznym, wyborem godziny/minuty i przyciskiem „Teraz”."
+        ],
+        "ro": [
+          "Setările introduc „Ghidul utilizatorului și filosofia de design”: explicații detaliate despre izolarea sesiunilor, securitate pe primul loc, de ce se evită editarea directă a celulelor, tutorial de snippet-uri SQL ($1 și Tab) și FAQ.",
+          "„Localizează în bara laterală” pentru tabele și conexiuni: click dreapta pentru a derula și evidenția instantaneu nodul în arborele din stânga.",
+          "Paletă de căutare (Dublu Shift) îmbunătățită: card informativ privind aria de căutare (tabele din baza filei active), reguli de ordonare și sincronizarea bazelor redenumite.",
+          "DateTimePicker reproiectat în istoricul execuțiilor: înlocuiește câmpul nativ cu un selector integrat cu calendar lunar, reglaj oră/minut și scurtătură „Acum”."
+        ]
+      }
+    },
+    {
+      "version": "3.3.5",
+      "date": "2026-10-16",
+      "highlights": {
+        "en": [
+          "Copy for AI: write a prompt, @ tables to attach their DDL, then copy. Minimize to keep browsing table data. Open Doubao, Kimi, Qwen, DeepSeek, ChatGPT, or Claude — the prompt is copied first; paste it in the chat.",
+          "Sidebar Recent and Connections are separate cards, each with its own scroll. Recent has a height cap; New Connection sits on the Connections +.",
+          "Column show/hide search uses space-separated tokens, with matches highlighted in red.",
+          "Tab or Escape closes row details (Tab still opens them)."
+        ],
+        "zh": [
+          "「复制给 AI」：写需求并用 @ 选表，复制时附带 DDL；可收起后继续看表数据。可打开豆包、Kimi、千问、DeepSeek、ChatGPT、Claude（先复制，再在页面粘贴）。",
+          "侧栏「最近」与「连接」分成两张卡片、各自滚动；最近区有高度上限；新建连接放在连接区的 +。",
+          "列显示/隐藏搜索支持空格分词，命中的关键词标红。",
+          "行详情可用 Tab 或 Esc 关闭（Tab 仍可打开）。"
+        ],
+        "es": [
+          "Copiar para IA: escribe el pedido, usa @ para adjuntar el DDL de las tablas y copia. Minimiza para seguir viendo los datos. Abre Doubao, Kimi, Qwen, DeepSeek, ChatGPT o Claude: el texto se copia primero; pégalo en el chat.",
+          "Recientes y Conexiones en la barra lateral son tarjetas separadas, cada una con su propio scroll. Recientes tiene un tope de altura; Nueva conexión está en el + de Conexiones.",
+          "La búsqueda para mostrar u ocultar columnas usa tokens separados por espacios, con las coincidencias en rojo.",
+          "Tab o Escape cierra el detalle de la fila (Tab sigue abriéndolo)."
+        ],
+        "fr": [
+          "Copier pour l’IA : rédigez la demande, @ les tables pour joindre leur DDL, puis copiez. Réduisez pour continuer à parcourir les données. Ouvrez Doubao, Kimi, Qwen, DeepSeek, ChatGPT ou Claude — le texte est d’abord copié ; collez-le dans le chat.",
+          "Récents et Connexions dans la barre latérale sont deux cartes distinctes, chacune avec son défilement. Récents a une hauteur plafonnée ; Nouvelle connexion est sur le + de Connexions.",
+          "La recherche afficher/masquer les colonnes utilise des mots séparés par des espaces, avec les correspondances en rouge.",
+          "Tab ou Échap ferme le détail de la ligne (Tab l’ouvre toujours)."
+        ],
+        "de": [
+          "Für KI kopieren: Prompt schreiben, Tabellen mit @ auswählen (DDL wird angehängt) und kopieren. Minimieren, um weiter Tabellendaten zu sehen. Doubao, Kimi, Qwen, DeepSeek, ChatGPT oder Claude öffnen — der Text wird zuerst kopiert; im Chat einfügen.",
+          "Zuletzt und Verbindungen in der Seitenleiste sind getrennte Karten mit eigenem Scrollen. Zuletzt hat eine Höhengrenze; Neue Verbindung sitzt auf dem + bei Verbindungen.",
+          "Die Spalten ein-/ausblenden-Suche nutzt leerzeichengetrennte Begriffe; Treffer werden rot markiert.",
+          "Tab oder Escape schließt Zeilendetails (Tab öffnet sie weiterhin)."
+        ],
+        "pt": [
+          "Copiar para IA: escreva o pedido, use @ para anexar o DDL das tabelas e copie. Minimize para continuar a ver os dados. Abra Doubao, Kimi, Qwen, DeepSeek, ChatGPT ou Claude — o texto é copiado primeiro; cole no chat.",
+          "Recentes e Ligações na barra lateral são cartões separados, cada um com o seu scroll. Recentes tem um limite de altura; Nova ligação fica no + de Ligações.",
+          "A pesquisa mostrar/ocultar colunas usa palavras separadas por espaços, com correspondências a vermelho.",
+          "Tab ou Escape fecha os detalhes da linha (Tab continua a abri-los)."
+        ],
+        "it": [
+          "Copia per l’IA: scrivi la richiesta, usa @ per allegare il DDL delle tabelle e copia. Riduci per continuare a vedere i dati. Apri Doubao, Kimi, Qwen, DeepSeek, ChatGPT o Claude — il testo viene copiato prima; incollalo nella chat.",
+          "Recenti e Connessioni nella barra laterale sono schede separate, ciascuna con il proprio scorrimento. Recenti ha un’altezza massima; Nuova connessione sta sul + di Connessioni.",
+          "La ricerca mostra/nascondi colonne usa parole separate da spazi, con le corrispondenze in rosso.",
+          "Tab o Esc chiude i dettagli della riga (Tab li apre ancora)."
+        ],
+        "nl": [
+          "Kopiëren voor AI: schrijf de vraag, gebruik @ om DDL van tabellen mee te nemen en kopieer. Minimaliseer om tabeldata te blijven bekijken. Open Doubao, Kimi, Qwen, DeepSeek, ChatGPT of Claude — de tekst wordt eerst gekopieerd; plak hem in de chat.",
+          "Recent en Verbindingen in de zijbalk zijn aparte kaarten, elk met eigen scroll. Recent heeft een hoogtelimiet; Nieuwe verbinding staat op de + bij Verbindingen.",
+          "Zoeken bij kolommen tonen/verbergen gebruikt woorden gescheiden door spaties, met treffers in het rood.",
+          "Tab of Escape sluit rijdetails (Tab opent ze nog steeds)."
+        ],
+        "pl": [
+          "Kopiuj dla AI: napisz polecenie, użyj @ aby dołączyć DDL tabel i skopiuj. Zminimalizuj, żeby dalej oglądać dane. Otwórz Doubao, Kimi, Qwen, DeepSeek, ChatGPT lub Claude — tekst jest najpierw kopiowany; wklej go na czacie.",
+          "Ostatnie i Połączenia w panelu bocznym to osobne karty, każda z własnym przewijaniem. Ostatnie ma limit wysokości; Nowe połączenie jest na + przy Połączeniach.",
+          "Wyszukiwanie pokaż/ukryj kolumny używa słów oddzielonych spacją, a trafienia są podświetlone na czerwono.",
+          "Tab lub Escape zamyka szczegóły wiersza (Tab nadal je otwiera)."
+        ],
+        "ro": [
+          "Copiază pentru AI: scrie cerința, folosește @ ca să atașezi DDL-ul tabelelor, apoi copiază. Minimizează ca să continui să vezi datele. Deschide Doubao, Kimi, Qwen, DeepSeek, ChatGPT sau Claude — textul se copiază întâi; lipește-l în chat.",
+          "Recente și Conexiuni în bara laterală sunt carduri separate, fiecare cu scroll propriu. Recente are o înălțime maximă; Conexiune nouă stă pe + la Conexiuni.",
+          "Căutarea pentru afișare/ascundere coloane folosește cuvinte separate prin spațiu, cu potrivirile marcate în roșu.",
+          "Tab sau Escape închide detaliile rândului (Tab le deschide în continuare)."
+        ]
+      }
+    },
+    {
+      "version": "3.3.4",
+      "date": "2026-10-11",
+      "highlights": {
+        "en": [
+          "Sidebar Groups replace pin/favorites: create named groups, add databases, and keep a separate Recent list (old pins migrate to Favorites).",
+          "Result grid column widths: density (compact / standard / comfortable) and fill vs content layout in Settings; smarter auto-fit including CJK.",
+          "Tab opens row details in the grid (configurable shortcut); the shortcut appears on the context menu.",
+          "Table time-range shortcuts merge with your existing WHERE instead of replacing it; SQL snippets keep showing when their prefix matches."
+        ],
+        "zh": [
+          "侧栏「分组」取代钉住/收藏：可新建命名分组、加入数据库，并单独保留「最近」列表（原钉住项会迁移到「收藏」）。",
+          "结果表列宽：设置中可选密度（紧凑 / 标准 / 宽松）与填满/按内容布局；自动列宽更聪明，含中文宽度估算。",
+          "结果表按 Tab 查看行详情（可在快捷键里改）；右键菜单也会显示该快捷键。",
+          "表过滤时间快捷会与现有 WHERE 合并而非覆盖；SQL 片段在前缀匹配时仍会出现在补全里。"
+        ],
+        "es": [
+          "Los grupos de la barra lateral sustituyen los pines/favoritos: crea grupos con nombre, añade bases y mantén una lista Recientes aparte (los pines antiguos migran a Favoritos).",
+          "Ancho de columnas de la cuadrícula: densidad (compacta / estándar / cómoda) y diseño rellenar vs contenido en Ajustes; autoajuste más inteligente, incluido CJK.",
+          "Tab abre el detalle de la fila en la cuadrícula (atajo configurable); el atajo aparece en el menú contextual.",
+          "Los atajos de rango temporal del filtro se combinan con tu WHERE en lugar de reemplazarlo; los snippets SQL siguen apareciendo cuando coincide el prefijo."
+        ],
+        "fr": [
+          "Les groupes de la barre latérale remplacent les épingles/favoris : créez des groupes nommés, ajoutez des bases et gardez une liste Récents séparée (les anciennes épingles migrent vers Favoris).",
+          "Largeur des colonnes de la grille : densité (compacte / standard / confortable) et mode remplir vs contenu dans les Réglages ; auto-ajustement plus intelligent, y compris CJK.",
+          "Tab ouvre le détail de la ligne dans la grille (raccourci configurable) ; le raccourci apparaît dans le menu contextuel.",
+          "Les raccourcis de plage temporelle du filtre se fusionnent avec votre WHERE au lieu de le remplacer ; les snippets SQL restent proposés quand le préfixe correspond."
+        ],
+        "de": [
+          "Seitenleisten-Gruppen ersetzen Anheften/Favoriten: benannte Gruppen anlegen, Datenbanken hinzufügen und eine separate Liste Zuletzt getrennt halten (alte Pins wandern nach Favoriten).",
+          "Spaltenbreiten im Ergebnisraster: Dichte (kompakt / standard / komfortabel) und Füllen vs. Inhalt in den Einstellungen; klügeres Auto-Fit inkl. CJK.",
+          "Tab öffnet Zeilendetails im Raster (konfigurierbarer Shortcut); der Shortcut erscheint im Kontextmenü.",
+          "Zeitbereichs-Shortcuts im Tabellenfilter werden mit dem vorhandenen WHERE verknüpft statt es zu ersetzen; SQL-Snippets erscheinen weiter bei passendem Präfix."
+        ],
+        "pt": [
+          "Grupos na barra lateral substituem pins/favoritos: crie grupos com nome, adicione bases e mantenha uma lista Recentes à parte (pins antigos migram para Favoritos).",
+          "Largura das colunas da grelha: densidade (compacta / padrão / confortável) e preencher vs conteúdo nas Definições; autoajuste mais inteligente, incluindo CJK.",
+          "Tab abre os detalhes da linha na grelha (atalho configurável); o atalho aparece no menu de contexto.",
+          "Atalhos de intervalo temporal do filtro fundem-se com o WHERE existente em vez de o substituir; snippets SQL continuam a aparecer quando o prefixo coincide."
+        ],
+        "it": [
+          "I gruppi della barra laterale sostituiscono pin/preferiti: crea gruppi con nome, aggiungi database e mantieni un elenco Recenti separato (i vecchi pin migrano in Preferiti).",
+          "Larghezza colonne della griglia: densità (compatta / standard / comoda) e riempi vs contenuto nelle Impostazioni; auto-fit più intelligente, incluso CJK.",
+          "Tab apre i dettagli della riga nella griglia (scorciatoia configurabile); la scorciatoia compare nel menu contestuale.",
+          "Le scorciatoie di intervallo temporale del filtro si uniscono al WHERE esistente invece di sostituirlo; gli snippet SQL restano proposti quando il prefisso coincide."
+        ],
+        "nl": [
+          "Zijbalkgroepen vervangen vastzetten/favorieten: maak benoemde groepen, voeg databases toe en houd een aparte Recent-lijst (oude pins migreren naar Favorieten).",
+          "Kolombreedtes in het resultaatraster: dichtheid (compact / standaard / comfortabel) en vullen vs inhoud in Instellingen; slimmere auto-fit inclusief CJK.",
+          "Tab opent rijdetails in het raster (configureerbare sneltoets); de sneltoets verschijnt in het contextmenu.",
+          "Tijdbereik-snelkoppelingen in de tabelfilter worden met je bestaande WHERE samengevoegd in plaats van vervangen; SQL-snippets blijven verschijnen bij een passend voorvoegsel."
+        ],
+        "pl": [
+          "Grupy w panelu bocznym zastępują przypięcia/ulubione: twórz nazwane grupy, dodawaj bazy i trzymaj osobną listę Ostatnie (stare przypięcia migrują do Ulubionych).",
+          "Szerokość kolumn siatki wyników: gęstość (zwarta / standardowa / wygodna) oraz wypełnij vs treść w Ustawieniach; mądrzejsze auto-dopasowanie, także dla CJK.",
+          "Tab otwiera szczegóły wiersza w siatce (konfigurowalny skrót); skrót pojawia się w menu kontekstowym.",
+          "Skróty zakresów czasu w filtrze tabeli łączą się z istniejącym WHERE zamiast je zastępować; snippety SQL nadal pojawiają się przy pasującym prefiksie."
+        ],
+        "ro": [
+          "Grupurile din bara laterală înlocuiesc pin/favorite: creezi grupuri denumite, adaugi baze și păstrezi o listă Recente separată (pin-urile vechi migrează în Favorite).",
+          "Lățimea coloanelor din grilă: densitate (compactă / standard / confortabilă) și umple vs conținut în Setări; auto-fit mai inteligent, inclusiv CJK.",
+          "Tab deschide detaliile rândului în grilă (scurtătură configurabilă); scurtătura apare în meniul contextual.",
+          "Scurtăturile de interval temporal din filtrul de tabel se îmbină cu WHERE-ul existent în loc să-l înlocuiască; snippet-urile SQL apar în continuare când prefixul se potrivește."
+        ]
+      }
+    },
+    {
+      "version": "3.3.0",
+      "date": "2026-09-26",
+      "highlights": {
+        "en": [
+          "Sidebar Quick open: pinned databases plus recent ones; single-click to connect (was double-click).",
+          "SQL autocomplete: Tab accepts the selected suggestion (Enter still works).",
+          "SQL caret stays visible under WebView UI scale — no more vanishing cursor on some widths.",
+          "Default theme is light with the JetBrains palette (existing settings unchanged)."
+        ],
+        "zh": [
+          "侧栏「常用」：钉住的库 + 最近打开的库；单击即可连接（不再需要双击）。",
+          "SQL 补全：Tab 可接受当前建议（Enter 仍可用）。",
+          "修复 WebView 缩放下 SQL 光标偶发消失的问题。",
+          "新安装默认浅色主题 + JetBrains 配色（已有设置不受影响）。"
+        ],
+        "es": [
+          "Apertura rápida en la barra lateral: bases fijadas y recientes; un clic para conectar (antes doble clic).",
+          "Autocompletado SQL: Tab acepta la sugerencia seleccionada (Enter sigue funcionando).",
+          "El cursor SQL permanece visible con la escala de la UI WebView — ya no desaparece en algunos anchos.",
+          "El tema por defecto es claro con la paleta JetBrains (ajustes existentes sin cambios)."
+        ],
+        "fr": [
+          "Ouverture rapide dans la barre latérale : bases épinglées et récentes ; un clic pour se connecter (auparavant double-clic).",
+          "Autocomplétion SQL : Tab accepte la suggestion sélectionnée (Entrée fonctionne toujours).",
+          "Le curseur SQL reste visible avec l’échelle d’UI WebView — plus de curseur qui disparaît sur certaines largeurs.",
+          "Thème par défaut clair avec la palette JetBrains (réglages existants inchangés)."
+        ],
+        "de": [
+          "Schnellöffnen in der Seitenleiste: angeheftete und zuletzt genutzte Datenbanken; ein Klick zum Verbinden (vorher Doppelklick).",
+          "SQL-Autovervollständigung: Tab übernimmt den ausgewählten Vorschlag (Enter funktioniert weiterhin).",
+          "SQL-Cursor bleibt bei WebView-UI-Skalierung sichtbar — kein Verschwinden mehr bei manchen Breiten.",
+          "Standarddesign ist hell mit JetBrains-Palette (bestehende Einstellungen unverändert)."
+        ],
+        "pt": [
+          "Abertura rápida na barra lateral: bases afixadas e recentes; um clique para ligar (antes era duplo clique).",
+          "Autocompletar SQL: Tab aceita a sugestão selecionada (Enter continua a funcionar).",
+          "O cursor SQL mantém-se visível com a escala da UI WebView — já não desaparece em algumas larguras.",
+          "Tema predefinido claro com a paleta JetBrains (definições existentes sem alteração)."
+        ],
+        "it": [
+          "Apertura rapida nella barra laterale: database fissati e recenti; un clic per connettersi (prima doppio clic).",
+          "Autocompletamento SQL: Tab accetta il suggerimento selezionato (Invio continua a funzionare).",
+          "Il cursore SQL resta visibile con lo scaling UI WebView — non scompare più su alcune larghezze.",
+          "Tema predefinito chiaro con palette JetBrains (impostazioni esistenti invariate)."
+        ],
+        "nl": [
+          "Snel openen in de zijbalk: vastgezette en recente databases; één klik om te verbinden (was dubbelklik).",
+          "SQL-autocomplete: Tab accepteert de geselecteerde suggestie (Enter werkt nog steeds).",
+          "SQL-cursor blijft zichtbaar bij WebView-UI-schaal — verdwijnt niet meer bij sommige breedtes.",
+          "Standaardthema is licht met JetBrains-palet (bestaande instellingen ongewijzigd)."
+        ],
+        "pl": [
+          "Szybkie otwieranie w panelu bocznym: przypięte i ostatnie bazy; jedno kliknięcie łączy (wcześniej podwójne).",
+          "Autouzupełnianie SQL: Tab akceptuje wybraną sugestię (Enter nadal działa).",
+          "Kursor SQL pozostaje widoczny przy skalowaniu UI WebView — nie znika już przy niektórych szerokościach.",
+          "Domyślny motyw jest jasny z paletą JetBrains (istniejące ustawienia bez zmian)."
+        ],
+        "ro": [
+          "Deschidere rapidă în bara laterală: baze fixate și recente; un clic pentru conectare (înainte dublu-clic).",
+          "Autocompletare SQL: Tab acceptă sugestia selectată (Enter funcționează în continuare).",
+          "Cursorul SQL rămâne vizibil la scalarea UI WebView — nu mai dispare pe anumite lățimi.",
+          "Tema implicită este deschisă cu paleta JetBrains (setările existente neschimbate)."
+        ]
+      }
+    },
+    {
+      "version": "3.2.0",
+      "date": "2026-09-23",
+      "highlights": {
+        "en": [
+          "Export optimized: query and full-database dumps report progress more often, show live rows written, and cancel with a clearer in-progress state.",
+          "Select cells in the result grid to see sum, average, min, max, and cell count in the status bar.",
+          "Hover a cell for a one-click details button; row JSON keeps decimal/float precision.",
+          "macOS: right-click database tabs in the title bar works; Close all tabs; menus no longer vanish on tab-strip scroll.",
+          "Smarter SQL statement splitting for MySQL/StarRocks/ClickHouse and MERGE; running a selection only splits on semicolons."
+        ],
+        "zh": [
+          "导出优化：查询导出与整库导出进度更及时（含表内写入过程），实时显示已写入行数，取消导出时状态更清晰。",
+          "结果表框选单元格后，状态栏显示求和、平均、最小、最大与单元格数。",
+          "悬停单元格可一键打开详情；行 JSON 对小数 / 浮点列保留精度。",
+          "macOS：标题栏上右键数据库标签可用；支持全部关闭；标签栏滚动不再误关菜单。",
+          "SQL 语句拆分更准（MySQL / StarRocks / ClickHouse、MERGE）；执行选区只按分号拆分。"
+        ],
+        "es": [
+          "Exportación optimizada: volcados de consulta y de base completa informan el progreso con más frecuencia, muestran filas escritas en vivo y cancelan con un estado en curso más claro.",
+          "Selecciona celdas en la cuadrícula de resultados para ver suma, media, mín., máx. y número de celdas en la barra de estado.",
+          "Pasa el cursor por una celda para un botón de detalles con un clic; el JSON de fila conserva la precisión decimal/float.",
+          "macOS: clic derecho en pestañas de base en la barra de título; Cerrar todas las pestañas; los menús ya no desaparecen al desplazar la franja de pestañas.",
+          "División de sentencias SQL más inteligente para MySQL/StarRocks/ClickHouse y MERGE; al ejecutar una selección solo se divide por punto y coma."
+        ],
+        "fr": [
+          "Export optimisé : dumps de requête et de base entière signalent plus souvent la progression, affichent les lignes écrites en direct et annulent avec un état en cours plus clair.",
+          "Sélectionnez des cellules dans la grille de résultats pour voir somme, moyenne, min, max et nombre de cellules dans la barre d’état.",
+          "Survolez une cellule pour un bouton détails en un clic ; le JSON de ligne conserve la précision décimale/flottante.",
+          "macOS : clic droit sur les onglets de base dans la barre de titre ; Fermer tous les onglets ; les menus ne disparaissent plus au défilement de la bande d’onglets.",
+          "Découpage des instructions SQL plus intelligent pour MySQL/StarRocks/ClickHouse et MERGE ; l’exécution d’une sélection ne découpe que sur les points-virgules."
+        ],
+        "de": [
+          "Export optimiert: Abfrage- und Gesamtdatenbank-Dumps melden den Fortschritt häufiger, zeigen geschriebene Zeilen live und brechen mit klarerem Status ab.",
+          "Zellen im Ergebnisraster markieren: Summe, Mittelwert, Min, Max und Zellenanzahl in der Statusleiste.",
+          "Hover über eine Zelle für Details mit einem Klick; Zeilen-JSON behält Dezimal-/Gleitkommagenauigkeit.",
+          "macOS: Rechtsklick auf Datenbank-Tabs in der Titelleiste; Alle Tabs schließen; Menüs verschwinden nicht mehr beim Scrollen der Tab-Leiste.",
+          "Intelligentere SQL-Anweisungstrennung für MySQL/StarRocks/ClickHouse und MERGE; Auswahl ausführen trennt nur an Semikolons."
+        ],
+        "pt": [
+          "Exportação otimizada: dumps de consulta e de base completa reportam o progresso com mais frequência, mostram linhas escritas em tempo real e cancelam com um estado em curso mais claro.",
+          "Selecione células na grelha de resultados para ver soma, média, mín., máx. e número de células na barra de estado.",
+          "Passe o rato sobre uma célula para um botão de detalhes com um clique; o JSON da linha mantém a precisão decimal/float.",
+          "macOS: clique direito nos separadores de base na barra de título; Fechar todos os separadores; os menus já não desaparecem ao deslocar a faixa de separadores.",
+          "Divisão de instruções SQL mais inteligente para MySQL/StarRocks/ClickHouse e MERGE; executar uma seleção só divide por ponto e vírgula."
+        ],
+        "it": [
+          "Export ottimizzato: dump di query e di intero database segnalano più spesso lo stato, mostrano le righe scritte in tempo reale e annullano con uno stato in corso più chiaro.",
+          "Seleziona celle nella griglia risultati per vedere somma, media, min, max e conteggio celle nella barra di stato.",
+          "Passa il mouse su una cella per il pulsante dettagli in un clic; il JSON di riga mantiene la precisione decimal/float.",
+          "macOS: clic destro sulle schede database nella barra del titolo; Chiudi tutte le schede; i menu non spariscono più scorrendo la striscia schede.",
+          "Suddivisione delle istruzioni SQL più intelligente per MySQL/StarRocks/ClickHouse e MERGE; l’esecuzione di una selezione spezza solo sui punti e virgola."
+        ],
+        "nl": [
+          "Export geoptimaliseerd: query- en volledige databasedumps melden vaker voortgang, tonen live geschreven rijen en annuleren met een duidelijkere status.",
+          "Selecteer cellen in het resultatenraster voor som, gemiddelde, min, max en celaantal in de statusbalk.",
+          "Hover over een cel voor een details-knop met één klik; rij-JSON behoudt decimal/float-precisie.",
+          "macOS: rechtermuisklik op databasetabs in de titelbalk; Alle tabs sluiten; menu’s verdwijnen niet meer bij scrollen van de tabstrook.",
+          "Slimmere SQL-statement-splitsing voor MySQL/StarRocks/ClickHouse en MERGE; selectie uitvoeren splitst alleen op puntkomma’s."
+        ],
+        "pl": [
+          "Eksport zoptymalizowany: zrzuty zapytań i całej bazy częściej raportują postęp, pokazują na żywo zapisane wiersze i anulują z jaśniejszym stanem w toku.",
+          "Zaznacz komórki w siatce wyników, by zobaczyć sumę, średnią, min, max i liczbę komórek na pasku stanu.",
+          "Najedź na komórkę, by jednym kliknięciem otworzyć szczegóły; JSON wiersza zachowuje precyzję decimal/float.",
+          "macOS: prawy klik na kartach baz w pasku tytułu; Zamknij wszystkie karty; menu nie znikają już przy przewijaniu paska kart.",
+          "Inteligentniejsze dzielenie instrukcji SQL dla MySQL/StarRocks/ClickHouse i MERGE; uruchomienie zaznaczenia dzieli tylko po średnikach."
+        ],
+        "ro": [
+          "Export optimizat: dump-urile de interogare și de bază completă raportează progresul mai des, arată live rândurile scrise și anulează cu o stare în curs mai clară.",
+          "Selectați celule în grila de rezultate pentru sumă, medie, min, max și număr de celule în bara de stare.",
+          "Treceți cu mouse-ul peste o celulă pentru butonul de detalii dintr-un clic; JSON-ul rândului păstrează precizia decimal/float.",
+          "macOS: clic dreapta pe tab-urile de baze din bara de titlu; Închide toate tab-urile; meniurile nu mai dispar la derularea benzii de tab-uri.",
+          "Împărțire mai inteligentă a instrucțiunilor SQL pentru MySQL/StarRocks/ClickHouse și MERGE; rularea unei selecții împarte doar pe punct și virgulă."
+        ]
+      }
+    },
+    {
+      "version": "3.1.0",
+      "date": "2026-08-29",
+      "highlights": {
+        "en": [
+          "Sign in for a 15-day full-app trial, then unlock once for long-term use—not a subscription.",
+          "Clearer welcome screen, themes, and fonts (UI + editor/grid).",
+          "Table header sort syncs with the filter ORDER BY; multi-column sorts keep secondary keys.",
+          "Load the full value of long cells; better SQL quoting and result inspection.",
+          "Login stays steadier on brief network errors; sign-in UI refreshed."
+        ],
+        "zh": [
+          "登录后享受 15 天全功能试用，再一次性解锁长期使用——不是订阅。",
+          "欢迎页、主题与字体焕新（界面 + 编辑器 / 表格）。",
+          "表头排序与筛选栏 ORDER BY 同步；多列排序时保留次要排序键。",
+          "支持加载单元格完整长文本；SQL 标识符与结果查看更稳。",
+          "短暂网络异常时登录更稳；登录界面刷新。"
+        ],
+        "es": [
+          "Inicia sesión para 15 días de prueba completa; luego desbloquea una vez para uso a largo plazo—no es una suscripción.",
+          "Pantalla de bienvenida, temas y fuentes más claros (UI + editor/cuadrícula).",
+          "La ordenación del encabezado de tabla se sincroniza con el ORDER BY del filtro; las ordenaciones multi-columna conservan claves secundarias.",
+          "Carga el valor completo de celdas largas; mejor entrecomillado SQL e inspección de resultados.",
+          "El inicio de sesión se mantiene más estable ante errores de red breves; UI de acceso renovada."
+        ],
+        "fr": [
+          "Connectez-vous pour 15 jours d’essai complet, puis débloquez une fois pour un usage long terme—pas d’abonnement.",
+          "Écran d’accueil, thèmes et polices plus clairs (UI + éditeur/grille).",
+          "Le tri des en-têtes de table se synchronise avec le ORDER BY du filtre ; les tris multi-colonnes gardent les clés secondaires.",
+          "Charger la valeur complète des cellules longues ; meilleur quoting SQL et inspection des résultats.",
+          "Connexion plus stable en cas d’erreurs réseau brèves ; UI de connexion rafraîchie."
+        ],
+        "de": [
+          "Anmelden für 15 Tage Vollversionstest, danach einmal freischalten für langfristige Nutzung—kein Abo.",
+          "Klarerer Willkommensbildschirm, Themes und Schriften (UI + Editor/Raster).",
+          "Tabellenkopf-Sortierung synchron mit Filter-ORDER BY; Mehrspaltensortierung behält Sekundärschlüssel.",
+          "Vollständigen Wert langer Zellen laden; besseres SQL-Quoting und Ergebnisprüfung.",
+          "Login bleibt bei kurzen Netzwerkfehlern stabiler; Anmelde-UI aktualisiert."
+        ],
+        "pt": [
+          "Inicie sessão para 15 dias de teste completo; depois desbloqueie uma vez para uso a longo prazo—não é uma subscrição.",
+          "Ecrã de boas-vindas, temas e tipos de letra mais claros (UI + editor/grelha).",
+          "A ordenação do cabeçalho da tabela sincroniza com o ORDER BY do filtro; ordenações multi-coluna mantêm chaves secundárias.",
+          "Carregar o valor completo de células longas; melhor quoting SQL e inspeção de resultados.",
+          "O início de sessão mantém-se mais estável em erros de rede breves; UI de login renovada."
+        ],
+        "it": [
+          "Accedi per 15 giorni di prova completa, poi sblocca una volta per l’uso a lungo termine—non un abbonamento.",
+          "Schermata di benvenuto, temi e font più chiari (UI + editor/griglia).",
+          "L’ordinamento dell’intestazione tabella si sincronizza con l’ORDER BY del filtro; gli ordinamenti multi-colonna mantengono le chiavi secondarie.",
+          "Carica il valore completo delle celle lunghe; migliore quoting SQL e ispezione dei risultati.",
+          "L’accesso resta più stabile su brevi errori di rete; UI di login aggiornata."
+        ],
+        "nl": [
+          "Meld je aan voor 15 dagen volledige proef, daarna éénmalig ontgrendelen voor langdurig gebruik—geen abonnement.",
+          "Duidelijker welkomstscherm, thema’s en lettertypen (UI + editor/raster).",
+          "Tabelkop-sortering synct met filter-ORDER BY; multi-kolom sortering houdt secundaire sleutels.",
+          "Laad de volledige waarde van lange cellen; beter SQL-quoting en resultaatinspectie.",
+          "Login blijft stabieler bij korte netwerkfouten; aanmeld-UI vernieuwd."
+        ],
+        "pl": [
+          "Zaloguj się na 15-dniowy pełny okres próbny, potem odblokuj raz na długoterminowe użycie—bez subskrypcji.",
+          "Czytelniejszy ekran powitalny, motywy i czcionki (UI + edytor/siatka).",
+          "Sortowanie nagłówka tabeli synchronizuje się z ORDER BY filtra; sortowanie wielokolumnowe zachowuje klucze drugorzędne.",
+          "Wczytaj pełną wartość długich komórek; lepsze quoting SQL i podgląd wyników.",
+          "Logowanie stabilniejsze przy krótkich błędach sieci; odświeżony interfejs logowania."
+        ],
+        "ro": [
+          "Autentificați-vă pentru 15 zile de probă completă, apoi deblocați o dată pentru utilizare pe termen lung—nu un abonament.",
+          "Ecran de bun venit, teme și fonturi mai clare (UI + editor/grilă).",
+          "Sortarea antetului de tabel se sincronizează cu ORDER BY din filtru; sortările multi-coloană păstrează cheile secundare.",
+          "Încărcați valoarea completă a celulelor lungi; quoting SQL și inspecție a rezultatelor mai bune.",
+          "Autentificarea rămâne mai stabilă la erori scurte de rețea; UI de login reîmprospătat."
+        ]
+      }
+    },
+    {
+      "version": "3.0.6",
+      "date": "2026-08-21",
+      "highlights": {
+        "en": [
+          "Windows: holding Shift no longer false-triggers Double-Shift table search.",
+          "SQL console scroll and lint smoother on large files; copy DDL in one click.",
+          "Result tab naming fixed past the old limit; clearer error cards with copy."
+        ],
+        "zh": [
+          "Windows：长按 Shift 不再误触发双击 Shift 搜表。",
+          "大文件下 SQL 控制台滚动与 lint 更顺；DDL 支持一键复制。",
+          "修复结果标签编号上限问题；报错改为独立卡片并可复制。"
+        ],
+        "es": [
+          "Windows: mantener Shift ya no dispara por error la búsqueda de tablas con doble Shift.",
+          "Desplazamiento y lint de la consola SQL más fluidos en archivos grandes; copiar DDL con un clic.",
+          "Nombres de pestañas de resultados corregidos más allá del límite anterior; tarjetas de error más claras con copia."
+        ],
+        "fr": [
+          "Windows : maintenir Shift ne déclenche plus à tort la recherche de tables Double-Shift.",
+          "Défilement et lint de la console SQL plus fluides sur les gros fichiers ; copier le DDL en un clic.",
+          "Nommage des onglets de résultats corrigé au-delà de l’ancienne limite ; cartes d’erreur plus claires avec copie."
+        ],
+        "de": [
+          "Windows: Shift halten löst die Doppel-Shift-Tabellensuche nicht mehr fälschlich aus.",
+          "SQL-Konsolen-Scroll und Lint flüssiger bei großen Dateien; DDL mit einem Klick kopieren.",
+          "Ergebnis-Tab-Benennung über das alte Limit hinaus behoben; klarere Fehlerkarten mit Kopieren."
+        ],
+        "pt": [
+          "Windows: manter Shift já não dispara por engano a pesquisa de tabelas com duplo Shift.",
+          "Deslocamento e lint da consola SQL mais fluidos em ficheiros grandes; copiar DDL com um clique.",
+          "Nomeação de separadores de resultados corrigida para além do limite antigo; cartões de erro mais claros com cópia."
+        ],
+        "it": [
+          "Windows: tenere premuto Shift non attiva più per errore la ricerca tabelle con doppio Shift.",
+          "Scorrimento e lint della console SQL più fluidi su file grandi; copia DDL in un clic.",
+          "Nomi delle schede risultati corretti oltre il vecchio limite; schede errore più chiare con copia."
+        ],
+        "nl": [
+          "Windows: Shift ingedrukt houden triggert Double-Shift-tabelzoeken niet meer per ongeluk.",
+          "SQL-consolescroll en lint soepeler bij grote bestanden; DDL kopiëren met één klik.",
+          "Naamgeving van resultattabs voorbij de oude limiet opgelost; duidelijkere foutkaarten met kopiëren."
+        ],
+        "pl": [
+          "Windows: przytrzymanie Shift nie uruchamia już błędnie wyszukiwania tabel podwójnym Shift.",
+          "Przewijanie i lint konsoli SQL płynniejsze przy dużych plikach; kopiowanie DDL jednym kliknięciem.",
+          "Nazwy kart wyników poprawione poza starym limitem; czytelniejsze karty błędów z kopiowaniem."
+        ],
+        "ro": [
+          "Windows: ținerea Shift nu mai declanșează greșit căutarea de tabele cu dublu Shift.",
+          "Derulare și lint în consola SQL mai fluide pe fișiere mari; copiere DDL dintr-un clic.",
+          "Denumirea tab-urilor de rezultate corectată peste limita veche; carduri de eroare mai clare cu copiere."
+        ]
+      }
+    },
+    {
+      "version": "3.0.5",
+      "date": "2026-08-13",
+      "highlights": {
+        "en": [
+          "Customizable shortcuts in Settings.",
+          "WHERE column hints no longer mix in snippet noise; Windows dialogs look native."
+        ],
+        "zh": [
+          "设置里可自定义快捷键。",
+          "WHERE 字段提示不再混入代码片段；Windows 弹框改用更原生的样式。"
+        ],
+        "es": [
+          "Atajos personalizables en Ajustes.",
+          "Las sugerencias de columnas WHERE ya no mezclan ruido de snippets; los diálogos de Windows se ven nativos."
+        ],
+        "fr": [
+          "Raccourcis personnalisables dans Réglages.",
+          "Les suggestions de colonnes WHERE ne mélangent plus le bruit des snippets ; les dialogues Windows ont un aspect natif."
+        ],
+        "de": [
+          "Anpassbare Tastenkürzel in den Einstellungen.",
+          "WHERE-Spaltenhinweise mischen keinen Snippet-Rauschen mehr; Windows-Dialoge wirken nativ."
+        ],
+        "pt": [
+          "Atalhos personalizáveis em Definições.",
+          "As sugestões de colunas WHERE já não misturam ruído de snippets; os diálogos do Windows parecem nativos."
+        ],
+        "it": [
+          "Scorciatoie personalizzabili in Impostazioni.",
+          "I suggerimenti colonne WHERE non mischiano più rumore da snippet; le finestre di dialogo Windows sembrano native."
+        ],
+        "nl": [
+          "Aanpasbare sneltoetsen in Instellingen.",
+          "WHERE-kolomhints mengen geen snippet-ruis meer; Windows-dialogen zien er native uit."
+        ],
+        "pl": [
+          "Konfigurowalne skróty w Ustawieniach.",
+          "Podpowiedzi kolumn WHERE nie mieszają już szumu snippetów; okna dialogowe Windows wyglądają natywnie."
+        ],
+        "ro": [
+          "Scurtături personalizabile în Setări.",
+          "Sugestiile de coloane WHERE nu mai amestecă zgomot de snippet-uri; dialogurile Windows arată nativ."
+        ]
+      }
+    }
+  ]
+}

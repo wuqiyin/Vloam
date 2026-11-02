@@ -1,0 +1,1749 @@
+---
+import { getLang, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  variant?: 'welcome' | 'workspace' | 'connection' | 'search' | 'filter' | 'sql';
+  lang?: Lang;
+}
+
+const { variant = 'welcome', lang: langProp } = Astro.props;
+const lang = langProp ?? getLang(Astro.currentLocale);
+const p = useTranslations(lang).panel;
+
+const starred = [
+  { label: 'Production Store/orders', color: '#ef4444' },
+  { label: 'Local Docker/playground', color: '#3b82f6' },
+  { label: 'Local Docker/sample_app', color: '#3b82f6', active: variant !== 'welcome' },
+  { label: 'Staging Cluster/catalog', color: '#22c55e' },
+  { label: 'Analytics Demo/warehouse', color: '#a855f7' },
+  { label: 'QA Sandbox/inventory', color: '#f59e0b' },
+];
+
+const connectionList = [
+  { name: 'Production Store', color: '#ef4444' },
+  { name: 'Local Docker', color: '#3b82f6' },
+  { name: 'Staging Cluster', color: '#22c55e' },
+  { name: 'Analytics Demo', color: '#a855f7' },
+  { name: 'QA Sandbox', color: '#f59e0b' },
+  { name: 'Archive Example', color: '#64748b' },
+];
+
+const recent = [
+  { name: 'Local Docker', meta: 'localhost:3306', color: '#3b82f6' },
+  { name: 'Staging Cluster', meta: 'db.staging.example:3306', color: '#22c55e' },
+  { name: 'Analytics Demo', meta: 'analytics.example:3306', color: '#a855f7' },
+  { name: 'Production Store', meta: 'db.example.com:3306', color: '#ef4444' },
+  { name: 'QA Sandbox', meta: '192.0.2.42:3306', color: '#f59e0b' },
+];
+
+const tables = [
+  'columns_priv',
+  'component',
+  'db',
+  'default_roles',
+  'engine_cost',
+  'func',
+  'general_log',
+  'global_grants',
+  'gtid_executed',
+  'help_category',
+  'password_history',
+  'plugin',
+  'procs_priv',
+  'proxies_priv',
+  'role_edges',
+  'server_cost',
+  'servers',
+  'slow_log',
+  'tables_priv',
+  'user',
+  'time_zone',
+  'time_zone_name',
+  'time_zone_transition',
+  'replication_group_member_actions',
+  'innodb_index_stats',
+  'innodb_table_stats',
+  'component_settings',
+  'audit_log_filter',
+];
+
+const columns = ['Host', 'User', 'Select_priv', 'Insert_priv', 'plugin'];
+const rows = [
+  ['192.0.2.%', 'sample_admin', 'Y', 'Y', 'caching_sha2_password'],
+  ['192.0.2.%', 'sample_reader', 'Y', 'N', 'caching_sha2_password'],
+  ['198.51.100.%', 'demo_service', 'Y', 'Y', 'caching_sha2_password'],
+  ['198.51.100.%', 'demo_reporter', 'Y', 'N', 'caching_sha2_password'],
+  ['203.0.113.%', 'example_worker', 'Y', 'Y', 'mysql_native_password'],
+  ['203.0.113.%', 'example_auditor', 'Y', 'N', 'mysql_native_password'],
+  ['%', 'sample_backup', 'Y', 'N', 'caching_sha2_password'],
+  ['%', 'sample_metrics', 'Y', 'N', 'caching_sha2_password'],
+  ['192.0.2.10', 'demo_etl', 'Y', 'Y', 'mysql_native_password'],
+  ['192.0.2.11', 'demo_readonly', 'Y', 'N', 'caching_sha2_password'],
+  ['%', 'example_dashboard', 'Y', 'N', 'caching_sha2_password'],
+  ['%', 'example_sync', 'Y', 'Y', 'mysql_native_password'],
+  ['198.51.100.%', 'sample_scheduler', 'Y', 'N', 'caching_sha2_password'],
+  ['%', 'sample_writer', 'Y', 'Y', 'mysql_native_password'],
+  ['%', 'sample_reader', 'Y', 'N', 'mysql_native_password'],
+  ['203.0.113.%', 'sample_devops', 'Y', 'Y', 'caching_sha2_password'],
+  ['203.0.113.%', 'sample_qa', 'Y', 'N', 'caching_sha2_password'],
+  ['%', 'demo_service', 'Y', 'Y', 'caching_sha2_password'],
+  ['%', 'analytics', 'Y', 'N', 'mysql_native_password'],
+  ['192.0.2.12', 'sample_health', 'Y', 'N', 'caching_sha2_password'],
+  ['%', 'scheduler', 'Y', 'Y', 'caching_sha2_password'],
+];
+
+const colorSwatches = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#64748b'];
+
+const searchHits = [
+  { name: 'user', pre: '', mid: 'us', post: 'er' },
+  { name: 'user_privileges', pre: '', mid: 'us', post: 'er_privileges' },
+  { name: 'global_status', pre: 'global_stat', mid: 'us', post: '' },
+];
+---
+
+<div class="fdb-window" data-variant={variant} aria-hidden="true">
+  <div class="fdb" data-variant={variant}>
+    <!-- Connections pane -->
+    <aside class="fdb__connections">
+      <header class="fdb__pane-header fdb__connections-header">
+        <span class="fdb__traffic"><i></i><i></i><i></i></span>
+        <span class="fdb__header-actions">
+          <span class="fdb__icon-btn">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+          </span>
+          <span class="fdb__icon-btn">
+            <svg viewBox="0 0 24 24"
+              ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path
+                d="m16 15-3-3 3-3"
+              /></svg
+            >
+          </span>
+        </span>
+      </header>
+
+      <div class="fdb__tree">
+        <section class="fdb__section">
+          <div class="fdb__section-header">
+            <span class="fdb__section-label">{p.starred}</span>
+            <span class="fdb__section-actions">
+              <span class="fdb__section-count">{starred.length}</span>
+              <svg viewBox="0 0 24 24" class="fdb__chev"><path d="m6 9 6 6 6-6" /></svg>
+            </span>
+          </div>
+          <div class="fdb__section-content">
+            {
+              starred.map((item) => (
+                <div
+                  class:list={['fdb__fav', item.active && 'is-active']}
+                  style={`--connection-color:${item.color}`}
+                >
+                  <svg viewBox="0 0 24 24" class="fdb__db-icon">
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                    <path d="M3 12a9 3 0 0 0 18 0" />
+                  </svg>
+                  <span class="fdb__item-text">{item.label}</span>
+                  {item.active && (
+                    <svg viewBox="0 0 24 24" class="fdb__star">
+                      <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" />
+                    </svg>
+                  )}
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="fdb__section">
+          <div class="fdb__section-header">
+            <span class="fdb__section-label">{p.connections}</span>
+            <span class="fdb__section-actions">
+              <span class="fdb__section-count">{connectionList.length}</span>
+              <svg viewBox="0 0 24 24" class="fdb__chev"><path d="m6 9 6 6 6-6" /></svg>
+            </span>
+          </div>
+          <div class="fdb__section-content">
+            {
+              connectionList.map((item) => (
+                <div class="fdb__conn" style={`--connection-color:${item.color}`}>
+                  <svg viewBox="0 0 24 24" class="fdb__chev fdb__chev--row">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" class="fdb__server-icon">
+                    <rect width="20" height="8" x="2" y="2" rx="2" />
+                    <rect width="20" height="8" x="2" y="14" rx="2" />
+                    <path d="M6 6h.01M6 18h.01" />
+                  </svg>
+                  <span class="fdb__item-text">{item.name}</span>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Main workspace -->
+    <div class="fdb__main">
+      <div class="fdb__project-tabs">
+        {
+          variant === 'welcome' ? null : (
+            <>
+              <span class="fdb__tab fdb__tab--project is-active" style="--tab-accent-color:#3b82f6">
+                <svg viewBox="0 0 24 24" class="fdb__db-icon">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" />
+                </svg>
+                <span class="fdb__tab-name">Local Docker/sample_app</span>
+              </span>
+              <span class="fdb__tab fdb__tab--project" style="--tab-accent-color:#ef4444">
+                <svg viewBox="0 0 24 24" class="fdb__db-icon">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" />
+                </svg>
+                <span class="fdb__tab-name">Production Store/orders</span>
+              </span>
+            </>
+          )
+        }
+      </div>
+
+      {
+        variant === 'welcome' ? (
+          <div class="fdb__welcome">
+            <div class="fdb__welcome-inner">
+              <header class="fdb__welcome-hero">
+                <p class="fdb__welcome-brand">VloamDb</p>
+                <p class="fdb__welcome-hint">{p.welcomeHint}</p>
+                <div class="fdb__welcome-actions">
+                  <span class="fdb__btn-primary">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 12h14" />
+                      <path d="M12 5v14" />
+                    </svg>
+                    <span>{p.newConnection}</span>
+                  </span>
+                </div>
+              </header>
+
+              <section class="fdb__welcome-section">
+                <h2 class="fdb__welcome-section-title">{p.recent}</h2>
+                <ul class="fdb__welcome-list">
+                  {recent.map((item) => (
+                    <li>
+                      <span class="fdb__welcome-entry">
+                        <span class="fdb__welcome-swatch" style={`background:${item.color}`} />
+                        <svg viewBox="0 0 24 24" class="fdb__server-icon">
+                          <rect width="20" height="8" x="2" y="2" rx="2" />
+                          <rect width="20" height="8" x="2" y="14" rx="2" />
+                          <path d="M6 6h.01M6 18h.01" />
+                        </svg>
+                        <span class="fdb__welcome-label">{item.name}</span>
+                        <span class="fdb__welcome-meta">{item.meta}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section class="fdb__welcome-section">
+                <h2 class="fdb__welcome-section-title">{p.shortcuts}</h2>
+                <ul class="fdb__shortcut-list">
+                  <li>
+                    <kbd>Cmd+O</kbd>
+                    <span>{p.shortcutSearch}</span>
+                  </li>
+                  <li>
+                    <kbd>{lang === 'zh' ? '双击 Shift' : 'Shift ×2'}</kbd>
+                    <span>{p.shortcutQuick}</span>
+                  </li>
+                  <li>
+                    <kbd>Cmd+Enter</kbd>
+                    <span>{p.shortcutRun}</span>
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div class="fdb__toolbar">
+              <span class="fdb__toolbar-caption">{p.quickActions}</span>
+              <span class="fdb__toolbar-group">
+                <span class="fdb__btn-secondary">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  {p.searchShort}
+                </span>
+                <span class="fdb__btn-secondary">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.7 9.7 0 0 0-6.7 2.7L3 8" />
+                    <path d="M3 3v5h5" />
+                    <path d="M12 7v5l4 2" />
+                  </svg>
+                  {p.history}
+                </span>
+              </span>
+              <span class="fdb__toolbar-group">
+                <span class="fdb__btn-secondary">{p.viewDdl}</span>
+                <span class="fdb__btn-secondary">{p.jumpColumn}</span>
+              </span>
+            </div>
+
+            <div class="fdb__body">
+              <aside class="fdb__sidebar">
+                <div class="fdb__pane-header fdb__sidebar-header">
+                  <span class="fdb__input">
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <span>{p.search}</span>
+                  </span>
+                </div>
+                <div class="fdb__sidebar-body">
+                  <div class="fdb__section-header">
+                    <span class="fdb__section-label">{p.openTabs}</span>
+                    <span class="fdb__section-actions">
+                      <span class="fdb__section-count">2</span>
+                      <svg viewBox="0 0 24 24" class="fdb__chev">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="fdb__section-header">
+                    <span class="fdb__section-label">{p.tables}</span>
+                    <span class="fdb__section-actions">
+                      <span class="fdb__section-count">{tables.length}</span>
+                      <svg viewBox="0 0 24 24" class="fdb__chev">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="fdb__section-content">
+                    {tables.map((name) => (
+                      <div class:list={['fdb__table-item', name === 'user' && 'is-active']}>
+                        <svg viewBox="0 0 24 24" class="fdb__table-icon">
+                          <rect width="18" height="18" x="3" y="3" rx="2" />
+                          <path d="M3 9h18M3 15h18M12 3v18" />
+                        </svg>
+                        <span class="fdb__item-text">{name}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </aside>
+
+              <section class="fdb__content">
+                <div class="fdb__tabs">
+                  <span class:list={['fdb__tab', variant !== 'sql' && 'is-active']}>
+                    <svg viewBox="0 0 24 24" class="fdb__table-icon">
+                      <rect width="18" height="18" x="3" y="3" rx="2" />
+                      <path d="M3 9h18M3 15h18M12 3v18" />
+                    </svg>
+                    <span class="fdb__tab-name">user</span>
+                    <svg viewBox="0 0 24 24" class="fdb__tab-close">
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </span>
+                  <span class="fdb__tab">
+                    <span class="fdb__tab-name">server_cost</span>
+                  </span>
+                  <span class:list={['fdb__tab', variant === 'sql' && 'is-active']}>
+                    <svg viewBox="0 0 24 24" class="fdb__sql-icon">
+                      <path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" />
+                    </svg>
+                    <span class="fdb__tab-name">customer_report.sql</span>
+                  </span>
+                </div>
+
+                {variant === 'sql' ? (
+                  <>
+                    <div class="fdb__sql-toolbar">
+                      <span class="fdb__btn-primary fdb__btn-run">
+                        <svg viewBox="0 0 24 24" class="fdb__play"><polygon points="6 3 20 12 6 21" /></svg>
+                        {p.run}
+                      </span>
+                      <span class="fdb__btn-secondary">{p.sqlFormat}</span>
+                      <span class="fdb__sql-shortcut">⌘ ↵</span>
+                    </div>
+                    <div class="fdb__editor">
+                      <ol class="fdb__editor-lines">
+                        <li><code><b>SELECT</b></code></li>
+                        <li><code>  c.id,</code></li>
+                        <li><code>  c.display_name,</code></li>
+                        <li><code>  <i>COUNT</i>(o.id) <b>AS</b> order_count,</code></li>
+                        <li><code>  <i>SUM</i>(o.total_amount) <b>AS</b> lifetime_value</code></li>
+                        <li><code><b>FROM</b> customers c</code></li>
+                        <li><code><b>LEFT JOIN</b> orders o <b>ON</b> o.customer_id = c.id</code></li>
+                        <li><code><b>WHERE</b> c.status = <s>'active'</s></code></li>
+                        <li><code><b>GROUP BY</b> c.id, c.display_name</code></li>
+                        <li><code><b>ORDER BY</b> lifetime_value <b>DESC</b></code></li>
+                        <li><code><b>LIMIT</b> 100;</code></li>
+                      </ol>
+                    </div>
+                    <div class="fdb__sql-results-head">
+                      <span>{p.queryResults}</span>
+                      <span>{p.sqlStatus}</span>
+                    </div>
+                    <div class="fdb__sql-results">
+                      <div><b>id</b><b>display_name</b><b>order_count</b><b>lifetime_value</b></div>
+                      <div><span>101</span><span>Alex Morgan</span><span>12</span><span>8,420.50</span></div>
+                      <div><span>204</span><span>Jamie Chen</span><span>9</span><span>6,104.00</span></div>
+                      <div><span>318</span><span>Sam Rivera</span><span>7</span><span>4,885.25</span></div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                <div class="fdb__filter-bar">
+                  <span class="fdb__filter-label">{p.where}</span>
+                  <span class="fdb__filter-input">
+                    <span>Select_priv = 'Y' AND Host = 'localhost'</span>
+                  </span>
+                  <span class="fdb__filter-trigger">
+                    <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  </span>
+                  <span class="fdb__btn-primary fdb__btn-run">
+                    <svg viewBox="0 0 24 24" class="fdb__play"><polygon points="6 3 20 12 6 21" /></svg>
+                    {p.run}
+                  </span>
+                </div>
+
+                <div class="fdb__grid">
+                  <div class="fdb__grid-head">
+                    <span class="fdb__grid-num" />
+                    {columns.map((col) => (
+                      <span>{col}</span>
+                    ))}
+                  </div>
+                  {rows.map((row, index) => (
+                    <div class:list={['fdb__grid-row', index % 2 === 1 && 'is-muted']}>
+                      <span class="fdb__grid-num">{index + 1}</span>
+                      {row.map((cell, cellIndex) => (
+                        <span class:list={[index === 3 && cellIndex === 1 && 'is-selected']}>
+                          {cell}
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+
+                <footer class="fdb__status">
+                  <span class="fdb__status-main">
+                    <span class="fdb__status-dot" />
+                    <span class="fdb__status-text">{p.statusText}</span>
+                  </span>
+                  <span class="fdb__status-actions">
+                    <span class="fdb__limit-label">{p.limit}</span>
+                    <span class="fdb__limit-input">200</span>
+                  </span>
+                </footer>
+                  </>
+                )}
+              </section>
+            </div>
+          </>
+        )
+      }
+    </div>
+
+    {
+      variant === 'search' && (
+        <div class="fdb__overlay">
+          <div class="fdb__palette">
+            <header>
+              <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <span class="fdb__palette-query">us</span>
+              <span class="fdb__palette-count">{p.results}</span>
+              <kbd>ESC</kbd>
+            </header>
+            <ul>
+              {searchHits.map((hit, index) => (
+                <li class:list={[index === 0 && 'is-active']}>
+                  <svg viewBox="0 0 24 24" class="fdb__table-icon">
+                    <rect width="18" height="18" x="3" y="3" rx="2" />
+                    <path d="M3 9h18M3 15h18M12 3v18" />
+                  </svg>
+                  <span class="fdb__palette-name">
+                    {hit.pre}
+                    <mark>{hit.mid}</mark>
+                    {hit.post}
+                  </span>
+                  <span class="fdb__palette-meta">{p.inSchema}</span>
+                  <span class="fdb__palette-kind">{p.tableLabel}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )
+    }
+
+    {
+      variant === 'filter' && (
+        <div class="fdb__popover">
+          <p class="fdb__popover-title">{p.recentWhere}</p>
+          <div class="fdb__popover-grid">
+            <span>{p.today}</span>
+            <span>{p.last7}</span>
+            <span>{p.last30}</span>
+          </div>
+          <p class="fdb__popover-item">created_at &gt;= NOW() - INTERVAL 7 DAY</p>
+          <p class="fdb__popover-item">User = 'root'</p>
+          <p class="fdb__popover-item">Select_priv = 'Y'</p>
+        </div>
+      )
+    }
+
+    {
+      variant === 'connection' && (
+        <div class="fdb__overlay fdb__overlay--modal">
+          <div class="fdb__modal">
+            <div class="fdb__modal-card">
+              <header class="fdb__modal-header">
+                <svg viewBox="0 0 24 24" class="fdb__modal-logo">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" />
+                </svg>
+                <div>
+                  <h2>{p.newConnection}</h2>
+                  <p>{p.configureHint}</p>
+                </div>
+                <svg viewBox="0 0 24 24" class="fdb__modal-close">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </header>
+
+              <div class="fdb__modal-section">
+                <div class="fdb__modal-section-heading">
+                  <span class="fdb__modal-section-title">{p.general}</span>
+                </div>
+                <div class="fdb__modal-row">
+                  <span class="fdb__modal-label">{p.connName}</span>
+                  <span class="fdb__input">Local Docker</span>
+                </div>
+              </div>
+
+              <div class="fdb__modal-section">
+                <div class="fdb__modal-section-heading">
+                  <span class="fdb__modal-section-title">{p.database}</span>
+                </div>
+                <div class="fdb__modal-row">
+                  <span class="fdb__modal-label">{p.host}</span>
+                  <span class="fdb__input">db.example.test</span>
+                </div>
+                <div class="fdb__modal-row">
+                  <span class="fdb__modal-label">{p.port}</span>
+                  <span class="fdb__input fdb__input--compact">3306</span>
+                </div>
+                <div class="fdb__modal-row">
+                  <span class="fdb__modal-label">{p.user}</span>
+                  <span class="fdb__input">sample_admin</span>
+                </div>
+                <div class="fdb__modal-row">
+                  <span class="fdb__modal-label">{p.password}</span>
+                  <span class="fdb__input">••••••••</span>
+                </div>
+              </div>
+
+              <div class="fdb__modal-section">
+                <div class="fdb__modal-section-heading">
+                  <span class="fdb__modal-section-title">{p.options}</span>
+                </div>
+                <div class="fdb__modal-row">
+                  <span class="fdb__modal-label">{p.readonly}</span>
+                  <span class="fdb__checkbox">
+                    <i class="is-checked" />
+                  </span>
+                </div>
+                <div class="fdb__modal-row">
+                  <span class="fdb__modal-label">{p.colorTag}</span>
+                  <span class="fdb__swatches">
+                    {colorSwatches.map((color, index) => (
+                      <i class:list={[index === 3 && 'is-active']} style={`background:${color}`} />
+                    ))}
+                  </span>
+                </div>
+              </div>
+
+              <footer class="fdb__modal-actions">
+                <span class="fdb__btn-secondary">{p.testConnection}</span>
+                <span class="fdb__btn-primary">{p.saveConnection}</span>
+              </footer>
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+  </div>
+</div>
+
+<style>
+  /* Tokens from VloamDb: html.dark.theme-idea (default palette) + :root density. */
+  .fdb-window {
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .fdb {
+    /* palette */
+    --bg-base: rgb(43 43 43);
+    --bg-surface: rgb(43 43 43);
+    --bg-surface-hover: rgb(55 58 60);
+    --bg-secondary: rgb(43 43 43);
+    --border-color: rgb(85 86 87);
+    --text-main: rgb(187 187 187);
+    --text-muted: rgb(139 141 143);
+    --text-subtle: rgb(110 112 115);
+    --accent-color: rgb(106 135 197);
+    --accent-light: rgba(106, 135, 197, 0.16);
+    --sidebar-bg: rgb(43 43 43);
+    --sidebar-hover: rgb(55 58 60);
+    --sidebar-active: rgb(72 78 86);
+    --sidebar-text: rgb(184 186 188);
+    --sidebar-table-icon-color: #22c55e;
+    --danger-color: #ef4444;
+    --success-color: #10b981;
+    --star-color: #fbbf24;
+    --hover-subtle: rgba(187, 187, 187, 0.06);
+    --border-strong: rgba(85, 86, 87, 0.88);
+    --data-grid-row-muted-bg: rgba(55, 58, 60, 0.56);
+    --overlay-bg: rgba(0, 0, 0, 0.62);
+    --font-sans: 'Geist', 'Noto Sans SC', 'PingFang SC', ui-sans-serif, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Noto Sans SC', ui-monospace, monospace;
+    /* density: 1em === VloamDb 1rem, scaled to the container like a screenshot */
+    /* Keep the mock legible when it sits beside feature copy. The 13px cap
+       preserves the native VloamDb density in the full-width hero. */
+    font-size: clamp(7px, 1.45cqi, 13px);
+    font-family: var(--font-sans);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: 15.625em 1fr; /* 250px connections pane */
+    height: 48em;
+    overflow: hidden;
+    color: var(--text-main);
+    background: var(--bg-base);
+    line-height: 1.15;
+    text-align: left;
+    border: 1px solid var(--border-color);
+    border-radius: 0.625em;
+    box-shadow:
+      0 1px 2px rgba(9, 9, 11, 0.4),
+      0 2.5em 5em -1.5em rgba(9, 9, 11, 0.45);
+  }
+
+  .fdb svg {
+    width: 0.8125em;
+    height: 0.8125em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- connections pane ---------- */
+  .fdb__connections {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+  }
+
+  .fdb__pane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 0 0.75em;
+    min-height: 2.5em; /* macOS 40px title bar */
+    border-bottom: 1px solid var(--border-color);
+    box-sizing: border-box;
+  }
+
+  .fdb__traffic {
+    display: inline-flex;
+    gap: 0.5em;
+  }
+
+  .fdb__traffic i {
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .fdb__traffic i:nth-child(2) {
+    background: #febc2e;
+  }
+  .fdb__traffic i:nth-child(3) {
+    background: #28c840;
+  }
+
+  .fdb__header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+  }
+
+  .fdb__icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25em;
+    border-radius: 0.25em;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+  }
+
+  .fdb__tree {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0.625em 0.5em 0.75em;
+  }
+
+  .fdb__section + .fdb__section {
+    margin-top: 0.25em;
+  }
+
+  .fdb__section + .fdb__section .fdb__section-header {
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .fdb__section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 1.625em; /* row-height-lg 26px */
+    padding: 0.125em 0.625em;
+    color: var(--text-muted);
+    font-size: 0.71875em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .fdb__section-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+  }
+
+  .fdb__section-count {
+    font-size: 0.86956em; /* 0.625rem against the 0.71875rem header */
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .fdb__chev {
+    width: 0.8125em;
+    height: 0.8125em;
+    opacity: 0.72;
+  }
+
+  .fdb__section-content {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0.375em 0.375em;
+  }
+
+  .fdb__fav,
+  .fdb__conn,
+  .fdb__table-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3125em; /* row-gap */
+    min-height: 1.5em; /* row-height-md 24px */
+    padding: 0.125em 0.375em;
+    border: 1px solid transparent;
+    border-radius: 0.25em;
+    color: var(--sidebar-text);
+    font-size: 0.8125em;
+    white-space: nowrap;
+  }
+
+  .fdb__fav,
+  .fdb__conn {
+    border-left-width: 2px;
+    border-left-color: color-mix(in srgb, var(--connection-color) 55%, transparent);
+  }
+
+  .fdb__fav.is-active {
+    background: var(--sidebar-active);
+    border-left-color: var(--connection-color);
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  .fdb__item-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fdb__db-icon {
+    color: var(--connection-color, var(--accent-color));
+  }
+
+  .fdb__server-icon {
+    color: var(--text-muted);
+  }
+
+  .fdb__star {
+    width: 0.75em;
+    height: 0.75em;
+    fill: var(--star-color);
+    stroke: var(--star-color);
+  }
+
+  .fdb__chev--row {
+    width: 0.6875em;
+    height: 0.6875em;
+    color: var(--text-subtle);
+  }
+
+  .fdb__table-icon {
+    color: var(--sidebar-table-icon-color);
+  }
+
+  .fdb__table-item.is-active {
+    background: var(--sidebar-active);
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  /* ---------- main ---------- */
+  .fdb__main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .fdb__project-tabs {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    flex-shrink: 0;
+    height: 2.5em;
+    background: var(--bg-base);
+    overflow: hidden;
+  }
+
+  .fdb__project-tabs::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--border-color);
+  }
+
+  .fdb__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375em;
+    flex: 0 0 auto;
+    padding: 0 0.5625em; /* 9px */
+    height: 100%;
+    max-width: 15em;
+    color: var(--text-muted);
+    font-size: 0.78125em;
+    white-space: nowrap;
+  }
+
+  .fdb__tab--project {
+    height: 2.5em;
+  }
+
+  .fdb__tab.is-active {
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  .fdb__tab.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--tab-accent-color, var(--accent-color));
+  }
+
+  .fdb__tab-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fdb__tab-close {
+    width: 0.75em;
+    height: 0.75em;
+    color: var(--text-muted);
+  }
+
+  .fdb__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.625em;
+    flex-shrink: 0;
+    height: 2.125em; /* toolbar-height 34px */
+    padding: 0 0.625em;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fdb__toolbar-caption {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5em;
+    padding-right: 0.625em;
+    border-right: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.6875em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .fdb__toolbar-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125em;
+  }
+
+  .fdb__toolbar-group + .fdb__toolbar-group {
+    margin-left: 0.375em;
+    padding-left: 0.5em;
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .fdb__btn-secondary,
+  .fdb__btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3125em;
+    min-height: 1.75em; /* control-height 28px */
+    padding: 0 0.375em;
+    border-radius: 0.25em;
+    font-size: 0.75em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .fdb__btn-secondary {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+  }
+
+  .fdb__btn-primary {
+    background: var(--accent-color);
+    border: 1px solid transparent;
+    color: #fff;
+  }
+
+  .fdb__body {
+    display: grid;
+    grid-template-columns: 15.625em 1fr; /* 250px inner sidebar */
+    flex: 1;
+    min-height: 0;
+  }
+
+  .fdb__sidebar {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border-color);
+    background: var(--bg-base);
+  }
+
+  .fdb__sidebar-header {
+    min-height: 2.125em;
+    padding: 0 0.5em;
+  }
+
+  .fdb__input {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375em;
+    width: 100%;
+    min-height: 1.75em;
+    padding: 0 0.5em;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25em;
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    font-size: 0.75em;
+  }
+
+  .fdb__sidebar-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding-top: 0.25em;
+  }
+
+  .fdb__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--bg-surface);
+  }
+
+  .fdb__tabs {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    flex-shrink: 0;
+    height: 2.125em; /* row-height-tab */
+    background: var(--bg-base);
+  }
+
+  .fdb__tabs::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--border-color);
+  }
+
+  .fdb__filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.625em;
+    flex-shrink: 0;
+    padding: 0.125em 0.625em;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fdb__filter-label {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.71875em;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .fdb__filter-input {
+    flex: 1;
+    min-width: 0;
+    height: 1.5em;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    white-space: nowrap;
+  }
+
+  .fdb__filter-trigger {
+    display: inline-flex;
+    color: var(--text-muted);
+  }
+
+  .fdb__btn-run {
+    gap: 0.25em;
+  }
+
+  .fdb__play {
+    fill: currentColor;
+    stroke: none;
+    width: 0.6875em;
+    height: 0.6875em;
+  }
+
+  /* ---------- SQL console ---------- */
+  .fdb__sql-icon {
+    color: var(--accent-color);
+  }
+
+  .fdb__sql-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.375em;
+    flex-shrink: 0;
+    min-height: 2.125em;
+    padding: 0.125em 0.625em;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fdb__sql-shortcut {
+    margin-left: auto;
+    color: var(--text-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.6875em;
+  }
+
+  .fdb__editor {
+    flex: 1 1 58%;
+    min-height: 0;
+    padding: 0.75em 0;
+    overflow: hidden;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+  }
+
+  .fdb__editor-lines {
+    margin: 0;
+    padding: 0;
+    counter-reset: sql-line;
+    list-style: none;
+    color: var(--text-subtle);
+    font-size: 0.8125em;
+    line-height: 1.75;
+  }
+
+  .fdb__editor-lines li {
+    display: grid;
+    grid-template-columns: 3em 1fr;
+    min-height: 1.75em;
+    counter-increment: sql-line;
+  }
+
+  .fdb__editor-lines li::before {
+    content: counter(sql-line);
+    padding-right: 0.75em;
+    border-right: 1px solid color-mix(in srgb, var(--border-color) 55%, transparent);
+    color: var(--text-subtle);
+    text-align: right;
+    user-select: none;
+  }
+
+  .fdb__editor-lines code {
+    padding-left: 0.875em;
+    color: var(--text-main);
+    font-family: inherit;
+    white-space: pre;
+  }
+
+  .fdb__editor-lines b {
+    color: #cc7832;
+    font-weight: 500;
+  }
+
+  .fdb__editor-lines i {
+    color: #ffc66d;
+    font-style: normal;
+  }
+
+  .fdb__editor-lines s {
+    color: #6a8759;
+    text-decoration: none;
+  }
+
+  .fdb[data-variant='sql'] .fdb__editor-lines li:nth-child(8) code::after {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 1.05em;
+    margin-left: 0.2em;
+    vertical-align: -0.16em;
+    background: var(--text-main);
+  }
+
+  .fdb__sql-results-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    height: 1.75em;
+    padding: 0 0.625em;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+
+  .fdb__sql-results {
+    flex: 1 1 42%;
+    min-height: 0;
+    overflow: hidden;
+    font-size: 0.75em;
+  }
+
+  .fdb__sql-results > div {
+    display: grid;
+    grid-template-columns: 0.65fr 1.5fr 1fr 1fr;
+    min-height: 1.75em;
+    border-bottom: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+  }
+
+  .fdb__sql-results > div:first-child {
+    background: var(--bg-secondary);
+  }
+
+  .fdb__sql-results span,
+  .fdb__sql-results b {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0 0.5em;
+    border-right: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---------- data grid ---------- */
+  .fdb__grid {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    font-size: 0.8125em; /* table-font-size 13px */
+  }
+
+  .fdb__grid-head,
+  .fdb__grid-row {
+    display: grid;
+    grid-template-columns: 2.6em 1fr 1.4fr 0.9fr 0.9fr 1.7fr;
+    align-items: center;
+    height: 2em; /* table-row-height 26px at 13px base */
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fdb__grid-head {
+    background: var(--bg-secondary);
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  .fdb__grid-row.is-muted {
+    background: var(--data-grid-row-muted-bg);
+  }
+
+  .fdb__grid-head > span,
+  .fdb__grid-row > span {
+    padding: 0 0.5em;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border-right: 1px solid color-mix(in srgb, var(--border-color) 55%, transparent);
+  }
+
+  .fdb__grid-num {
+    color: var(--text-subtle);
+    text-align: right;
+    background: var(--bg-surface);
+  }
+
+  .fdb__grid-row > span.is-selected {
+    background: color-mix(in srgb, var(--accent-color) 22%, transparent);
+    box-shadow: inset 0 0 0 1px var(--accent-color);
+  }
+
+  .fdb__status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625em;
+    flex-shrink: 0;
+    height: 1.75em; /* status-bar-height 28px */
+    padding: 0 0.625em;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-surface);
+  }
+
+  .fdb__status-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375em;
+    min-width: 0;
+  }
+
+  .fdb__status-dot {
+    width: 0.375em;
+    height: 0.375em;
+    border-radius: 999px;
+    background: var(--success-color);
+  }
+
+  .fdb__status-text {
+    font-size: 0.78125em;
+    color: var(--text-main);
+  }
+
+  .fdb__status-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125em;
+  }
+
+  .fdb__limit-label {
+    color: var(--text-muted);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .fdb__limit-input {
+    display: inline-flex;
+    align-items: center;
+    width: 4.25em;
+    height: 1.375em;
+    padding: 0 0.5em;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25em;
+    background: var(--bg-base);
+    color: var(--text-main);
+    font-size: 0.75em;
+  }
+
+  /* ---------- welcome screen ---------- */
+  .fdb__welcome {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    color: var(--text-main);
+    background:
+      radial-gradient(
+        ellipse 80% 55% at 50% -10%,
+        color-mix(in srgb, var(--accent-color) 14%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 50% 40% at 100% 100%,
+        color-mix(in srgb, var(--accent-color) 6%, transparent),
+        transparent 65%
+      ),
+      var(--bg-surface);
+  }
+
+  .fdb__welcome-inner {
+    width: 100%;
+    max-width: 36em;
+    margin: auto;
+    padding: 3em 1.75em 4em;
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+  }
+
+  .fdb__welcome-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+  }
+
+  .fdb__welcome-brand {
+    margin: 0;
+    font-size: 3em;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text-main);
+  }
+
+  .fdb__welcome-hint {
+    margin: 0;
+    max-width: 28em;
+    font-size: 0.9375em;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .fdb__welcome-actions {
+    margin-top: 0.5em;
+  }
+
+  .fdb__welcome-actions .fdb__btn-primary {
+    padding: 0.5em 0.875em;
+    gap: 0.5em;
+  }
+
+  .fdb__welcome-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+  }
+
+  .fdb__welcome-section-title {
+    margin: 0;
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .fdb__welcome-list,
+  .fdb__shortcut-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fdb__welcome-list {
+    gap: 0.25em;
+  }
+
+  .fdb__welcome-entry {
+    display: flex;
+    align-items: center;
+    gap: 0.625em;
+    width: 100%;
+    min-width: 0;
+    padding: 0.625em 0.75em;
+    border: 1px solid transparent;
+    border-radius: 0.25em;
+    background: color-mix(in srgb, var(--bg-base) 72%, transparent);
+  }
+
+  .fdb__welcome-swatch {
+    width: 0.25em;
+    height: 1.125em;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .fdb__welcome-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.875em;
+    font-weight: 500;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .fdb__welcome-meta {
+    flex-shrink: 0;
+    max-width: 40%;
+    font-size: 0.75em;
+    color: var(--text-muted);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .fdb__shortcut-list {
+    gap: 0.5em;
+  }
+
+  .fdb__shortcut-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    font-size: 0.8125em;
+    color: var(--text-muted);
+  }
+
+  .fdb__shortcut-list kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.5384em; /* 4.5rem against 0.8125rem context */
+    padding: 0.2em 0.45em;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25em;
+    background: var(--bg-base);
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    font-size: 0.84615em;
+    line-height: 1.3;
+  }
+
+  /* ---------- overlays ---------- */
+  .fdb__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 6em;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .fdb__overlay--modal {
+    align-items: center;
+    padding: 1.25em;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .fdb__palette {
+    width: 32em;
+    max-width: 80%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 0.375em;
+    box-shadow: 0 12px 28px rgba(9, 9, 11, 0.5);
+    overflow: hidden;
+  }
+
+  .fdb__palette header {
+    display: flex;
+    align-items: center;
+    gap: 0.625em;
+    padding: 0.625em 0.75em;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-muted);
+  }
+
+  .fdb__palette-query {
+    flex: 1;
+    color: var(--text-main);
+    font-size: 0.875em;
+  }
+
+  .fdb__palette-count {
+    font-size: 0.75em;
+    color: var(--text-muted);
+  }
+
+  .fdb__palette kbd {
+    padding: 0.125em 0.375em;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25em;
+    color: var(--text-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.6875em;
+  }
+
+  .fdb__palette ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.375em;
+  }
+
+  .fdb__palette li {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.4375em 0.5em;
+    border-radius: 0.25em;
+    font-size: 0.8125em;
+  }
+
+  .fdb__palette li.is-active {
+    background: var(--sidebar-active);
+  }
+
+  .fdb__palette-name {
+    flex: 1;
+    min-width: 0;
+    color: var(--text-main);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .fdb__palette-name mark {
+    background: transparent;
+    color: var(--danger-color);
+    font-weight: 700;
+  }
+
+  .fdb__palette-meta,
+  .fdb__palette-kind {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+
+  .fdb__popover {
+    position: absolute;
+    z-index: 5;
+    top: 8.5em;
+    right: 3em;
+    width: 20em;
+    padding: 0.625em;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 0.25em;
+    box-shadow: 0 12px 28px rgba(9, 9, 11, 0.5);
+  }
+
+  .fdb__popover-title {
+    margin: 0 0 0.5em;
+    color: var(--text-muted);
+    font-size: 0.6875em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .fdb__popover-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.3125em;
+    margin-bottom: 0.625em;
+  }
+
+  .fdb__popover-grid span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.5em;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25em;
+    background: var(--bg-base);
+    color: var(--text-main);
+    font-size: 0.75em;
+  }
+
+  .fdb__popover-item {
+    margin: 0;
+    padding: 0.375em 0.25em;
+    border-top: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.71875em;
+  }
+
+  /* ---------- connection modal ---------- */
+  .fdb__modal {
+    width: 45em; /* 720px */
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 0.375em;
+  }
+
+  .fdb__modal-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625em;
+    padding: 1em 1em 0.625em;
+  }
+
+  .fdb__modal-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+  }
+
+  .fdb__modal-logo {
+    width: 2.75em;
+    height: 2.75em;
+    color: var(--accent-color);
+  }
+
+  .fdb__modal-header h2 {
+    margin: 0 0 0.25em;
+    font-size: 1.25em;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .fdb__modal-header p {
+    margin: 0;
+    font-size: 0.8125em;
+    color: var(--text-muted);
+  }
+
+  .fdb__modal-close {
+    margin-left: auto;
+    align-self: flex-start;
+    color: var(--text-muted);
+  }
+
+  .fdb__modal-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625em;
+    padding-bottom: 0.625em;
+    border-bottom: 1px solid color-mix(in srgb, var(--border-color) 78%, transparent);
+  }
+
+  .fdb__modal-section-title {
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .fdb__modal-row {
+    display: grid;
+    grid-template-columns: 10em minmax(0, 1fr);
+    gap: 1em;
+    align-items: center;
+  }
+
+  .fdb__modal-label {
+    font-size: 0.8125em;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .fdb__modal-row .fdb__input {
+    color: var(--text-main);
+  }
+
+  .fdb__input--compact {
+    max-width: 11.25em;
+  }
+
+  .fdb__checkbox i {
+    display: block;
+    width: 1em;
+    height: 1em;
+    border-radius: 0.1875em;
+    border: 1px solid var(--accent-color);
+    background: var(--accent-color);
+  }
+
+  .fdb__swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375em;
+  }
+
+  .fdb__swatches i {
+    display: block;
+    width: 1em;
+    height: 1em;
+    border-radius: 0.1875em;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  }
+
+  .fdb__swatches i.is-active {
+    box-shadow:
+      0 0 0 1px var(--bg-surface),
+      0 0 0 2px var(--text-main);
+  }
+
+  .fdb__modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75em;
+    padding-top: 0.625em;
+  }
+
+  .fdb__modal-actions .fdb__btn-secondary,
+  .fdb__modal-actions .fdb__btn-primary {
+    min-width: 8.625em;
+  }
+
+  @container (max-width: 560px) {
+    .fdb {
+      border-radius: 0.5em;
+    }
+  }
+</style>

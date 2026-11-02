@@ -111,36 +111,49 @@ function stripLocalePrefix(path: string): string {
   return path.endsWith('/') || path === '/' ? path : `${path}/`;
 }
 
+/** Strip locale + product (`clip`|`db`) so `/zh/db/features/` → `/features/`. */
+function stripProductPrefix(path: string): string {
+  const stripped = stripLocalePrefix(path);
+  const match = stripped.match(/^\/(clip|db)(\/.*)?$/);
+  if (!match) return stripped;
+  const rest = match[2];
+  if (!rest || rest === '/') return '/';
+  return rest.endsWith('/') ? rest : `${rest}/`;
+}
+
 function trustSlugFromPath(path: string): TrustSlug | null {
-  const match = stripLocalePrefix(path).match(/^\/(privacy|terms|about|contact)\/?$/);
+  const match = stripProductPrefix(path).match(/^\/(privacy|terms|about|contact)\/?$/);
   return match ? (match[1] as TrustSlug) : null;
 }
 
 function categoryIndexFromPath(path: string): ContentCategory | null {
-  const match = stripLocalePrefix(path).match(/^\/(features|alternatives|guides)\/?$/);
+  const match = stripProductPrefix(path).match(/^\/(features|alternatives|guides|articles)\/?$/);
   return match ? (match[1] as ContentCategory) : null;
 }
 
 function contentKeyFromPath(path: string): string | null {
-  const match = stripLocalePrefix(path).match(/^\/(alternatives|features|guides)\/([^/]+)\/?$/);
+  const match = stripProductPrefix(path).match(
+    /^\/(alternatives|features|guides|articles)\/([^/]+)\/?$/,
+  );
   return match ? `${match[1]}/${match[2]}` : null;
 }
 
 function isChangelog(path: string): boolean {
-  return stripLocalePrefix(path) === '/changelog/';
+  return stripProductPrefix(path) === '/changelog/';
 }
 
 function isMysqlHub(path: string): boolean {
-  return path === '/zh/mysql-client/' || path === '/zh/mysql客户端/';
+  const stripped = stripProductPrefix(path);
+  return stripped === '/mysql-client/' || path.includes('mysql客户端');
 }
 
 function isClipHub(path: string): boolean {
   if (path === '/zh/剪贴板管理器/') return true;
-  return stripLocalePrefix(path) === '/clipboard-manager/';
+  return stripProductPrefix(path) === '/clipboard-manager/';
 }
 
 function isHome(path: string): boolean {
-  const stripped = stripLocalePrefix(path);
+  const stripped = stripProductPrefix(path);
   return stripped === '/' || path === '/';
 }
 
@@ -154,7 +167,7 @@ function indexMeta(
   if (category === 'alternatives' && ui.alternativesIndex) {
     return { title: ui.alternativesIndex.title, description: ui.alternativesIndex.description };
   }
-  if (category === 'guides' && ui.guidesIndex) {
+  if ((category === 'guides' || category === 'articles') && ui.guidesIndex) {
     return { title: ui.guidesIndex.title, description: ui.guidesIndex.description };
   }
   return { title: ui.meta.title, description: ui.meta.description };
@@ -362,7 +375,9 @@ ${notFound?.body ?? 'The link may be broken, or the page was moved.'}
         ? ui.featuresIndex
         : indexCategory === 'alternatives'
           ? ui.alternativesIndex
-          : ui.guidesIndex;
+          : indexCategory === 'articles'
+            ? ui.guidesIndex
+            : ui.guidesIndex;
     return `# ${index?.heading ?? indexCategory}\n\n${index?.lead ?? ''}\n`;
   }
 

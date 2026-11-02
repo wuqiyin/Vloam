@@ -1,0 +1,131 @@
+/*
+  VloamDb marketing palette — light, product-first (TablePlus / Beekeeper style).
+  Accent from VloamDb theme-idea light: rgb(75 110 175).
+*/
+:root {
+  --bg: #f3f5f8;
+  --bg-elevated: #ffffff;
+  --bg-soft: #e9edf3;
+  --ink: #1c2430;
+  --muted: #5c6a7c;
+  --faint: #69778b;
+  --line: #d5dbe5;
+  --line-soft: #e4e9f0;
+  --accent: #3d6eb5;
+  --accent-hover: #315c9a;
+  --accent-soft: #dce8f8;
+  --accent-ring: rgba(61, 110, 181, 0.22);
+  --prod: #c23b3b;
+  --prod-soft: #f8e4e4;
+
+  --font: 'Geist', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shell: 1120px;
+  --gutter: clamp(20px, 4.5vw, 36px);
+
+  --shadow-app: 0 28px 60px -28px rgba(28, 36, 48, 0.45), 0 8px 18px -10px rgba(28, 36, 48, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+ul,
+ol,
+dl {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

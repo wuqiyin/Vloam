@@ -13,8 +13,15 @@ import {
 } from './landing-page-resolver';
 
 export function createOgStaticPaths(config: SiteSeoConfig, deps: LandingResolverDeps, theme: OgTheme) {
+  const product = config.product ?? 'clip';
+  const homePaths = new Set([
+    '/',
+    `/${product}/`,
+    `/${product}`,
+    ...['es', 'fr', 'de', 'pt', 'it', 'nl', 'pl', 'ro', 'zh'].map((l) => `/${l}/${product}/`),
+  ]);
   return landingPages(config)
-    .filter((page) => page.path !== '/clip/' && page.path !== '/clip' && page.path !== '/')
+    .filter((page) => !homePaths.has(page.path))
     .map((page) => ({
       params: { slug: ogSlugFromPath(page.path) },
       props: {

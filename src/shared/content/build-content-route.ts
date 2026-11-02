@@ -1,7 +1,13 @@
 import type { ContentPageData } from './types';
 import type { Locale } from '../../vloamclip/i18n/config';
-import { pickLocalized, type LocalizedPage } from './localized';
-import { shellAlternatePaths } from '../locale-paths';
+import { localePath as clipLocalePath } from '../../vloamclip/i18n/ui';
+import type { LocalePathFn } from '../locale-paths';
+import {
+  hasNativeLocale,
+  localesForPage,
+  pickLocalized,
+  type LocalizedPage,
+} from './localized';
 
 export function categorySlugs(
   pages: Record<string, LocalizedPage>,
@@ -24,19 +30,44 @@ export function resolveContentPage(
   return pickLocalized(page, lang);
 }
 
-export function contentAlternatePaths(category: string, slug: string) {
-  return shellAlternatePaths(`${category}/${slug}/`);
+/** True when the locale has native copy (not EN fallback). */
+export function contentHasNativeLocale(
+  pages: Record<string, LocalizedPage>,
+  category: string,
+  slug: string,
+  lang: Locale,
+): boolean {
+  const page = pages[`${category}/${slug}`];
+  if (!page) return lang === 'en';
+  return hasNativeLocale(page, lang);
 }
 
-/** getStaticPaths helper — only locales with authored copy (not EN fallback). */
+/**
+ * hreflang cluster for a content page — only locales with native copy.
+ * Missing translations are omitted (not pointed at EN fallback).
+ */
+export function contentAlternatePaths(
+  pages: Record<string, LocalizedPage>,
+  category: string,
+  slug: string,
+  pathFn: LocalePathFn = clipLocalePath,
+): Partial<Record<Locale, string>> {
+  const page = pages[`${category}/${slug}`];
+  const out: Partial<Record<Locale, string>> = {};
+  const langs = page ? localesForPage(page) : (['en'] as Locale[]);
+  for (const loc of langs) {
+    out[loc] = pathFn(loc, `${category}/${slug}/`);
+  }
+  return out;
+}
+
+/** getStaticPaths helper — emit every prefixed locale; missing copy falls back to EN. */
 export function localizedSlugPaths(
   pages: Record<string, LocalizedPage>,
   category: string,
   prefixedLocales: readonly Locale[],
 ): Array<{ params: { lang: string; slug: string } }> {
   return prefixedLocales.flatMap((lang) =>
-    categorySlugs(pages, category)
-      .filter((slug) => Boolean(pages[`${category}/${slug}`]?.[lang]))
-      .map((slug) => ({ params: { lang, slug } })),
+    categorySlugs(pages, category).map((slug) => ({ params: { lang, slug } })),
   );
 }

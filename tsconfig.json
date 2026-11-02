@@ -4,6 +4,7 @@
     "baseUrl": ".",
     "paths": {
       "@vloamclip/*": ["src/vloamclip/*"],
+      "@vloamdb/*": ["src/vloamdb/*"],
       "@shared/*": ["src/shared/*"]
     }
   },

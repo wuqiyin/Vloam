@@ -6,7 +6,7 @@ Vloam Labs is an independent engineering collective dedicated to local-first com
 
 ## Software & Tools Matrix
 
-- [VloamDb](https://db.vloam.com/): Fast, lightweight, keyboard-first native MySQL client for developers on macOS and Windows. Features production safety locks, environment color tags, instant table fuzzy search, and hardware-backed local credential storage (macOS Keychain & Windows DPAPI).
+- [VloamDb](https://vloam.com/db/): Fast, lightweight, keyboard-first native MySQL client for developers on macOS and Windows. Features production safety locks, environment color tags, instant table fuzzy search, and hardware-backed local credential storage (macOS Keychain & Windows DPAPI).
 - [VloamClip](https://vloam.com/clip/): Local-first desktop clipboard utility for macOS and Windows. Features FIFO/LIFO sequential multi-paste queues, persistent template categories, encrypted on-device SQLite storage, and sub-millisecond history search.
 - [Vloam Mermaid](https://mermaid.vloam.com/): Real-time interactive in-browser Mermaid diagram visualizer and editor. Instant split-pane preview, lossless SVG and high-resolution PNG export, and zero-telemetry client-side processing.
 - [ADHD Test](https://adhdtest.vloam.com/): Evidence-based adult ADHD screening self-assessment tool with confidential in-browser scoring, comprehensive dimensional breakdown, and 10-language international support.

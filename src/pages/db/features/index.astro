@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@vloamdb/layouts/BaseLayout.astro';
+import FeaturesIndexPage from '@shared/content/FeaturesIndexPage.astro';
+import { indexFromPages } from '@shared/content/category-index';
+import { contentPagePath } from '@shared/content/paths';
+import { readSiteDownloads } from '@shared/content/site-downloads';
+import { DB_SEO_PAGES } from '@vloamdb/content/seo-pages';
+import { getLang, useTranslations, localePath } from '@vloamdb/i18n/ui';
+import { shellAlternatePaths } from '@shared/locale-paths';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const downloads = readSiteDownloads('vloamdb');
+const items = indexFromPages(DB_SEO_PAGES, 'features', lang, (l, category, slug) =>
+  contentPagePath(l, category as 'features', slug, localePath),
+);
+const idx = t.featuresIndex;
+---
+
+<BaseLayout
+  title={idx.title}
+  description={idx.description}
+  faq={[]}
+  alternatePaths={shellAlternatePaths('features/', localePath)}
+>
+  <FeaturesIndexPage
+    heading={idx.heading}
+    lead={idx.lead}
+    items={items}
+    homeHref={localePath(lang)}
+    downloadMac={downloads.mac}
+    downloadWin={downloads.win}
+    labels={{
+      downloadMac: t.download.mac,
+      downloadWin: t.download.win,
+      explore: idx.learnMore,
+      backHome: idx.backHome,
+    }}
+  />
+</BaseLayout>
