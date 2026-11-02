@@ -346,20 +346,15 @@ const themeClass = isDb ? 'article-theme--db' : 'article-theme--clip';
     --art-bg-soft: #f8fafc;
     --art-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
     --art-shadow-md: 0 10px 30px -10px rgba(28, 36, 48, 0.12);
-    --art-shadow-card: 0 20px 60px -30px rgba(28, 36, 48, 0.25);
+    --art-shadow-card: none;
     --art-radius-sm: 8px;
     --art-radius-md: 14px;
     --art-radius-lg: 20px;
     --art-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-    padding: clamp(2rem, 5vw, 4rem) 1rem 5rem;
-    background: #f4f6f9;
-    background-image:
-      linear-gradient(to right, rgba(213, 219, 229, 0.35) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(213, 219, 229, 0.35) 1px, transparent 1px);
-    background-size: 36px 36px;
+    padding: clamp(2rem, 5vw, 3.5rem) var(--gutter, 1.5rem) 4rem;
+    background: transparent;
     color: var(--art-ink);
-    min-height: 100vh;
   }
 
   /* Product Theme Variations */
@@ -401,15 +396,15 @@ const themeClass = isDb ? 'article-theme--db' : 'article-theme--clip';
     transition: transform 0.05s ease-out;
   }
 
-  /* Main Article Box Card */
+  /* Align with site shell / footer container width */
   .article-container {
-    max-width: 52rem;
+    max-width: var(--shell, var(--max-width, 1160px));
     margin: 0 auto;
-    padding: clamp(1.75rem, 5vw, 4rem);
-    background: var(--art-bg-card);
-    border: 1px solid var(--art-line);
-    border-radius: var(--art-radius-lg);
-    box-shadow: var(--art-shadow-card);
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   /* Breadcrumb */
@@ -1102,11 +1097,6 @@ const themeClass = isDb ? 'article-theme--db' : 'article-theme--clip';
 
   /* Responsive Breakpoints */
   @media (max-width: 640px) {
-    .article-container {
-      padding: 1.25rem 1rem;
-      border-radius: var(--art-radius-md);
-    }
-
     .article-title {
       font-size: 1.85rem;
     }

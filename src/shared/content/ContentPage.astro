@@ -484,13 +484,12 @@ const resolveRelatedHref = (href: string) => {
 <style>
   .content-page {
     padding: clamp(2rem, 6vw, 4rem) var(--gutter, 1.5rem) 4rem;
-    background: var(--bg, #f3f5f8);
+    background: transparent;
     color: var(--ink, #1c2430);
-    min-height: 100vh;
   }
 
   .content-page__inner {
-    max-width: 46rem;
+    max-width: var(--shell, var(--max-width, 1160px));
     margin: 0 auto;
   }
 

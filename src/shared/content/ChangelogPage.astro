@@ -81,14 +81,13 @@ const contentLang = contentLangFor(lang as Locale);
 <style>
   .changelog-page {
     padding: clamp(2rem, 6vw, 4rem) 0 4rem;
-    background: var(--bg, #f3f5f8);
+    background: transparent;
     color: var(--ink, #1c2430);
-    min-height: 100vh;
   }
 
   .changelog-page__inner {
     width: 100%;
-    max-width: var(--shell, 70rem);
+    max-width: var(--shell, var(--max-width, 1160px));
     margin: 0 auto;
     padding-inline: var(--gutter, 1.5rem);
   }

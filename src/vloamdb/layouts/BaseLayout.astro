@@ -60,4 +60,12 @@ const faq =
     position: relative;
     width: 100%;
   }
+
+  /* Content/article surfaces stay white — no gray page wash. */
+  :global(body:has(.content-page)),
+  :global(body:has(.article-wrapper)),
+  :global(body:has(.features-index)),
+  :global(body:has(.changelog-page)) {
+    background: #ffffff;
+  }
 </style>
