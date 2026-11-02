@@ -1,8 +1,9 @@
 ---
-import { locales, localeNames, localeTags, ogLocales, defaultLocale, type Locale } from '../i18n/config';
+import { locales, localeTags, ogLocales, defaultLocale, type Locale } from '../i18n/config';
 import { useTranslations } from '../i18n/translations';
 import { useTranslations as useClipTranslations, localePath as clipLocalePath } from '../vloamclip/i18n/ui';
 import { useTranslations as useDbTranslations, localePath as dbLocalePath } from '../vloamdb/i18n/ui';
+import { SITE_DATE_MODIFIED } from '../shared/site-dates';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/global.css';
@@ -11,9 +12,19 @@ interface Props {
   lang?: Locale;
   title?: string;
   description?: string;
+  noindex?: boolean;
+  faq?: readonly { q: string; a: string }[];
+  dateModified?: string;
 }
 
-const { lang = defaultLocale, title, description } = Astro.props;
+const {
+  lang = defaultLocale,
+  title,
+  description,
+  noindex: noindexProp = false,
+  faq: faqProp,
+  dateModified,
+} = Astro.props;
 const t = useTranslations(lang);
 
 const pageTitle = title ?? t.meta.title;
@@ -24,6 +35,10 @@ const siteUrl = "https://vloam.com";
 // Derive current page segment (e.g. '', 'about', 'security')
 const pathname = Astro.url.pathname.replace(/^\/([a-z]{2}\/)?/, '').replace(/\/$/, '');
 const pageSuffix = pathname ? `${pathname}/` : '';
+
+const isLegalPage = pathname === 'privacy' || pathname === 'terms';
+const noindex = noindexProp || isLegalPage;
+const isHome = pathname === '';
 
 const canonicalPath = lang === defaultLocale ? `/${pageSuffix}` : `/${lang}/${pageSuffix}`;
 const canonicalURL = new URL(canonicalPath, siteUrl);
@@ -68,6 +83,15 @@ const isDbArticles = pathname.includes('db/articles');
 const isChangelog = pathname.includes('changelog');
 const navHomeLabel = lang === 'zh' ? '首页' : 'Home';
 
+const faqForGraph =
+  faqProp && faqProp.length > 0
+    ? faqProp
+    : isHome
+      ? t.faq.items
+      : null;
+
+const homeDateModified = dateModified ?? (isHome ? SITE_DATE_MODIFIED : undefined);
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -90,10 +114,11 @@ const structuredData = {
     {
       "@type": "WebSite",
       "@id": "https://vloam.com/#website",
-      "url": canonicalURL.href,
+      "url": isHome ? "https://vloam.com/" : canonicalURL.href,
       "name": "Vloam",
       "publisher": { "@id": "https://vloam.com/#organization" },
-      "inLanguage": localeTags[lang]
+      "inLanguage": localeTags[lang],
+      ...(homeDateModified ? { dateModified: homeDateModified } : {}),
     },
     {
       "@type": "SoftwareApplication",
@@ -144,19 +169,27 @@ const structuredData = {
       "url": kinkUrl,
       "description": t.products.kink.desc
     },
-    {
-      "@type": "FAQPage",
-      "mainEntity": t.faq.items.map(item => ({
-        "@type": "Question",
-        "name": item.q,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": item.a
-        }
-      }))
-    }
+    ...(faqForGraph
+      ? [
+          {
+            "@type": "FAQPage",
+            "mainEntity": faqForGraph.map((item) => ({
+              "@type": "Question",
+              "name": item.q,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": item.a,
+              },
+            })),
+          },
+        ]
+      : []),
   ]
 };
+
+const robotsContent = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 ---
 
 <!doctype html>
@@ -167,18 +200,18 @@ const structuredData = {
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
 
-    <!-- Canonical & Multilingual Hreflang Alternates -->
-    <link rel="canonical" href={canonicalURL} />
+    <!-- Canonical & Multilingual Hreflang Alternates (pure language codes) -->
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
     <link rel="alternate" hreflang="x-default" href={`https://vloam.com/${pageSuffix}`} />
     {locales.map((l) => (
       <link
         rel="alternate"
-        hreflang={localeTags[l]}
+        hreflang={l}
         href={l === defaultLocale ? `https://vloam.com/${pageSuffix}` : `https://vloam.com/${l}/${pageSuffix}`}
       />
     ))}
 
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="robots" content={robotsContent} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -236,6 +269,7 @@ const structuredData = {
     </main>
 
     <SiteFooter
+      lang={lang}
       t={t}
       dbUrl={dbUrl}
       clipUrl={clipUrl}

@@ -265,11 +265,11 @@ export const clipboardWindowsGuide: L = {
   en: {
     category: 'guides',
     slug: 'clipboard-manager-windows',
-    title: 'Best Clipboard Manager for Windows 10/11 in 2026',
+    title: 'Windows Clipboard Manager Guide 2026: Beyond Win+V',
     description:
       'Compare Ditto, ClipClip, and modern apps. What matters on Windows: history search, paste queue, privacy, and keyboard workflow. Includes VloamClip.',
     kicker: 'WINDOWS GUIDE',
-    h1: 'Choosing a clipboard manager on Windows',
+    h1: 'Windows clipboard manager: pick beyond Win+V',
     lead: 'You copy all day—links, IDs, boilerplate. The OS keeps one item. You need search, queue paste, and local storage.',
     publishedDate: '2026-08-24',
     updatedDate: '2026-10-01',
@@ -301,7 +301,20 @@ export const clipboardWindowsGuide: L = {
         label: 'Microsoft — Clipboard history in Windows',
         href: 'https://support.microsoft.com/windows/clipboard-in-windows-c436501e-985d-1c8d-97ea-fe46ddf719c1',
       },
-      { label: 'Ditto — clipboard manager', href: 'https://github.com/sabrogden/Ditto' },
+      {
+        label: 'Microsoft Learn — Clipboard API',
+        href: 'https://learn.microsoft.com/en-us/windows/win32/dataxchg/clipboard',
+      },
+      { label: 'Ditto — clipboard manager (GitHub)', href: 'https://github.com/sabrogden/Ditto' },
+      { label: 'CopyQ — advanced clipboard manager (GitHub)', href: 'https://github.com/hluk/CopyQ' },
+      {
+        label: 'Stack Overflow — Windows clipboard',
+        href: 'https://stackoverflow.com/questions/tagged/clipboard+windows',
+      },
+      {
+        label: 'Reddit — r/software clipboard managers',
+        href: 'https://www.reddit.com/r/software/',
+      },
     ],
     sections: [
       {
@@ -347,11 +360,11 @@ export const clipboardWindowsGuide: L = {
   zh: {
     category: 'guides',
     slug: 'clipboard-manager-windows',
-    title: '2026 Windows 10/11 剪贴板管理器怎么选 | VloamClip',
+    title: '2026 Windows 剪贴板管理器怎么选：超越 Win+V | VloamClip',
     description:
       '对比 Ditto、ClipClip 与现代客户端。Windows 上看历史搜索、粘贴队列、隐私与快捷键。含 VloamClip 试用与下载。',
     kicker: 'WINDOWS 指南',
-    h1: 'Windows 上怎么选剪贴板管理器',
+    h1: 'Windows 剪贴板管理器：超越 Win+V 怎么选',
     lead: '每天复制链接、ID、话术——系统只留一条。你需要搜索、队列粘贴和本地存储。',
     publishedDate: '2026-08-24',
     updatedDate: '2026-10-01',
@@ -374,7 +387,20 @@ export const clipboardWindowsGuide: L = {
         label: 'Microsoft — Windows 剪贴板历史记录',
         href: 'https://support.microsoft.com/zh-cn/windows/clipboard-in-windows-c436501e-985d-1c8d-97ea-fe46ddf719c1',
       },
+      {
+        label: 'Microsoft Learn — Clipboard API',
+        href: 'https://learn.microsoft.com/zh-cn/windows/win32/dataxchg/clipboard',
+      },
       { label: 'Ditto（GitHub）', href: 'https://github.com/sabrogden/Ditto' },
+      { label: 'CopyQ（GitHub）', href: 'https://github.com/hluk/CopyQ' },
+      {
+        label: 'Stack Overflow — Windows clipboard',
+        href: 'https://stackoverflow.com/questions/tagged/clipboard+windows',
+      },
+      {
+        label: 'Reddit — r/software',
+        href: 'https://www.reddit.com/r/software/',
+      },
     ],
     sections: [
       {

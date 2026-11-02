@@ -2,19 +2,42 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-/** Locale code → BCP-47 tag */
+/** Locale code → pure language code (match DbLanding / hreflang) */
 const sitemapLocales = {
-  en: 'en-US',
-  es: 'es-ES',
-  fr: 'fr-FR',
-  de: 'de-DE',
-  pt: 'pt-PT',
-  it: 'it-IT',
-  nl: 'nl-NL',
-  pl: 'pl-PL',
-  ro: 'ro-RO',
-  zh: 'zh-CN',
+  en: 'en',
+  es: 'es',
+  fr: 'fr',
+  de: 'de',
+  pt: 'pt',
+  it: 'it',
+  nl: 'nl',
+  pl: 'pl',
+  ro: 'ro',
+  zh: 'zh',
 };
+
+const LEGAL_SITEMAP_EXCLUDE = [
+  '/privacy/',
+  '/terms/',
+  '/zh/privacy/',
+  '/zh/terms/',
+  '/es/privacy/',
+  '/es/terms/',
+  '/fr/privacy/',
+  '/fr/terms/',
+  '/de/privacy/',
+  '/de/terms/',
+  '/pt/privacy/',
+  '/pt/terms/',
+  '/it/privacy/',
+  '/it/terms/',
+  '/nl/privacy/',
+  '/nl/terms/',
+  '/pl/privacy/',
+  '/pl/terms/',
+  '/ro/privacy/',
+  '/ro/terms/',
+];
 
 export default defineConfig({
   site: 'https://vloam.com',
@@ -48,6 +71,22 @@ export default defineConfig({
     '/db/compare/vloamdb-vs-tableplus': '/db/alternatives/tableplus/',
     '/db/compare/vloamdb-vs-navicat': '/db/alternatives/navicat/',
     '/db/compare/vloamdb-vs-mysql-workbench': '/db/alternatives/mysql-workbench/',
+    '/clip/guides': '/clip/articles/',
+    '/clip/guides/clipboard-beyond-system': '/clip/articles/clipboard-beyond-system/',
+    '/clip/guides/clipboard-manager-mac': '/clip/articles/clipboard-manager-mac/',
+    '/clip/guides/clipboard-manager-windows': '/clip/articles/clipboard-manager-windows/',
+    '/products': '/',
+    '/products/': '/',
+    '/articles': '/clip/articles/',
+    '/articles/': '/clip/articles/',
+    '/zh/db/guides': '/zh/db/articles/',
+    '/zh/db/guides/mysql-client-mac': '/zh/db/articles/mysql-client-mac/',
+    '/zh/db/guides/mysql-client-windows': '/zh/db/articles/mysql-client-windows/',
+    '/zh/db/guides/mysql-client-recommendations': '/zh/db/articles/mysql-client-recommendations/',
+    '/zh/clip/guides': '/zh/clip/articles/',
+    '/zh/clip/guides/clipboard-beyond-system': '/zh/clip/articles/clipboard-beyond-system/',
+    '/zh/clip/guides/clipboard-manager-mac': '/zh/clip/articles/clipboard-manager-mac/',
+    '/zh/clip/guides/clipboard-manager-windows': '/zh/clip/articles/clipboard-manager-windows/',
   },
   integrations: [
     sitemap({
@@ -55,18 +94,31 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: sitemapLocales,
       },
-      filter: (page) =>
-        ![
-          '/og.jpg',
-          '/og/',
-          '/404',
-          '.md',
-          '/schema/',
-          '/schemamap',
-          '/feed.xml',
-          '/.well-known/',
-          '.txt',
-        ].some((pat) => page.includes(pat)),
+      filter: (page) => {
+        if (
+          [
+            '/og.jpg',
+            '/og/',
+            '/404',
+            '.md',
+            '/schema/',
+            '/schemamap',
+            '/feed.xml',
+            '/.well-known/',
+            '.txt',
+          ].some((pat) => page.includes(pat))
+        ) {
+          return false;
+        }
+        try {
+          const path = new URL(page).pathname;
+          if (LEGAL_SITEMAP_EXCLUDE.some((p) => path === p || path.endsWith(p))) return false;
+          if (/\/(privacy|terms)\/?$/.test(path)) return false;
+        } catch {
+          /* keep */
+        }
+        return true;
+      },
     }),
   ],
 });

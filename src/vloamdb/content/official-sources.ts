@@ -2,8 +2,10 @@ import type { ContentRelatedLink } from '../../shared/content/types';
 import type { Locale } from '../i18n/config';
 import { localePath } from '../i18n/ui';
 
+import { SITE_DATE_MODIFIED } from '../../shared/site-dates';
+
 /** Default freshness stamp for SEO pages missing dates (AI citation signal). */
-export const CONTENT_UPDATED = '2026-11-01';
+export const CONTENT_UPDATED = SITE_DATE_MODIFIED;
 
 /** Real community / editorial outbound links (guides) — helps DR and citation context. */
 export const COMMUNITY_SOURCES: ContentRelatedLink[] = [
@@ -38,6 +40,10 @@ export const COMMUNITY_SOURCES: ContentRelatedLink[] = [
   {
     href: 'https://news.ycombinator.com/item?id=39829421',
     label: 'Hacker News — MySQL tooling discussion',
+  },
+  {
+    href: 'https://dev.mysql.com/doc/refman/8.4/en/',
+    label: 'MySQL 8.4 Reference Manual',
   },
 ];
 

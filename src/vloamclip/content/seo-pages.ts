@@ -1,21 +1,11 @@
 import type { ContentPageData } from '../../shared/content/types';
 import type { LocalizedPage } from '../../shared/content/localized';
+import { enrichSeoPage } from '../../shared/content/enrich-seo-page';
 import {
   clipboardBeyondSystemGuide,
   clipboardManagerMacGuide,
-  systemClipboardPage,
 } from './seo-pages-extra';
-import { clipboardWindowsGuide, dittoPage, pasteAppPage } from './seo-pages-discovery';
-import { clipclipPage, copyqPage } from './seo-pages-competitors-clip';
-import {
-  clipboardHistoryPage,
-  contentPreviewPage,
-  favoritesPage,
-  pasteQueuePage,
-  privacyPage,
-  shortcutsPage,
-  trayAndWindowPage,
-} from './seo-pages-features';
+import { clipboardWindowsGuide } from './seo-pages-discovery';
 import { dePages } from './i18n/de-pages';
 import { esPages } from './i18n/es-pages';
 import { frPages } from './i18n/fr-pages';
@@ -39,33 +29,45 @@ const EU_PACKS: Partial<Record<Exclude<Locale, 'en' | 'zh'>, Record<string, Cont
   ro: roPages,
 };
 
-function assemble(key: string, base: EnZh): LocalizedPage {
-  const out: LocalizedPage = { en: base.en, zh: base.zh };
-  for (const [loc, pack] of Object.entries(EU_PACKS)) {
-    const page = pack?.[key];
-    if (page) (out as Record<string, ContentPageData>)[loc] = page;
-  }
-  return out;
+function enrichPage(page: ContentPageData, key: string, lang: Locale): ContentPageData {
+  return enrichSeoPage(page, key, lang);
 }
 
-function assembleArticle(key: string, base: EnZh): LocalizedPage {
-  const assembled = assemble(key, base);
-  const out: LocalizedPage = {} as LocalizedPage;
-  for (const [loc, page] of Object.entries(assembled)) {
+/** EU packs still key guides/*; registry keys are articles/*. */
+function assembleArticle(packKey: string, registryKey: string, base: EnZh): LocalizedPage {
+  const out: LocalizedPage = {
+    en: enrichPage({ ...base.en, category: 'articles' }, registryKey, 'en'),
+    zh: enrichPage({ ...base.zh, category: 'articles' }, registryKey, 'zh'),
+  };
+  for (const [loc, pack] of Object.entries(EU_PACKS)) {
+    const page = pack?.[packKey];
     if (page) {
-      (out as Record<string, ContentPageData>)[loc] = {
-        ...page,
-        category: 'articles',
-      };
+      (out as Record<string, ContentPageData>)[loc] = enrichPage(
+        { ...page, category: 'articles' },
+        registryKey,
+        loc as Locale,
+      );
     }
   }
   return out;
 }
 
 export const CLIP_SEO_PAGES: Record<string, LocalizedPage> = {
-  'articles/clipboard-beyond-system': assembleArticle('guides/clipboard-beyond-system', clipboardBeyondSystemGuide),
-  'articles/clipboard-manager-mac': assembleArticle('guides/clipboard-manager-mac', clipboardManagerMacGuide),
-  'articles/clipboard-manager-windows': assembleArticle('guides/clipboard-manager-windows', clipboardWindowsGuide),
+  'articles/clipboard-beyond-system': assembleArticle(
+    'guides/clipboard-beyond-system',
+    'articles/clipboard-beyond-system',
+    clipboardBeyondSystemGuide,
+  ),
+  'articles/clipboard-manager-mac': assembleArticle(
+    'guides/clipboard-manager-mac',
+    'articles/clipboard-manager-mac',
+    clipboardManagerMacGuide,
+  ),
+  'articles/clipboard-manager-windows': assembleArticle(
+    'guides/clipboard-manager-windows',
+    'articles/clipboard-manager-windows',
+    clipboardWindowsGuide,
+  ),
 };
 
 export function getClipPage(key: string, lang: Locale): ContentPageData | undefined {

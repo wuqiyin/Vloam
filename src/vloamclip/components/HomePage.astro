@@ -10,12 +10,13 @@ import historyShot from '../assets/shots/history.png';
 import favoritesShot from '../assets/shots/favorites.png';
 import queueShot from '../assets/shots/queue.png';
 import { readSiteConfig } from '../../shared/content/site-downloads';
+import { SITE_DATE_MODIFIED } from '../../shared/site-dates';
 import '../styles/home.css';
 
 const siteConfig = readSiteConfig('vloamclip');
 const DOWNLOADS = siteConfig.downloads;
 const VERSION = siteConfig.version;
-const UPDATED_AT = siteConfig.updatedAt;
+const UPDATED_AT = SITE_DATE_MODIFIED;
 
 /** Portrait gallery — tab order matches the app: History → Favorites → Queue. */
 const SHOWCASE_IDS = ['history', 'frequent', 'queue'] as const;
@@ -52,7 +53,7 @@ const shotAlt = {
 } as const;
 ---
 
-<BaseLayout faq={t.faq.items}>
+<BaseLayout faq={t.faq.items} dateModified={UPDATED_AT}>
   <div class="site">
     <div class="clip-landing">
       <section class="hero">

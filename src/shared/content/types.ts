@@ -32,6 +32,12 @@ export type ContentPageData = {
    * (“What is X?”). Shown after the lead when set.
    */
   definition?: string;
+  /** 40–90 word direct answer for AI Overviews / featured snippets. */
+  quickAnswer?: string;
+  /** Scannable takeaways shown under the AI summary box. */
+  keyPoints?: string[];
+  /** Topic tags for same-tag related recommendations. */
+  tags?: string[];
   sections: ContentSection[];
   /** Long-form editorial metadata. When set, ContentPage uses its article layout. */
   publishedDate?: string;

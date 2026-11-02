@@ -11,6 +11,7 @@ import shotSearch from '../assets/screenshots/vloamdb-search.png';
 import shotConnection from '../assets/screenshots/vloamdb-connection.png';
 import shotFilter from '../assets/screenshots/vloamdb-filter.png';
 import shotWorkspace from '../assets/screenshots/vloamdb-workspace.png';
+import { SITE_DATE_MODIFIED } from '../../shared/site-dates';
 import '../styles/home.css';
 
 /** Fallback when config fetch fails; keep in sync with public/site.config.json */
@@ -19,7 +20,7 @@ const DOWNLOADS = {
   win: 'https://download.xiaoqiuyinboke.cn/VloamDB-amd64-3.3.7-installer.exe',
 };
 const VERSION_FALLBACK = '3.3.7';
-const UPDATED_AT_FALLBACK = '2026-11-01';
+const UPDATED_AT_FALLBACK = SITE_DATE_MODIFIED;
 const PUBLISHED_AT = '2026-08-01';
 
 /** Signature product moments on the homepage (subset of features.rows). */
@@ -57,6 +58,7 @@ const showcases = SHOWCASE_IDS.map((id) => t.features.rows.find((row) => row.id 
 ---
 
 <BaseLayout
+  dateModified={UPDATED_AT_FALLBACK}
   article={{
     datePublished: PUBLISHED_AT,
     dateModified: UPDATED_AT_FALLBACK,

@@ -3,6 +3,7 @@ import BaseLayout from '@vloamclip/layouts/BaseLayout.astro';
 import ContentPage from '@shared/content/ContentPage.astro';
 import { readSiteDownloads } from '@shared/content/site-downloads';
 import { CLIP_SEO_PAGES, getClipPage } from '@vloamclip/content/seo-pages';
+import { relatedByTag } from '@shared/content/related-by-tag';
 import { contentAlternatePaths } from '@shared/locale-paths';
 import { locales, defaultLocale } from '@vloamclip/i18n/config';
 import { getLang, useTranslations, localePath } from '@vloamclip/i18n/ui';
@@ -31,6 +32,15 @@ if (!page) throw new Error(`Clip page articles/${slug} not found for lang ${lang
 
 const downloads = readSiteDownloads('vloamclip');
 const alternatePaths = contentAlternatePaths(`articles/${slug}/`);
+const sameTagRelated = relatedByTag(CLIP_SEO_PAGES, page, lang, 8, localePath);
+const relatedHrefs = new Set((page.related ?? []).map((l) => l.href));
+const sameTagFiltered = sameTagRelated.filter((l) => !relatedHrefs.has(l.href));
+
+const labels = {
+  ...t.content,
+  downloadMac: t.download.mac,
+  downloadWin: t.download.win,
+};
 ---
 
 <BaseLayout
@@ -51,20 +61,7 @@ const alternatePaths = contentAlternatePaths(`articles/${slug}/`);
     siteName="VloamClip"
     downloadMac={downloads.mac}
     downloadWin={downloads.win}
-    labels={{
-      backHome: t.content.backHome,
-      downloadMac: t.download.mac,
-      downloadWin: t.download.win,
-      compareThem: t.content.compareThem,
-      compareUs: t.content.compareUs,
-      faqTitle: t.content.faqTitle,
-      relatedTitle: t.content.relatedTitle,
-      switchTitle: t.content.switchTitle,
-      comparisonDefaultHeading: t.content.comparisonDefaultHeading,
-      verdictTitle: t.content.verdictTitle,
-      peerTitle: t.content.peerTitle,
-      midCtaTitle: t.content.midCtaTitle,
-      midCtaSub: t.content.midCtaSub,
-    }}
+    sameTagRelated={sameTagFiltered}
+    labels={labels}
   />
 </BaseLayout>

@@ -11,6 +11,8 @@ export type ContentPageLabels = {
   faqTitle: string;
   relatedTitle: string;
   sameTagTitle?: string;
+  quickAnswerTitle?: string;
+  keyPointsTitle?: string;
   switchTitle: string;
   comparisonDefaultHeading: string;
   verdictTitle: string;
@@ -116,7 +118,7 @@ const resolveRelatedHref = (href: string) => {
           <nav class="content-page__breadcrumb" aria-label={isZh ? '文章导航' : 'Breadcrumbs'}>
             <a href={homeHref} class="breadcrumb-item">{siteName}</a>
             <span class="breadcrumb-sep" aria-hidden="true">/</span>
-            <a href={articlesIndexHref} class="breadcrumb-item">{isZh ? (productPrefix === 'db' ? '全部指南' : '全部文章') : (productPrefix === 'db' ? 'Guides' : 'Articles')}</a>
+            <a href={articlesIndexHref} class="breadcrumb-item">{isZh ? '全部文章' : 'Articles'}</a>
             <span class="breadcrumb-sep" aria-hidden="true">/</span>
             <span class="breadcrumb-current">{page.h1 || (isZh ? '正文' : 'Guide')}</span>
           </nav>
@@ -189,6 +191,33 @@ const resolveRelatedHref = (href: string) => {
         isArticle && page.editorialNote && (
           <aside class="content-page__editorial-note">
             <p>{page.editorialNote}</p>
+          </aside>
+        )
+      }
+
+      {
+        (page.quickAnswer || (page.keyPoints && page.keyPoints.length > 0)) && (
+          <aside class="content-page__ai-summary" aria-label={labels.quickAnswerTitle ?? 'Quick answer'}>
+            {
+              page.quickAnswer && (
+                <>
+                  <p class="content-page__ai-kicker">{labels.quickAnswerTitle ?? 'Quick answer'}</p>
+                  <p class="content-page__ai-answer">{page.quickAnswer}</p>
+                </>
+              )
+            }
+            {
+              page.keyPoints && page.keyPoints.length > 0 && (
+                <>
+                  <p class="content-page__ai-kicker">{labels.keyPointsTitle ?? 'Key points'}</p>
+                  <ul class="content-page__ai-points">
+                    {page.keyPoints.map((point) => (
+                      <li>{point}</li>
+                    ))}
+                  </ul>
+                </>
+              )
+            }
           </aside>
         )
       }
@@ -579,6 +608,47 @@ const resolveRelatedHref = (href: string) => {
     color: var(--muted, #5c6a7c);
     font-size: 0.9rem;
     line-height: 1.65;
+  }
+
+  .content-page__ai-summary {
+    margin: 1.5rem 0 0;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--line, #d5dbe5);
+    border-radius: var(--radius, 12px);
+    background: var(--bg-elevated, #fff);
+  }
+
+  .content-page__ai-kicker {
+    margin: 0 0 0.35rem;
+    font-family: var(--mono, ui-monospace, monospace);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent, #3d6eb5);
+  }
+
+  .content-page__ai-kicker + .content-page__ai-kicker,
+  .content-page__ai-answer + .content-page__ai-kicker {
+    margin-top: 1rem;
+  }
+
+  .content-page__ai-answer {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--ink, #1c2430);
+  }
+
+  .content-page__ai-points {
+    margin: 0.35rem 0 0;
+    padding-left: 1.15rem;
+    color: var(--ink, #1c2430);
+  }
+
+  .content-page__ai-points li {
+    margin: 0.35rem 0;
+    line-height: 1.55;
   }
 
   .content-page__cover {

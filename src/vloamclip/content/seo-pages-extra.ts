@@ -158,11 +158,11 @@ export const clipboardManagerMacGuide: L = {
   en: {
     category: 'guides',
     slug: 'clipboard-manager-mac',
-    title: 'How to Choose a Clipboard Manager for Mac in 2026',
+    title: 'Mac Clipboard Manager Guide 2026: History, Queue & Privacy',
     description:
       'History vs snippets vs paste queue: what to look for on macOS, including privacy, Apple Silicon, and keyboard workflow. Includes VloamClip.',
     kicker: 'GUIDE',
-    h1: 'Choosing a clipboard manager on Mac',
+    h1: 'Mac clipboard manager: how to choose in 2026',
     lead: 'You need reliable history search, optional queue paste, and data that stays local—not cloud sync you did not ask for.',
     publishedDate: '2026-08-24',
     updatedDate: '2026-10-01',
@@ -197,6 +197,22 @@ export const clipboardManagerMacGuide: L = {
       {
         label: 'Apple — Copy and paste between devices',
         href: 'https://support.apple.com/guide/mac-help/copy-and-paste-between-devices-mchl703140ef/mac',
+      },
+      {
+        label: 'Apple Developer — UIPasteboard',
+        href: 'https://developer.apple.com/documentation/uikit/uipasteboard',
+      },
+      {
+        label: 'Stack Overflow — macOS clipboard questions',
+        href: 'https://stackoverflow.com/questions/tagged/clipboard+macos',
+      },
+      {
+        label: 'CopyQ — advanced clipboard manager (GitHub)',
+        href: 'https://github.com/hluk/CopyQ',
+      },
+      {
+        label: 'Reddit — r/MacApps clipboard discussions',
+        href: 'https://www.reddit.com/r/MacApps/',
       },
     ],
     sections: [
@@ -263,11 +279,11 @@ export const clipboardManagerMacGuide: L = {
   zh: {
     category: 'guides',
     slug: 'clipboard-manager-mac',
-    title: '2026 Mac 上怎么选剪贴板管理工具 | VloamClip',
+    title: '2026 Mac 剪贴板管理器怎么选：历史、队列与隐私 | VloamClip',
     description:
       '历史、片段、粘贴队列怎么选？看隐私、Apple Silicon 与键盘流。含 VloamClip macOS / Windows 试用与下载说明。',
     kicker: '选型指南',
-    h1: 'Mac 剪贴板管理器怎么选',
+    h1: 'Mac 剪贴板管理器：2026 怎么选',
     lead: '要能搜历史、能排队粘贴、数据留本地——而不是默认就上的云同步。',
     publishedDate: '2026-08-24',
     updatedDate: '2026-09-09',
@@ -290,6 +306,22 @@ export const clipboardManagerMacGuide: L = {
       {
         label: 'Apple — 在设备间拷贝和粘贴',
         href: 'https://support.apple.com/zh-cn/guide/mac-help/mchl703140ef/mac',
+      },
+      {
+        label: 'Apple Developer — UIPasteboard',
+        href: 'https://developer.apple.com/documentation/uikit/uipasteboard',
+      },
+      {
+        label: 'Stack Overflow — macOS clipboard',
+        href: 'https://stackoverflow.com/questions/tagged/clipboard+macos',
+      },
+      {
+        label: 'CopyQ（GitHub）',
+        href: 'https://github.com/hluk/CopyQ',
+      },
+      {
+        label: 'Reddit — r/MacApps',
+        href: 'https://www.reddit.com/r/MacApps/',
       },
     ],
     sections: [
@@ -355,11 +387,11 @@ export const clipboardBeyondSystemGuide: L = {
   en: {
     category: 'guides',
     slug: 'clipboard-beyond-system',
-    title: 'When the System Clipboard Isn’t Enough — History & Queue',
+    title: 'System Clipboard Not Enough? Paste Queue & History Guide (2026)',
     description:
       'Your Mac or Windows PC keeps only the last copy. Learn the three gaps—searchable history, favorites, and paste queue—plus privacy checks and a 10-minute trial plan.',
     kicker: 'GUIDE',
-    h1: 'When the system clipboard is not enough',
+    h1: 'When the system clipboard is not enough: history and paste queue',
     lead:
       'You copy links, codes, and notes all day. The system clipboard keeps only the last item. This guide shows what you lose next, which three features fix it, and when a clipboard manager is worth installing.',
     publishedDate: '2026-08-24',
@@ -400,6 +432,18 @@ export const clipboardBeyondSystemGuide: L = {
       {
         label: 'Microsoft — Clipboard history in Windows',
         href: 'https://support.microsoft.com/windows/clipboard-in-windows-c436501e-985d-1c8d-97ea-fe46ddf719c1',
+      },
+      {
+        label: 'Stack Overflow — clipboard questions',
+        href: 'https://stackoverflow.com/questions/tagged/clipboard',
+      },
+      {
+        label: 'CopyQ — advanced clipboard manager (GitHub)',
+        href: 'https://github.com/hluk/CopyQ',
+      },
+      {
+        label: 'DEV — clipboard manager productivity tips',
+        href: 'https://dev.to/t/clipboard',
       },
     ],
     sections: [
@@ -491,11 +535,11 @@ export const clipboardBeyondSystemGuide: L = {
   zh: {
     category: 'guides',
     slug: 'clipboard-beyond-system',
-    title: '系统剪贴板不够用？历史与粘贴队列怎么选 | VloamClip',
+    title: '系统剪贴板不够用？粘贴队列与历史怎么补（2026）| VloamClip',
     description:
       'Mac / Windows 系统剪贴板默认只留最新一条。讲清历史搜索、常用收藏、粘贴队列三大缺口，以及隐私检查与十分钟试用步骤。覆盖「剪贴板」「剪切板」常见搜索。',
     kicker: '选型指南',
-    h1: '系统剪贴板不够用怎么办',
+    h1: '系统剪贴板不够用：历史与粘贴队列怎么补',
     lead:
       '你整天复制链接、验证码和备注。系统剪贴板只记住最后一条。这篇讲清你会丢掉什么、哪三类能力能补上，以及什么时候值得装剪贴板管理器。',
     publishedDate: '2026-08-24',
@@ -523,6 +567,18 @@ export const clipboardBeyondSystemGuide: L = {
       {
         label: 'Microsoft — Windows 剪贴板历史记录',
         href: 'https://support.microsoft.com/zh-cn/windows/clipboard-in-windows-c436501e-985d-1c8d-97ea-fe46ddf719c1',
+      },
+      {
+        label: 'Stack Overflow — clipboard',
+        href: 'https://stackoverflow.com/questions/tagged/clipboard',
+      },
+      {
+        label: 'CopyQ（GitHub）',
+        href: 'https://github.com/hluk/CopyQ',
+      },
+      {
+        label: 'DEV — clipboard',
+        href: 'https://dev.to/t/clipboard',
       },
     ],
     sections: [

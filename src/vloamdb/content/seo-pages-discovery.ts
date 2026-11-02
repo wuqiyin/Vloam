@@ -391,11 +391,11 @@ export const mysqlWindowsGuide: L = {
     category: 'articles',
     slug: 'mysql-client-windows',
     order: 30,
-    title: 'Fast MySQL Client for Windows — Download & Compare | VloamDb',
+    title: 'MySQL Client for Windows 2026: Fast Download Checklist | VloamDb',
     description:
       'Choose a fast MySQL client for Windows 10/11: SSH, read-only production, keyboard search. Download VloamDb for a 15-day trial, then one-time unlock.',
     kicker: 'WINDOWS GUIDE',
-    h1: 'Fast MySQL client for Windows: download checklist',
+    h1: 'MySQL client for Windows: download checklist',
     lead: 'Avoid Electron bloat if you can. Prioritize native feel, safe prod connections, and shortcuts that match your IDE—then download a trial and run your Monday loop.',
     publishedDate: '2026-08-24',
     updatedDate: '2026-10-11',
@@ -434,6 +434,14 @@ export const mysqlWindowsGuide: L = {
         body: 'VloamDb is a MySQL-only desktop client for macOS and Windows: Double-Shift table search, starred databases / groups, production color tags with optional read-only, and local-first data. Trial is full-app for 15 days after sign-in; unlock is one-time $4.99—not an auto-renewing seat.',
       },
     ],
+    sources: [
+      { href: 'https://dev.mysql.com/doc/', label: 'MySQL Reference Manual — official docs' },
+      { href: 'https://www.heidisql.com/', label: 'HeidiSQL — official product page' },
+      { href: 'https://dbeaver.io/', label: 'DBeaver — official product page' },
+      { href: 'https://stackoverflow.com/questions/tagged/mysql+windows', label: 'Stack Overflow — MySQL on Windows' },
+      { href: 'https://www.reddit.com/r/mysql/', label: 'Reddit — r/mysql' },
+      { href: 'https://dba.stackexchange.com/questions/tagged/mysql', label: 'Database Administrators — MySQL' },
+    ],
     faq: [
       {
         q: 'Where do I download VloamDb for Windows?',
@@ -455,11 +463,11 @@ export const mysqlWindowsGuide: L = {
     category: 'articles',
     slug: 'mysql-client-windows',
     order: 30,
-    title: '2026 Windows 上怎么选 MySQL 客户端（含下载试用）| VloamDb',
+    title: '2026 Windows MySQL 客户端怎么选（含下载试用）| VloamDb',
     description:
       'Windows 10/11 MySQL 客户端怎么选：SSH、生产只读、键盘搜表。下载 VloamDb，登录试用 15 天，再一次性解锁。',
     kicker: 'WINDOWS 指南',
-    h1: 'Windows 上选 MySQL 客户端：下载前先看这几条',
+    h1: 'Windows MySQL 客户端：下载前先看这几条',
     lead: '尽量避开臃肿壳。优先原生体验、安全的生产连接、和 IDE 一致的快捷键——再下载试用跑一遍周一早上流程。',
     publishedDate: '2026-08-24',
     updatedDate: '2026-10-11',
@@ -489,6 +497,14 @@ export const mysqlWindowsGuide: L = {
         heading: '在 Windows 上试 VloamDb',
         body: 'VloamDb 是面向 macOS / Windows 的 MySQL 专用桌面客户端：双击 Shift 搜表、收藏库 / 分组、生产颜色标记与可选只读、数据默认本地。登录后全功能试用 15 天；合适再一次性 $4.99 解锁——不是按席位自动续费。',
       },
+    ],
+    sources: [
+      { href: 'https://dev.mysql.com/doc/', label: 'MySQL 官方文档' },
+      { href: 'https://www.heidisql.com/', label: 'HeidiSQL 官方产品页' },
+      { href: 'https://dbeaver.io/', label: 'DBeaver 官方产品页' },
+      { href: 'https://stackoverflow.com/questions/tagged/mysql+windows', label: 'Stack Overflow — MySQL on Windows' },
+      { href: 'https://www.reddit.com/r/mysql/', label: 'Reddit — r/mysql' },
+      { href: 'https://www.zhihu.com/topic/19559430', label: '知乎 — MySQL 话题' },
     ],
     faq: [
       {

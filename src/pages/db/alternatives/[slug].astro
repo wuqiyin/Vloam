@@ -23,7 +23,7 @@ const t = useTranslations(lang);
 const downloads = readSiteDownloads('vloamdb');
 const alternates = contentAlternatePaths(DB_SEO_PAGES, 'alternatives', slug, localePath);
 const native = contentHasNativeLocale(DB_SEO_PAGES, 'alternatives', slug, lang);
-const sameTagRelated = relatedByTag(DB_SEO_PAGES, page, lang, 4, localePath);
+const sameTagRelated = relatedByTag(DB_SEO_PAGES, page, lang, 8, localePath);
 const relatedHrefs = new Set((page.related ?? []).map((l) => l.href));
 const sameTagFiltered = sameTagRelated.filter((l) => !relatedHrefs.has(l.href));
 ---

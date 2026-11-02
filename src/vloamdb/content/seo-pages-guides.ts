@@ -7,11 +7,11 @@ export const mysqlClientRecommendationsGuide: L = {
     category: 'articles',
     slug: 'mysql-client-recommendations',
     order: 1,
-    title: 'Best MySQL Clients in 2026: 6 GUI Tools Compared',
+    title: 'Best MySQL Clients 2026: 6 GUI Tools Compared by Real Work',
     description:
       'Compare Navicat, DBeaver, MySQL Workbench, HeidiSQL, TablePlus, and VloamDb by price, platform, database support, SSH, and daily workflow.',
     kicker: '2026 MYSQL CLIENT GUIDE',
-    h1: 'Best MySQL clients in 2026: choose for your real work',
+    h1: 'Best MySQL clients 2026: choose for your real work',
     lead:
       'There is no single best MySQL client. The right choice depends on whether you need many database engines, modeling tools, a free Windows app, or a short connect → find table → run SQL loop. This guide gives each of six popular tools a fair use case, then shows you how to test them on your own staging database.',
     publishedDate: '2026-09-09',
@@ -117,9 +117,13 @@ export const mysqlClientRecommendationsGuide: L = {
     sources: [
       { href: 'https://www.navicat.com/en/products/navicat-for-mysql', label: 'Navicat for MySQL — official product page' },
       { href: 'https://dbeaver.io/', label: 'DBeaver — official product page' },
+      { href: 'https://dev.mysql.com/doc/', label: 'MySQL Reference Manual — official docs' },
       { href: 'https://dev.mysql.com/downloads/workbench/', label: 'MySQL Workbench — official download page' },
       { href: 'https://www.heidisql.com/', label: 'HeidiSQL — official product page' },
       { href: 'https://tableplus.com/', label: 'TablePlus — official product page' },
+      { href: 'https://stackoverflow.com/questions/tagged/mysql', label: 'Stack Overflow — MySQL tag' },
+      { href: 'https://www.reddit.com/r/mysql/', label: 'Reddit — r/mysql' },
+      { href: 'https://dba.stackexchange.com/questions/tagged/mysql', label: 'Database Administrators — MySQL' },
       { href: 'https://vloam.com/db/', label: 'VloamDb — official product page' },
     ],
     related: [
@@ -134,11 +138,11 @@ export const mysqlClientRecommendationsGuide: L = {
     category: 'articles',
     slug: 'mysql-client-recommendations',
     order: 1,
-    title: '2026 MySQL 客户端推荐：6 款可视化工具怎么选',
+    title: '2026 最佳 MySQL 客户端推荐：6 款可视化工具怎么选',
     description:
       '对比 Navicat、DBeaver、MySQL Workbench、HeidiSQL、TablePlus 与 VloamDb，按价格、平台、多库支持、SSH 和日常体验选择 MySQL 客户端。',
     kicker: '2026 MYSQL 客户端选型',
-    h1: '2026 MySQL 客户端推荐：别选最全的，选每天顺手的',
+    h1: '2026 最佳 MySQL 客户端推荐：别选最全的，选每天顺手的',
     lead:
       '没有一款 MySQL 客户端适合所有人。你可能需要多数据库、建模、免费 Windows 工具，也可能只想更快地连库、找表、跑 SQL。下面不做简单排名，而是说清 6 款常见工具各自适合谁，最后再用一套 30 分钟实测方法帮你做决定。',
     publishedDate: '2026-09-09',
@@ -244,9 +248,13 @@ export const mysqlClientRecommendationsGuide: L = {
     sources: [
       { href: 'https://www.navicat.com.cn/products/navicat-for-mysql', label: 'Navicat for MySQL 官方产品页' },
       { href: 'https://dbeaver.io/', label: 'DBeaver 官方产品页' },
+      { href: 'https://dev.mysql.com/doc/', label: 'MySQL 官方文档' },
       { href: 'https://dev.mysql.com/downloads/workbench/', label: 'MySQL Workbench 官方下载页' },
       { href: 'https://www.heidisql.com/', label: 'HeidiSQL 官方产品页' },
       { href: 'https://tableplus.com/', label: 'TablePlus 官方产品页' },
+      { href: 'https://stackoverflow.com/questions/tagged/mysql', label: 'Stack Overflow — MySQL' },
+      { href: 'https://www.reddit.com/r/mysql/', label: 'Reddit — r/mysql' },
+      { href: 'https://www.zhihu.com/topic/19559430', label: '知乎 — MySQL 话题' },
       { href: 'https://vloam.com/zh/db/', label: 'VloamDb 官方产品页' },
     ],
     related: [

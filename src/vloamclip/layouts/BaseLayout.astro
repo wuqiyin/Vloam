@@ -12,6 +12,7 @@ interface Props {
   faq?: readonly { q: string; a: string }[];
   alternatePaths?: Partial<Record<Locale, string>>;
   hideNav?: boolean;
+  dateModified?: string;
   article?: {
     datePublished: string;
     dateModified?: string;
@@ -30,15 +31,25 @@ const {
   title = t.meta.title,
   description = t.meta.description,
   noindex = false,
-  faq: faqItems = [],
-  alternatePaths,
-  hideNav = false,
+  faq: faqItems,
+  dateModified,
   article,
-  howTo,
 } = Astro.props;
+
+const faq =
+  faqItems && faqItems.length > 0
+    ? faqItems
+    : undefined;
 ---
 
-<Layout lang={lang} title={title} description={description}>
+<Layout
+  lang={lang}
+  title={title}
+  description={description}
+  noindex={noindex}
+  faq={faq}
+  dateModified={dateModified}
+>
   <div class="product-page-body">
     <slot />
   </div>

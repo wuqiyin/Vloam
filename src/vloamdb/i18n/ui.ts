@@ -108,9 +108,9 @@ const en =
           label: 'Navicat alternative',
         },
       ],
-      featuredTitle: 'Guides worth reading next',
+      featuredTitle: 'Articles worth reading next',
       featuredBody: 'Six high-intent pages that answer how people actually search for a MySQL client.',
-      featuredMore: 'Browse all guides',
+      featuredMore: 'Browse all articles',
       featured: [
         {
           href: 'mysql-client/',
@@ -541,9 +541,9 @@ const zh =
           label: 'Navicat 替代',
         },
       ],
-      featuredTitle: '值得继续读的指南',
+      featuredTitle: '值得继续读的文章',
       featuredBody: '六篇对准真实搜索意图的高转化页面。',
-      featuredMore: '查看全部指南',
+      featuredMore: '查看全部文章',
       featured: [
         {
           href: 'mysql-client/',

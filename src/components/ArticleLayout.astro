@@ -21,9 +21,12 @@ const {
   contactTitle,
   contactText,
 } = Astro.props;
+
+const leaf = Astro.url.pathname.replace(/^\/([a-z]{2}\/)?/, '').replace(/\/$/, '');
+const noindex = leaf === 'privacy' || leaf === 'terms';
 ---
 
-<Layout lang={lang} title={title} description={subtitle}>
+<Layout lang={lang} title={title} description={subtitle} noindex={noindex}>
   <div class="container article-page">
     <header class="article-header">
       {label && <span class="section-label">{label}</span>}
