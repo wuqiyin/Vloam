@@ -1,5 +1,6 @@
 ---
 import type { ContentPageData } from './types';
+import { isLocale } from '../../i18n/config';
 import { ogImagePathFromPagePath } from '../page-paths';
 
 export type ContentPageLabels = {
@@ -46,7 +47,8 @@ const {
   downloadWin,
   sameTagRelated = [],
 } = Astro.props;
-const pathLocale = Astro.url.pathname.match(/^\/([a-z]{2})\//)?.[1];
+const firstSeg = Astro.url.pathname.split('/').filter(Boolean)[0];
+const pathLocale = firstSeg && isLocale(firstSeg) ? firstSeg : undefined;
 const homeHref = propHomeHref ?? (pathLocale ? `/${pathLocale}/clip/` : '/clip/');
 /** Product base path ending with `/` — e.g. `/db/`, `/zh/db/`, `/clip/`. */
 const productBase = homeHref.endsWith('/') ? homeHref : `${homeHref}/`;
@@ -79,8 +81,11 @@ const resolveRelatedHref = (href: string) => {
   if (href.startsWith('http') || href.startsWith('#')) return href;
   // Already product-prefixed absolute path.
   if (href.includes(`/${productPrefix}/`)) return href;
-  const clean = href
-    .replace(/^\/([a-z]{2}\/)?/, '')
+  const hrefParts = href.split('/').filter(Boolean);
+  const withoutLocale =
+    hrefParts[0] && isLocale(hrefParts[0]) ? hrefParts.slice(1) : hrefParts;
+  const clean = withoutLocale
+    .join('/')
     .replace(/^(clip|db)\//, '')
     .replace(/\/$/, '');
   if (productPrefix === 'clip') {

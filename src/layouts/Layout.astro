@@ -1,5 +1,5 @@
 ---
-import { locales, localeTags, ogLocales, defaultLocale, type Locale } from '../i18n/config';
+import { locales, localeTags, ogLocales, defaultLocale, isLocale, type Locale } from '../i18n/config';
 import { useTranslations } from '../i18n/translations';
 import { useTranslations as useClipTranslations, localePath as clipLocalePath } from '../vloamclip/i18n/ui';
 import { useTranslations as useDbTranslations, localePath as dbLocalePath } from '../vloamdb/i18n/ui';
@@ -32,8 +32,10 @@ const pageDesc = description ?? t.meta.description;
 
 const siteUrl = "https://vloam.com";
 
-// Derive current page segment (e.g. '', 'about', 'security')
-const pathname = Astro.url.pathname.replace(/^\/([a-z]{2}\/)?/, '').replace(/\/$/, '');
+// Derive current page segment (e.g. '', 'about', 'db', 'clip/articles').
+// Must use real locale set — naive `/xx/` stripping treats `/db/` as a locale.
+const pathParts = Astro.url.pathname.split('/').filter(Boolean);
+const pathname = (pathParts[0] && isLocale(pathParts[0]) ? pathParts.slice(1) : pathParts).join('/');
 const pageSuffix = pathname ? `${pathname}/` : '';
 
 const isLegalPage = pathname === 'privacy' || pathname === 'terms';
