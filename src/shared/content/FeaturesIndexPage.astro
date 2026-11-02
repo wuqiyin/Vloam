@@ -39,6 +39,13 @@ const formatDate = (value: string) =>
 
 <main class="features-index" data-variant={variant}>
   <div class="features-index__inner">
+    {
+      variant === 'guides' && (
+        <nav class="features-index__breadcrumb" aria-label="Breadcrumb">
+          <a href={homeHref} class="breadcrumb-back">← {isZh ? '返回 VloamClip 首页' : 'Back to VloamClip Home'}</a>
+        </nav>
+      )
+    }
     <h1>{heading}</h1>
     <p class="features-index__lead">{lead}</p>
 
@@ -105,6 +112,26 @@ const formatDate = (value: string) =>
     max-width: var(--shell, 70rem);
     margin: 0 auto;
     padding-inline: var(--gutter, 1.25rem);
+  }
+
+  .features-index__breadcrumb {
+    margin-bottom: 1.25rem;
+  }
+
+  .breadcrumb-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--muted, #5c6a7c);
+    font-family: var(--mono, ui-monospace, monospace);
+    font-size: 0.82rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .breadcrumb-back:hover {
+    color: #059669;
   }
 
   .features-index h1 {

@@ -42,6 +42,7 @@ const termsUrl = lang === defaultLocale ? "/terms/" : `/${lang}/terms/`;
 const isClip = pathname === 'clip' || pathname.startsWith('clip/');
 const clipT = isClip ? useClipTranslations(lang) : null;
 const clipHomeHref = isClip ? clipLocalePath(lang) : clipUrl;
+const clipFeaturesHref = isClip ? `${clipHomeHref}#features` : `${clipUrl}#features`;
 const clipArticlesHref = isClip ? clipLocalePath(lang, 'articles/') : '';
 const changelogHref = isClip ? clipLocalePath(lang, 'changelog/') : '';
 const downloadHref = `${clipHomeHref}#get`;
@@ -193,20 +194,13 @@ const structuredData = {
     <header class="site-header">
       <div class="container header-inner">
         {isClip && clipT ? (
-          <div class="brand-contextual">
-            <a href={homeUrl} class="brand-parent" title="Vloam Home">
-              <img src="/favicon.svg" alt="Vloam Logo" width="22" height="22" />
-              <span class="brand-parent-name">Vloam</span>
-            </a>
-            <span class="brand-divider" aria-hidden="true">/</span>
-            <a href={clipHomeHref} class="brand-product" title="VloamClip">
-              <span class="product-icon-wrap">
-                <img src="/appicon.png" alt="VloamClip Icon" width="18" height="18" class="product-icon" />
-              </span>
-              <span class="product-title">Clip</span>
-              <span class="product-badge">v1.1.5</span>
-            </a>
-          </div>
+          <a href={clipHomeHref} class="brand-product" title="VloamClip">
+            <span class="product-icon-wrap">
+              <img src="/appicon.png" alt="VloamClip Icon" width="20" height="20" class="product-icon" />
+            </span>
+            <span class="product-title">VloamClip</span>
+            <span class="product-badge">v1.1.5</span>
+          </a>
         ) : (
           <a href={homeUrl} class="brand">
             <img src="/favicon.svg" alt="Vloam Logo" width="32" height="32" />
@@ -218,6 +212,7 @@ const structuredData = {
           <nav class="nav-links" id="siteNav">
             {isClip && clipT ? (
               <>
+                <a href={clipFeaturesHref}>{clipT.nav.features}</a>
                 <a href={clipArticlesHref} class:list={[{ "is-active": isClipArticles }]}>{clipT.nav.guides}</a>
                 <a href={changelogHref} class:list={[{ "is-active": isChangelog }]}>{clipT.nav.changelog}</a>
               </>

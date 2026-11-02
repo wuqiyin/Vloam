@@ -32,13 +32,14 @@ interface Props {
   downloadWin: string;
 }
 
-const { page, labels, siteName, downloadMac, downloadWin } = Astro.props;
+const { page, homeHref: propHomeHref, labels, siteName, downloadMac, downloadWin } = Astro.props;
+const pathLocale = Astro.url.pathname.match(/^\/([a-z]{2})\//)?.[1];
+const homeHref = propHomeHref ?? (pathLocale ? `/${pathLocale}/clip/` : '/clip/');
 const isCompare = page.category === 'alternatives';
 const isArticle = page.category === 'guides' || page.category === 'articles';
 const isFeature = page.category === 'features';
 const hasArticleMeta = Boolean(page.author || page.publishedDate || page.updatedDate || page.readingMinutes);
 const hasLongArticle = isArticle && page.sections.length >= 4;
-const pathLocale = Astro.url.pathname.match(/^\/([a-z]{2})\//)?.[1];
 const isZh = pathLocale === 'zh';
 const ContentRoot = isArticle ? 'article' : 'div';
 const articlesIndexHref = pathLocale ? `/${pathLocale}/clip/articles/` : '/clip/articles/';
@@ -95,8 +96,12 @@ const resolveRelatedHref = (href: string) => {
     <header class="content-page__header">
       {
         isArticle && (
-          <nav class="content-page__breadcrumb" aria-label={isZh ? '文章位置' : 'Article location'}>
-            <a href={articlesIndexHref}>← {isZh ? '全部文章' : 'All articles'}</a>
+          <nav class="content-page__breadcrumb" aria-label={isZh ? '文章导航' : 'Breadcrumbs'}>
+            <a href={homeHref} class="breadcrumb-item">VloamClip</a>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <a href={articlesIndexHref} class="breadcrumb-item">{isZh ? '全部文章' : 'Articles'}</a>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current">{page.h1 || (isZh ? '正文' : 'Guide')}</span>
           </nav>
         )
       }
@@ -288,6 +293,11 @@ const resolveRelatedHref = (href: string) => {
             <p>{labels.midCtaSub}</p>
           </div>
           <div class="content-page__cta content-page__cta--inline">
+            {isArticle && (
+              <a class="btn btn--explore" href={homeHref}>
+                {isZh ? '了解产品特性 →' : 'Explore VloamClip →'}
+              </a>
+            )}
             <a class="btn" data-download="mac" href={downloadMac} rel="noopener noreferrer">
               {labels.downloadMac}
             </a>
@@ -373,6 +383,11 @@ const resolveRelatedHref = (href: string) => {
             {isArticle && <span>{labels.midCtaSub}</span>}
           </div>
           <div class="content-page__cta content-page__cta--inline">
+            {isArticle && (
+              <a class="btn btn--explore" href={homeHref}>
+                {isZh ? '了解产品特性 →' : 'Explore VloamClip →'}
+              </a>
+            )}
             <a class="btn" data-download="mac" href={downloadMac} rel="noopener noreferrer">
               {labels.downloadMac}
             </a>
@@ -405,19 +420,38 @@ const resolveRelatedHref = (href: string) => {
   }
 
   .content-page__breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
     margin-bottom: 1.5rem;
+    font-family: var(--mono, ui-monospace, monospace);
+    font-size: 0.8rem;
   }
 
   .content-page__breadcrumb a {
     color: var(--muted, #5c6a7c);
-    font-family: var(--mono, ui-monospace, monospace);
-    font-size: 0.78rem;
     font-weight: 550;
     text-decoration: none;
+    transition: color 0.15s ease;
   }
 
   .content-page__breadcrumb a:hover {
-    color: var(--accent, #3d6eb5);
+    color: #059669;
+  }
+
+  .content-page__breadcrumb .breadcrumb-sep {
+    color: #cbd5e1;
+    user-select: none;
+    font-size: 0.75rem;
+  }
+
+  .content-page__breadcrumb .breadcrumb-current {
+    color: #94a3b8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 320px;
   }
 
   .content-page__reading-progress {
@@ -1047,6 +1081,18 @@ const resolveRelatedHref = (href: string) => {
 
   .content-page .btn:hover {
     background: var(--accent-hover, #315c9a);
+  }
+
+  .content-page .btn--explore {
+    background: #ecfdf5;
+    color: #059669;
+    border-color: #a7f3d0;
+  }
+
+  .content-page .btn--explore:hover {
+    background: #d1fae5;
+    color: #047857;
+    border-color: #6ee7b7;
   }
 
   .content-page .btn--ghost {
