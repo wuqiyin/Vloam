@@ -36,7 +36,6 @@ export interface Translation {
     products: string;
     specs: string;
     radar: string;
-    notes: string;
     security: string;
     about: string;
     faq: string;
@@ -79,12 +78,6 @@ export interface Translation {
     title: string;
     subtitle: string;
     items: ReleaseItem[];
-  };
-  articlesSection: {
-    label: string;
-    title: string;
-    subtitle: string;
-    readMore: string;
   };
   securitySection: {
     label: string;
@@ -194,7 +187,6 @@ const en: Translation = {
     products: 'Software & Tools',
     specs: 'Specifications',
     radar: 'Release Radar',
-    notes: 'Articles',
     security: 'Security & Privacy',
     about: 'About Studio',
     faq: 'FAQ',
@@ -410,12 +402,6 @@ const en: Translation = {
       },
     ],
   },
-  articlesSection: {
-    label: 'Publications & Insights',
-    title: 'Articles & Architectural Notes',
-    subtitle: 'Deep dives into local-first computing, hardware enclave security, and client-side ephemeral sandboxing.',
-    readMore: 'Read Essay →',
-  },
   securitySection: {
     label: 'Trust & Architecture',
     title: 'Local-First Security Manifesto',
@@ -618,7 +604,6 @@ const zh: Translation = {
     products: '软件与工具',
     specs: '技术参数',
     radar: '更新动态',
-    notes: '技术文章',
     security: '安全与隐私',
     about: '关于 Vloam',
     faq: '常见问题',
@@ -834,12 +819,6 @@ const zh: Translation = {
       },
     ],
   },
-  articlesSection: {
-    label: '思考与沉淀',
-    title: '技术文章',
-    subtitle: '分享桌面端原生开发、数据安全与 Web 实践中的思考与经验。',
-    readMore: '阅读全文 →',
-  },
   securitySection: {
     label: '安全与隐私',
     title: '数据安全与隐私设计',
@@ -1044,7 +1023,6 @@ const es: Translation = {
     products: 'Productos',
     specs: 'Especificaciones',
     radar: 'Actualizaciones',
-    notes: 'Notas de ingeniería',
     security: 'Seguridad',
     about: 'Acerca de',
     faq: 'FAQ',
@@ -1062,7 +1040,6 @@ const fr: Translation = {
     products: 'Produits',
     specs: 'Spécifications',
     radar: 'Versions',
-    notes: 'Notes techniques',
     security: 'Sécurité',
     about: 'À propos',
     faq: 'FAQ',

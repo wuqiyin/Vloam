@@ -35,7 +35,6 @@ const kinkUrl = lang === defaultLocale ? "https://kinktest.vloam.com/" : `https:
 const homeUrl = lang === defaultLocale ? "/" : `/${lang}/`;
 const aboutUrl = lang === defaultLocale ? "/about/" : `/${lang}/about/`;
 const securityUrl = lang === defaultLocale ? "/security/" : `/${lang}/security/`;
-const articlesUrl = lang === defaultLocale ? "/articles/" : `/${lang}/articles/`;
 const privacyUrl = lang === defaultLocale ? "/privacy/" : `/${lang}/privacy/`;
 const termsUrl = lang === defaultLocale ? "/terms/" : `/${lang}/terms/`;
 
@@ -220,7 +219,6 @@ const structuredData = {
               <>
                 <a href={clipUrl}>VloamClip</a>
                 <a href={dbUrl} target="_blank" rel="noopener">VloamDb</a>
-                <a href={articlesUrl}>{t.nav.notes}</a>
                 <a href={aboutUrl}>{t.nav.about}</a>
               </>
             )}
@@ -328,7 +326,6 @@ const structuredData = {
             <div class="footer-col">
               <h5>{t.footer.trustTitle}</h5>
               <ul>
-                <li><a href={articlesUrl}>{t.nav.notes}</a></li>
                 <li><a href={securityUrl}>{t.footer.security}</a></li>
                 <li><a href={aboutUrl}>{t.footer.about}</a></li>
                 <li><a href={privacyUrl}>{t.footer.privacy}</a></li>
