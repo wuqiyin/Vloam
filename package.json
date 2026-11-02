@@ -16,6 +16,8 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.3",
+    "@emnapi/core": "1.11.3",
+    "@emnapi/runtime": "1.11.3",
     "@jdevalk/astro-seo-graph": "^2.2.0",
     "astro": "^7.1.2",
     "sharp": "^0.35.5"
