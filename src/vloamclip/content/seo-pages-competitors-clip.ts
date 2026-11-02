@@ -84,8 +84,8 @@ export const clipclipPage: L = {
     ],
     peerLinks: clipPeerLinks('en', 'clipclip'),
     related: [
-      { href: '/features/paste-queue/', label: 'Paste queue' },
-      { href: '/guides/clipboard-manager-windows/', label: 'Windows clipboard guide' },
+      { href: '/clip/features/paste-queue/', label: 'Paste queue' },
+      { href: '/clip/articles/clipboard-manager-windows/', label: 'Windows clipboard guide' },
     ],
   },
   zh: {
@@ -145,8 +145,8 @@ export const clipclipPage: L = {
     ],
     peerLinks: clipPeerLinks('zh', 'clipclip'),
     related: [
-      { href: '/zh/features/paste-queue/', label: '粘贴队列' },
-      { href: '/zh/guides/clipboard-manager-windows/', label: 'Windows 剪贴板指南' },
+      { href: '/zh/clip/features/paste-queue/', label: '粘贴队列' },
+      { href: '/zh/clip/articles/clipboard-manager-windows/', label: 'Windows 剪贴板指南' },
     ],
   },
 };
@@ -216,8 +216,8 @@ export const copyqPage: L = {
     ],
     peerLinks: clipPeerLinks('en', 'copyq'),
     related: [
-      { href: '/features/clipboard-history/', label: 'Clipboard history search' },
-      { href: '/alternatives/ditto/', label: 'Ditto alternative' },
+      { href: '/clip/features/clipboard-history/', label: 'Clipboard history search' },
+      { href: '/clip/alternatives/ditto/', label: 'Ditto alternative' },
     ],
   },
   zh: {
@@ -277,8 +277,8 @@ export const copyqPage: L = {
     ],
     peerLinks: clipPeerLinks('zh', 'copyq'),
     related: [
-      { href: '/zh/features/clipboard-history/', label: '历史搜索' },
-      { href: '/zh/alternatives/ditto/', label: 'Ditto 替代' },
+      { href: '/zh/clip/features/clipboard-history/', label: '历史搜索' },
+      { href: '/zh/clip/alternatives/ditto/', label: 'Ditto 替代' },
     ],
   },
 };

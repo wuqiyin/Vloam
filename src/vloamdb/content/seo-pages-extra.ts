@@ -73,10 +73,10 @@ export const mysqlClientMacGuide: L = {
       },
     ],
     related: [
-      { href: '/mysql-client/', label: 'MySQL client hub & downloads' },
+      { href: '/db/mysql-client/', label: 'MySQL client hub & downloads' },
       { href: '/db/articles/mysql-client-recommendations/', label: 'Best MySQL clients compared' },
-      { href: '/alternatives/navicat/', label: 'Navicat alternative' },
-      { href: '/changelog/', label: 'Release notes' },
+      { href: '/db/alternatives/navicat/', label: 'Navicat alternative' },
+      { href: '/db/changelog/', label: 'Release notes' },
     ],
   },
   zh: {
@@ -145,10 +145,10 @@ export const mysqlClientMacGuide: L = {
       },
     ],
     related: [
-      { href: '/zh/mysql-client/', label: 'MySQL 客户端选型与下载' },
+      { href: '/zh/db/mysql-client/', label: 'MySQL 客户端选型与下载' },
       { href: '/zh/db/articles/mysql-client-recommendations/', label: '6 款 MySQL 客户端对比' },
-      { href: '/zh/alternatives/navicat/', label: 'Navicat 替代' },
-      { href: '/zh/changelog/', label: '更新日志' },
+      { href: '/zh/db/alternatives/navicat/', label: 'Navicat 替代' },
+      { href: '/zh/db/changelog/', label: '更新日志' },
     ],
   },
 };

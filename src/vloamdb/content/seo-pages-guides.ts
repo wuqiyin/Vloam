@@ -127,11 +127,11 @@ export const mysqlClientRecommendationsGuide: L = {
       { href: 'https://vloam.com/db/', label: 'VloamDb — official product page' },
     ],
     related: [
-      { href: '/alternatives/navicat/', label: 'Navicat alternative for MySQL' },
-      { href: '/alternatives/dbeaver/', label: 'DBeaver alternative for MySQL' },
+      { href: '/db/alternatives/navicat/', label: 'Navicat alternative for MySQL' },
+      { href: '/db/alternatives/dbeaver/', label: 'DBeaver alternative for MySQL' },
       { href: '/db/articles/mysql-client-mac/', label: 'How to choose a MySQL client for Mac' },
       { href: '/db/articles/mysql-client-windows/', label: 'How to choose a MySQL client for Windows' },
-      { href: '/features/production-readonly/', label: 'Production read-only connections' },
+      { href: '/db/features/production-readonly/', label: 'Production read-only connections' },
     ],
   },
   zh: {
@@ -258,11 +258,11 @@ export const mysqlClientRecommendationsGuide: L = {
       { href: 'https://vloam.com/zh/db/', label: 'VloamDb 官方产品页' },
     ],
     related: [
-      { href: '/zh/alternatives/navicat/', label: 'Navicat 替代方案' },
-      { href: '/zh/alternatives/dbeaver/', label: 'DBeaver 替代方案' },
+      { href: '/zh/db/alternatives/navicat/', label: 'Navicat 替代方案' },
+      { href: '/zh/db/alternatives/dbeaver/', label: 'DBeaver 替代方案' },
       { href: '/zh/db/articles/mysql-client-mac/', label: 'Mac MySQL 客户端选型' },
       { href: '/zh/db/articles/mysql-client-windows/', label: 'Windows MySQL 客户端选型' },
-      { href: '/zh/features/production-readonly/', label: 'MySQL 生产库只读连接' },
+      { href: '/zh/db/features/production-readonly/', label: 'MySQL 生产库只读连接' },
     ],
   },
 };

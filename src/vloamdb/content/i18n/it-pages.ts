@@ -100,15 +100,15 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/features/shift-search/",
+        href: "/it/db/features/shift-search/",
         label: "Ricerca tabelle con doppio Shift",
       },
       {
-        href: "/it/features/sql-console/",
+        href: "/it/db/features/sql-console/",
         label: "Console SQL e script",
       },
       {
-        href: "/it/features/production-readonly/",
+        href: "/it/db/features/production-readonly/",
         label: "Modalità sola lettura in produzione",
       },
       {
@@ -154,19 +154,19 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/features/starred-databases/",
+        href: "/it/db/features/starred-databases/",
         label: "Database preferiti",
       },
       {
-        href: "/it/features/sql-console/",
+        href: "/it/db/features/sql-console/",
         label: "Console SQL",
       },
       {
-        href: "/it/features/themes-and-shortcuts/",
+        href: "/it/db/features/themes-and-shortcuts/",
         label: "Temi e scorciatoie",
       },
       {
-        href: "/it/features/production-readonly/",
+        href: "/it/db/features/production-readonly/",
         label: "Sola lettura in produzione",
       },
     ],
@@ -196,15 +196,15 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/features/connections/",
+        href: "/it/db/features/connections/",
         label: "Connessioni e SSH",
       },
       {
-        href: "/it/features/shift-search/",
+        href: "/it/db/features/shift-search/",
         label: "Ricerca con doppio Shift",
       },
       {
-        href: "/it/features/results-grid/",
+        href: "/it/db/features/results-grid/",
         label: "Griglia risultati",
       },
     ],
@@ -231,15 +231,15 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/features/production-readonly/",
+        href: "/it/db/features/production-readonly/",
         label: "Sola lettura in produzione",
       },
       {
-        href: "/it/features/starred-databases/",
+        href: "/it/db/features/starred-databases/",
         label: "Database preferiti",
       },
       {
-        href: "/it/features/sql-console/",
+        href: "/it/db/features/sql-console/",
         label: "Console SQL",
       },
     ],
@@ -265,15 +265,15 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/features/shift-search/",
+        href: "/it/db/features/shift-search/",
         label: "Ricerca con doppio Shift",
       },
       {
-        href: "/it/features/connections/",
+        href: "/it/db/features/connections/",
         label: "Connessioni e SSH",
       },
       {
-        href: "/it/features/sql-console/",
+        href: "/it/db/features/sql-console/",
         label: "Console SQL",
       },
     ],
@@ -304,15 +304,15 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/features/results-grid/",
+        href: "/it/db/features/results-grid/",
         label: "Griglia risultati",
       },
       {
-        href: "/it/features/themes-and-shortcuts/",
+        href: "/it/db/features/themes-and-shortcuts/",
         label: "Temi e scorciatoie",
       },
       {
-        href: "/it/features/shift-search/",
+        href: "/it/db/features/shift-search/",
         label: "Ricerca con doppio Shift",
       },
     ],
@@ -347,15 +347,15 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/features/sql-console/",
+        href: "/it/db/features/sql-console/",
         label: "Console SQL",
       },
       {
-        href: "/it/features/import-export/",
+        href: "/it/db/features/import-export/",
         label: "Import ed export",
       },
       {
-        href: "/it/features/shift-search/",
+        href: "/it/db/features/shift-search/",
         label: "Ricerca con doppio Shift",
       },
     ],
@@ -380,15 +380,15 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/features/results-grid/",
+        href: "/it/db/features/results-grid/",
         label: "Griglia risultati",
       },
       {
-        href: "/it/features/production-readonly/",
+        href: "/it/db/features/production-readonly/",
         label: "Sola lettura in produzione",
       },
       {
-        href: "/it/features/sql-console/",
+        href: "/it/db/features/sql-console/",
         label: "Console SQL",
       },
     ],
@@ -413,15 +413,15 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/features/shift-search/",
+        href: "/it/db/features/shift-search/",
         label: "Ricerca con doppio Shift",
       },
       {
-        href: "/it/features/sql-console/",
+        href: "/it/db/features/sql-console/",
         label: "Console SQL",
       },
       {
-        href: "/it/features/connections/",
+        href: "/it/db/features/connections/",
         label: "Connessioni e SSH",
       },
     ],
@@ -465,11 +465,11 @@ export const itPages: Record<string, ContentPageData> = {
         label: "Confronto dei migliori client MySQL",
       },
       {
-        href: "/it/alternatives/navicat/",
+        href: "/it/db/alternatives/navicat/",
         label: "Alternativa a Navicat",
       },
       {
-        href: "/it/changelog/",
+        href: "/it/db/changelog/",
         label: "Note di rilascio",
       },
     ],
@@ -553,7 +553,7 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/alternatives/navicat/",
+        href: "/it/db/alternatives/navicat/",
         label: "Alternativa a Navicat",
       },
       {
@@ -634,11 +634,11 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/alternatives/tableplus/",
+        href: "/it/db/alternatives/tableplus/",
         label: "Alternativa a TablePlus",
       },
       {
-        href: "/it/features/shift-search/",
+        href: "/it/db/features/shift-search/",
         label: "Ricerca con doppio Shift",
       },
     ],
@@ -727,7 +727,7 @@ export const itPages: Record<string, ContentPageData> = {
         label: "Client MySQL per Windows",
       },
       {
-        href: "/it/features/shift-search/",
+        href: "/it/db/features/shift-search/",
         label: "Ricerca con doppio Shift",
       },
     ],
@@ -822,7 +822,7 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/features/shift-search/",
+        href: "/it/db/features/shift-search/",
         label: "Ricerca tabelle con doppio Shift",
       },
       {
@@ -906,7 +906,7 @@ export const itPages: Record<string, ContentPageData> = {
         label: "Client MySQL per Windows",
       },
       {
-        href: "/it/alternatives/dbeaver/",
+        href: "/it/db/alternatives/dbeaver/",
         label: "Alternativa a DBeaver",
       },
     ],
@@ -974,7 +974,7 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/alternatives/mysql-workbench/",
+        href: "/it/db/alternatives/mysql-workbench/",
         label: "Alternativa a MySQL Workbench",
       },
       {
@@ -1023,7 +1023,7 @@ export const itPages: Record<string, ContentPageData> = {
         label: "Client MySQL per Mac",
       },
       {
-        href: "/it/alternatives/dbeaver/",
+        href: "/it/db/alternatives/dbeaver/",
         label: "Alternativa a DBeaver",
       },
     ],
@@ -1154,11 +1154,11 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/it/alternatives/navicat/",
+        href: "/it/db/alternatives/navicat/",
         label: "Alternativa a Navicat per MySQL",
       },
       {
-        href: "/it/alternatives/dbeaver/",
+        href: "/it/db/alternatives/dbeaver/",
         label: "Alternativa a DBeaver per MySQL",
       },
       {
@@ -1170,7 +1170,7 @@ export const itPages: Record<string, ContentPageData> = {
         label: "Come scegliere un client MySQL per Windows",
       },
       {
-        href: "/it/features/production-readonly/",
+        href: "/it/db/features/production-readonly/",
         label: "Connessioni di produzione in sola lettura",
       },
     ],

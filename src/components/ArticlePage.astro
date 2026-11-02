@@ -52,10 +52,28 @@ const formatDate = (value: string) =>
     timeZone: 'UTC',
   }).format(new Date(`${value}T00:00:00Z`));
 
-// Merge related links
-const uniqueRelated = [...(page.related ?? []), ...sameTagRelated].filter(
-  (item, idx, arr) => arr.findIndex((x) => x.href === item.href) === idx,
-);
+/** Absolutize internal related links under the product prefix (`/db/…` or `/clip/…`). */
+function resolveInternalHref(href: string): string {
+  if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('#')) return href;
+
+  const parts = href.split('/').filter(Boolean);
+  const withoutLocale = parts[0] && isLocale(parts[0]) ? parts.slice(1) : parts;
+  let clean = withoutLocale.join('/').replace(/^(clip|db)\//, '').replace(/\/$/, '');
+
+  // Clip only ships articles (+ changelog/home); legacy feature/compare paths → home.
+  if (productPrefix === 'clip') {
+    if (clean.startsWith('guides/')) clean = `articles/${clean.slice('guides/'.length)}`;
+    if (clean.startsWith('features/') || clean.startsWith('alternatives/') || clean === 'clipboard-manager') {
+      return `${productBase}#features`;
+    }
+  }
+
+  return `${productBase}${clean ? `${clean}/` : ''}`;
+}
+
+const uniqueRelated = [...(page.related ?? []), ...sameTagRelated]
+  .map((item) => ({ ...item, href: resolveInternalHref(item.href) }))
+  .filter((item, idx, arr) => arr.findIndex((x) => x.href === item.href) === idx);
 
 const themeClass = isDb ? 'article-theme--db' : 'article-theme--clip';
 ---

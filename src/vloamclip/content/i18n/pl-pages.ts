@@ -340,12 +340,12 @@ export const plPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinks('system-clipboard'),
     related: [
-      { href: '/pl/guides/clipboard-beyond-system/', label: 'Gdy schowek systemowy nie wystarcza' },
-      { href: '/pl/features/paste-queue/', label: 'Kolejka wklejania' },
-      { href: '/pl/features/clipboard-history/', label: 'Wyszukiwanie historii schowka' },
-      { href: '/pl/features/favorites/', label: 'Ulubione' },
-      { href: '/pl/features/privacy/', label: 'Prywatność i wykluczenia' },
-      { href: '/pl/guides/clipboard-manager-mac/', label: 'Menadżer schowka na Macu' },
+      { href: '/pl/clip/articles/clipboard-beyond-system/', label: 'Gdy schowek systemowy nie wystarcza' },
+      { href: '/pl/clip/features/paste-queue/', label: 'Kolejka wklejania' },
+      { href: '/pl/clip/features/clipboard-history/', label: 'Wyszukiwanie historii schowka' },
+      { href: '/pl/clip/features/favorites/', label: 'Ulubione' },
+      { href: '/pl/clip/features/privacy/', label: 'Prywatność i wykluczenia' },
+      { href: '/pl/clip/articles/clipboard-manager-mac/', label: 'Menadżer schowka na Macu' },
     ],
   },
   'alternatives/paste': {
@@ -408,9 +408,9 @@ export const plPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinks('paste'),
     related: [
-      { href: '/pl/alternatives/system-clipboard/', label: 'vs schowek systemowy' },
-      { href: '/pl/features/paste-queue/', label: 'Kolejka wklejania' },
-      { href: '/pl/features/favorites/', label: 'Ulubione' },
+      { href: '/pl/clip/alternatives/system-clipboard/', label: 'vs schowek systemowy' },
+      { href: '/pl/clip/features/paste-queue/', label: 'Kolejka wklejania' },
+      { href: '/pl/clip/features/favorites/', label: 'Ulubione' },
     ],
   },
   'alternatives/ditto': {
@@ -470,8 +470,8 @@ export const plPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinks('ditto'),
     related: [
-      { href: '/pl/guides/clipboard-manager-windows/', label: 'Przewodnik menadżera schowka Windows' },
-      { href: '/pl/features/clipboard-history/', label: 'Wyszukiwanie historii' },
+      { href: '/pl/clip/articles/clipboard-manager-windows/', label: 'Przewodnik menadżera schowka Windows' },
+      { href: '/pl/clip/features/clipboard-history/', label: 'Wyszukiwanie historii' },
     ],
   },
   'alternatives/clipclip': {
@@ -522,8 +522,8 @@ export const plPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinks('clipclip'),
     related: [
-      { href: '/pl/features/paste-queue/', label: 'Kolejka wklejania' },
-      { href: '/pl/guides/clipboard-manager-windows/', label: 'Przewodnik schowka Windows' },
+      { href: '/pl/clip/features/paste-queue/', label: 'Kolejka wklejania' },
+      { href: '/pl/clip/articles/clipboard-manager-windows/', label: 'Przewodnik schowka Windows' },
     ],
   },
   'alternatives/copyq': {
@@ -574,8 +574,8 @@ export const plPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinks('copyq'),
     related: [
-      { href: '/pl/features/clipboard-history/', label: 'Wyszukiwanie historii schowka' },
-      { href: '/pl/alternatives/ditto/', label: 'Alternatywa dla Ditto' },
+      { href: '/pl/clip/features/clipboard-history/', label: 'Wyszukiwanie historii schowka' },
+      { href: '/pl/clip/alternatives/ditto/', label: 'Alternatywa dla Ditto' },
     ],
   },
   'guides/clipboard-beyond-system': {
@@ -674,12 +674,12 @@ export const plPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/pl/alternatives/system-clipboard/', label: 'Schowek systemowy vs menadżer' },
-      { href: '/pl/guides/clipboard-manager-mac/', label: 'Przewodnik schowka na Macu' },
-      { href: '/pl/guides/clipboard-manager-windows/', label: 'Przewodnik schowka Windows' },
-      { href: '/pl/features/clipboard-history/', label: 'Przeszukiwalna historia' },
-      { href: '/pl/features/paste-queue/', label: 'Kolejka wklejania' },
-      { href: '/pl/features/privacy/', label: 'Prywatność i wykluczenia' },
+      { href: '/pl/clip/alternatives/system-clipboard/', label: 'Schowek systemowy vs menadżer' },
+      { href: '/pl/clip/articles/clipboard-manager-mac/', label: 'Przewodnik schowka na Macu' },
+      { href: '/pl/clip/articles/clipboard-manager-windows/', label: 'Przewodnik schowka Windows' },
+      { href: '/pl/clip/features/clipboard-history/', label: 'Przeszukiwalna historia' },
+      { href: '/pl/clip/features/paste-queue/', label: 'Kolejka wklejania' },
+      { href: '/pl/clip/features/privacy/', label: 'Prywatność i wykluczenia' },
     ],
   },
   'guides/clipboard-manager-mac': {
@@ -712,8 +712,8 @@ export const plPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/pl/guides/clipboard-beyond-system/', label: 'Gdy schowek systemowy nie wystarcza' },
-      { href: '/pl/alternatives/system-clipboard/', label: 'Poza schowkiem systemowym' },
+      { href: '/pl/clip/articles/clipboard-beyond-system/', label: 'Gdy schowek systemowy nie wystarcza' },
+      { href: '/pl/clip/alternatives/system-clipboard/', label: 'Poza schowkiem systemowym' },
       { href: '/pl/changelog/', label: 'Informacje o wydaniach' },
     ],
   },
@@ -747,9 +747,9 @@ export const plPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/pl/guides/clipboard-beyond-system/', label: 'Gdy schowek systemowy nie wystarcza' },
-      { href: '/pl/alternatives/ditto/', label: 'Alternatywa dla Ditto' },
-      { href: '/pl/guides/clipboard-manager-mac/', label: 'Przewodnik schowka Mac' },
+      { href: '/pl/clip/articles/clipboard-beyond-system/', label: 'Gdy schowek systemowy nie wystarcza' },
+      { href: '/pl/clip/alternatives/ditto/', label: 'Alternatywa dla Ditto' },
+      { href: '/pl/clip/articles/clipboard-manager-mac/', label: 'Przewodnik schowka Mac' },
     ],
   },
 };

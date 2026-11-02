@@ -100,15 +100,15 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/features/shift-search/",
+        href: "/ro/db/features/shift-search/",
         label: "Căutare tabele cu dublu-Shift",
       },
       {
-        href: "/ro/features/sql-console/",
+        href: "/ro/db/features/sql-console/",
         label: "Consolă SQL și scripturi",
       },
       {
-        href: "/ro/features/production-readonly/",
+        href: "/ro/db/features/production-readonly/",
         label: "Mod doar citire pentru producție",
       },
       {
@@ -154,19 +154,19 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/features/starred-databases/",
+        href: "/ro/db/features/starred-databases/",
         label: "Baze marcate cu stea",
       },
       {
-        href: "/ro/features/sql-console/",
+        href: "/ro/db/features/sql-console/",
         label: "Consolă SQL",
       },
       {
-        href: "/ro/features/themes-and-shortcuts/",
+        href: "/ro/db/features/themes-and-shortcuts/",
         label: "Teme și scurtături",
       },
       {
-        href: "/ro/features/production-readonly/",
+        href: "/ro/db/features/production-readonly/",
         label: "Producție doar citire",
       },
     ],
@@ -196,15 +196,15 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/features/connections/",
+        href: "/ro/db/features/connections/",
         label: "Conexiuni și SSH",
       },
       {
-        href: "/ro/features/shift-search/",
+        href: "/ro/db/features/shift-search/",
         label: "Căutare dublu-Shift",
       },
       {
-        href: "/ro/features/results-grid/",
+        href: "/ro/db/features/results-grid/",
         label: "Grilă de rezultate",
       },
     ],
@@ -231,15 +231,15 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/features/production-readonly/",
+        href: "/ro/db/features/production-readonly/",
         label: "Producție doar citire",
       },
       {
-        href: "/ro/features/starred-databases/",
+        href: "/ro/db/features/starred-databases/",
         label: "Baze marcate cu stea",
       },
       {
-        href: "/ro/features/sql-console/",
+        href: "/ro/db/features/sql-console/",
         label: "Consolă SQL",
       },
     ],
@@ -265,15 +265,15 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/features/shift-search/",
+        href: "/ro/db/features/shift-search/",
         label: "Căutare dublu-Shift",
       },
       {
-        href: "/ro/features/connections/",
+        href: "/ro/db/features/connections/",
         label: "Conexiuni și SSH",
       },
       {
-        href: "/ro/features/sql-console/",
+        href: "/ro/db/features/sql-console/",
         label: "Consolă SQL",
       },
     ],
@@ -304,15 +304,15 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/features/results-grid/",
+        href: "/ro/db/features/results-grid/",
         label: "Grilă de rezultate",
       },
       {
-        href: "/ro/features/themes-and-shortcuts/",
+        href: "/ro/db/features/themes-and-shortcuts/",
         label: "Teme și scurtături",
       },
       {
-        href: "/ro/features/shift-search/",
+        href: "/ro/db/features/shift-search/",
         label: "Căutare dublu-Shift",
       },
     ],
@@ -347,15 +347,15 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/features/sql-console/",
+        href: "/ro/db/features/sql-console/",
         label: "Consolă SQL",
       },
       {
-        href: "/ro/features/import-export/",
+        href: "/ro/db/features/import-export/",
         label: "Import și export",
       },
       {
-        href: "/ro/features/shift-search/",
+        href: "/ro/db/features/shift-search/",
         label: "Căutare dublu-Shift",
       },
     ],
@@ -380,15 +380,15 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/features/results-grid/",
+        href: "/ro/db/features/results-grid/",
         label: "Grilă de rezultate",
       },
       {
-        href: "/ro/features/production-readonly/",
+        href: "/ro/db/features/production-readonly/",
         label: "Producție doar citire",
       },
       {
-        href: "/ro/features/sql-console/",
+        href: "/ro/db/features/sql-console/",
         label: "Consolă SQL",
       },
     ],
@@ -413,15 +413,15 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/features/shift-search/",
+        href: "/ro/db/features/shift-search/",
         label: "Căutare dublu-Shift",
       },
       {
-        href: "/ro/features/sql-console/",
+        href: "/ro/db/features/sql-console/",
         label: "Consolă SQL",
       },
       {
-        href: "/ro/features/connections/",
+        href: "/ro/db/features/connections/",
         label: "Conexiuni și SSH",
       },
     ],
@@ -465,11 +465,11 @@ export const roPages: Record<string, ContentPageData> = {
         label: "Cei mai buni clienți MySQL comparați",
       },
       {
-        href: "/ro/alternatives/navicat/",
+        href: "/ro/db/alternatives/navicat/",
         label: "Alternativă la Navicat",
       },
       {
-        href: "/ro/changelog/",
+        href: "/ro/db/changelog/",
         label: "Note de lansare",
       },
     ],
@@ -553,7 +553,7 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/alternatives/navicat/",
+        href: "/ro/db/alternatives/navicat/",
         label: "Alternativă la Navicat",
       },
       {
@@ -634,11 +634,11 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/alternatives/tableplus/",
+        href: "/ro/db/alternatives/tableplus/",
         label: "Alternativă la TablePlus",
       },
       {
-        href: "/ro/features/shift-search/",
+        href: "/ro/db/features/shift-search/",
         label: "Căutare dublu-Shift",
       },
     ],
@@ -727,7 +727,7 @@ export const roPages: Record<string, ContentPageData> = {
         label: "Client MySQL pentru Windows",
       },
       {
-        href: "/ro/features/shift-search/",
+        href: "/ro/db/features/shift-search/",
         label: "Căutare dublu-Shift",
       },
     ],
@@ -822,7 +822,7 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/features/shift-search/",
+        href: "/ro/db/features/shift-search/",
         label: "Căutare tabele dublu-Shift",
       },
       {
@@ -906,7 +906,7 @@ export const roPages: Record<string, ContentPageData> = {
         label: "Client MySQL pentru Windows",
       },
       {
-        href: "/ro/alternatives/dbeaver/",
+        href: "/ro/db/alternatives/dbeaver/",
         label: "Alternativă la DBeaver",
       },
     ],
@@ -974,7 +974,7 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/alternatives/mysql-workbench/",
+        href: "/ro/db/alternatives/mysql-workbench/",
         label: "Alternativă la MySQL Workbench",
       },
       {
@@ -1023,7 +1023,7 @@ export const roPages: Record<string, ContentPageData> = {
         label: "Client MySQL pentru Mac",
       },
       {
-        href: "/ro/alternatives/dbeaver/",
+        href: "/ro/db/alternatives/dbeaver/",
         label: "Alternativă la DBeaver",
       },
     ],
@@ -1154,11 +1154,11 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/ro/alternatives/navicat/",
+        href: "/ro/db/alternatives/navicat/",
         label: "Alternativă la Navicat pentru MySQL",
       },
       {
-        href: "/ro/alternatives/dbeaver/",
+        href: "/ro/db/alternatives/dbeaver/",
         label: "Alternativă la DBeaver pentru MySQL",
       },
       {
@@ -1170,7 +1170,7 @@ export const roPages: Record<string, ContentPageData> = {
         label: "Cum alegi un client MySQL pentru Windows",
       },
       {
-        href: "/ro/features/production-readonly/",
+        href: "/ro/db/features/production-readonly/",
         label: "Conexiuni de producție doar citire",
       },
     ],

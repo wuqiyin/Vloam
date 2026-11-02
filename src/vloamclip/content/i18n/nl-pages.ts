@@ -348,12 +348,12 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     peerLinks: peerLinks('system-clipboard'),
     related: [
-      { href: '/nl/guides/clipboard-beyond-system/', label: 'Als het systeemklembord niet genoeg is' },
-      { href: '/nl/features/paste-queue/', label: 'Plakwachtrij' },
-      { href: '/nl/features/clipboard-history/', label: 'Zoeken in klembordgeschiedenis' },
-      { href: '/nl/features/favorites/', label: 'Favorieten' },
-      { href: '/nl/features/privacy/', label: 'Privacy en uitsluitingen' },
-      { href: '/nl/guides/clipboard-manager-mac/', label: 'Klembordbeheer op Mac kiezen' },
+      { href: '/nl/clip/articles/clipboard-beyond-system/', label: 'Als het systeemklembord niet genoeg is' },
+      { href: '/nl/clip/features/paste-queue/', label: 'Plakwachtrij' },
+      { href: '/nl/clip/features/clipboard-history/', label: 'Zoeken in klembordgeschiedenis' },
+      { href: '/nl/clip/features/favorites/', label: 'Favorieten' },
+      { href: '/nl/clip/features/privacy/', label: 'Privacy en uitsluitingen' },
+      { href: '/nl/clip/articles/clipboard-manager-mac/', label: 'Klembordbeheer op Mac kiezen' },
     ],
   },
 
@@ -417,9 +417,9 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     peerLinks: peerLinks('paste'),
     related: [
-      { href: '/nl/alternatives/system-clipboard/', label: 'vs systeemklembord' },
-      { href: '/nl/features/paste-queue/', label: 'Plakwachtrij' },
-      { href: '/nl/features/favorites/', label: 'Favorieten' },
+      { href: '/nl/clip/alternatives/system-clipboard/', label: 'vs systeemklembord' },
+      { href: '/nl/clip/features/paste-queue/', label: 'Plakwachtrij' },
+      { href: '/nl/clip/features/favorites/', label: 'Favorieten' },
     ],
   },
 
@@ -480,8 +480,8 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     peerLinks: peerLinks('ditto'),
     related: [
-      { href: '/nl/guides/clipboard-manager-windows/', label: 'Windows klembordgids' },
-      { href: '/nl/features/clipboard-history/', label: 'Geschiedenis zoeken' },
+      { href: '/nl/clip/articles/clipboard-manager-windows/', label: 'Windows klembordgids' },
+      { href: '/nl/clip/features/clipboard-history/', label: 'Geschiedenis zoeken' },
     ],
   },
 
@@ -533,8 +533,8 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     peerLinks: peerLinks('clipclip'),
     related: [
-      { href: '/nl/features/paste-queue/', label: 'Plakwachtrij' },
-      { href: '/nl/guides/clipboard-manager-windows/', label: 'Windows klembordgids' },
+      { href: '/nl/clip/features/paste-queue/', label: 'Plakwachtrij' },
+      { href: '/nl/clip/articles/clipboard-manager-windows/', label: 'Windows klembordgids' },
     ],
   },
 
@@ -586,8 +586,8 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     peerLinks: peerLinks('copyq'),
     related: [
-      { href: '/nl/features/clipboard-history/', label: 'Zoeken in klembordgeschiedenis' },
-      { href: '/nl/alternatives/ditto/', label: 'Ditto-alternatief' },
+      { href: '/nl/clip/features/clipboard-history/', label: 'Zoeken in klembordgeschiedenis' },
+      { href: '/nl/clip/alternatives/ditto/', label: 'Ditto-alternatief' },
     ],
   },
 
@@ -687,12 +687,12 @@ export const nlPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/nl/alternatives/system-clipboard/', label: 'Systeemklembord vs beheerder' },
-      { href: '/nl/guides/clipboard-manager-mac/', label: 'Mac klembordgids' },
-      { href: '/nl/guides/clipboard-manager-windows/', label: 'Windows klembordgids' },
-      { href: '/nl/features/clipboard-history/', label: 'Doorzoekbare geschiedenis' },
-      { href: '/nl/features/paste-queue/', label: 'Plakwachtrij' },
-      { href: '/nl/features/privacy/', label: 'Privacy en uitsluitingen' },
+      { href: '/nl/clip/alternatives/system-clipboard/', label: 'Systeemklembord vs beheerder' },
+      { href: '/nl/clip/articles/clipboard-manager-mac/', label: 'Mac klembordgids' },
+      { href: '/nl/clip/articles/clipboard-manager-windows/', label: 'Windows klembordgids' },
+      { href: '/nl/clip/features/clipboard-history/', label: 'Doorzoekbare geschiedenis' },
+      { href: '/nl/clip/features/paste-queue/', label: 'Plakwachtrij' },
+      { href: '/nl/clip/features/privacy/', label: 'Privacy en uitsluitingen' },
     ],
   },
 
@@ -726,8 +726,8 @@ export const nlPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/nl/guides/clipboard-beyond-system/', label: 'Als het systeemklembord niet genoeg is' },
-      { href: '/nl/alternatives/system-clipboard/', label: 'Voorbij het systeemklembord' },
+      { href: '/nl/clip/articles/clipboard-beyond-system/', label: 'Als het systeemklembord niet genoeg is' },
+      { href: '/nl/clip/alternatives/system-clipboard/', label: 'Voorbij het systeemklembord' },
       { href: '/nl/changelog/', label: 'Release notes' },
     ],
   },
@@ -762,9 +762,9 @@ export const nlPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/nl/guides/clipboard-beyond-system/', label: 'Als het systeemklembord niet genoeg is' },
-      { href: '/nl/alternatives/ditto/', label: 'Ditto-alternatief' },
-      { href: '/nl/guides/clipboard-manager-mac/', label: 'Mac klembordgids' },
+      { href: '/nl/clip/articles/clipboard-beyond-system/', label: 'Als het systeemklembord niet genoeg is' },
+      { href: '/nl/clip/alternatives/ditto/', label: 'Ditto-alternatief' },
+      { href: '/nl/clip/articles/clipboard-manager-mac/', label: 'Mac klembordgids' },
     ],
   },
 };

@@ -69,7 +69,7 @@ export const tableplusPage: L = {
     ],
     peerLinks: dbPeerLinks('en', 'tableplus'),
     related: [
-      { href: '/alternatives/navicat/', label: 'Navicat alternative' },
+      { href: '/db/alternatives/navicat/', label: 'Navicat alternative' },
       { href: '/db/articles/mysql-client-mac/', label: 'MySQL client for Mac' },
     ],
   },
@@ -124,7 +124,7 @@ export const tableplusPage: L = {
     ],
     peerLinks: dbPeerLinks('zh', 'tableplus'),
     related: [
-      { href: '/zh/alternatives/navicat/', label: 'Navicat 替代' },
+      { href: '/zh/db/alternatives/navicat/', label: 'Navicat 替代' },
       { href: '/zh/db/articles/mysql-client-mac/', label: 'Mac MySQL 客户端' },
     ],
   },
@@ -188,8 +188,8 @@ export const beekeeperPage: L = {
     ],
     peerLinks: dbPeerLinks('en', 'beekeeper-studio'),
     related: [
-      { href: '/alternatives/tableplus/', label: 'TablePlus alternative' },
-      { href: '/features/shift-search/', label: 'Double-Shift search' },
+      { href: '/db/alternatives/tableplus/', label: 'TablePlus alternative' },
+      { href: '/db/features/shift-search/', label: 'Double-Shift search' },
     ],
   },
   zh: {
@@ -238,8 +238,8 @@ export const beekeeperPage: L = {
     ],
     peerLinks: dbPeerLinks('zh', 'beekeeper-studio'),
     related: [
-      { href: '/zh/alternatives/tableplus/', label: 'TablePlus 替代' },
-      { href: '/zh/features/shift-search/', label: '双击 Shift 搜表' },
+      { href: '/zh/db/alternatives/tableplus/', label: 'TablePlus 替代' },
+      { href: '/zh/db/features/shift-search/', label: '双击 Shift 搜表' },
     ],
   },
 };
@@ -318,9 +318,9 @@ export const dbeaverPage: L = {
     ],
     peerLinks: dbPeerLinks('en', 'dbeaver'),
     related: [
-      { href: '/mysql-client/', label: 'MySQL client hub & downloads' },
+      { href: '/db/mysql-client/', label: 'MySQL client hub & downloads' },
       { href: '/db/articles/mysql-client-windows/', label: 'MySQL client for Windows' },
-      { href: '/features/shift-search/', label: 'Double-Shift search' },
+      { href: '/db/features/shift-search/', label: 'Double-Shift search' },
     ],
   },
   zh: {
@@ -379,9 +379,9 @@ export const dbeaverPage: L = {
     ],
     peerLinks: dbPeerLinks('zh', 'dbeaver'),
     related: [
-      { href: '/zh/mysql-client/', label: 'MySQL 客户端选型与下载' },
+      { href: '/zh/db/mysql-client/', label: 'MySQL 客户端选型与下载' },
       { href: '/zh/db/articles/mysql-client-windows/', label: 'Windows MySQL 客户端' },
-      { href: '/zh/features/shift-search/', label: '双击 Shift 搜表' },
+      { href: '/zh/db/features/shift-search/', label: '双击 Shift 搜表' },
     ],
   },
 };
@@ -453,10 +453,10 @@ export const mysqlWindowsGuide: L = {
       },
     ],
     related: [
-      { href: '/mysql-client/', label: 'MySQL client hub & downloads' },
+      { href: '/db/mysql-client/', label: 'MySQL client hub & downloads' },
       { href: '/db/articles/mysql-client-recommendations/', label: 'Best MySQL clients compared' },
       { href: '/db/articles/mysql-client-mac/', label: 'MySQL client for Mac' },
-      { href: '/alternatives/dbeaver/', label: 'DBeaver alternative' },
+      { href: '/db/alternatives/dbeaver/', label: 'DBeaver alternative' },
     ],
   },
   zh: {
@@ -517,10 +517,10 @@ export const mysqlWindowsGuide: L = {
       },
     ],
     related: [
-      { href: '/zh/mysql-client/', label: 'MySQL 客户端选型与下载' },
+      { href: '/zh/db/mysql-client/', label: 'MySQL 客户端选型与下载' },
       { href: '/zh/db/articles/mysql-client-recommendations/', label: '6 款 MySQL 客户端对比' },
       { href: '/zh/db/articles/mysql-client-mac/', label: 'Mac MySQL 客户端' },
-      { href: '/zh/alternatives/dbeaver/', label: 'DBeaver 替代' },
+      { href: '/zh/db/alternatives/dbeaver/', label: 'DBeaver 替代' },
     ],
   },
 };

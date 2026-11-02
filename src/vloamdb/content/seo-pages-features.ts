@@ -78,7 +78,7 @@ export const shiftSearchPage: L = {
       },
     ],
     related: [
-      { href: '/mysql-client/', label: 'MySQL client hub & downloads' },
+      { href: '/db/mysql-client/', label: 'MySQL client hub & downloads' },
       ...related('en', [R.starred, R.sql, R.themes, R.readonly]),
     ],
   },
@@ -135,7 +135,7 @@ export const shiftSearchPage: L = {
       },
     ],
     related: [
-      { href: '/zh/mysql-client/', label: 'MySQL 客户端选型与下载' },
+      { href: '/zh/db/mysql-client/', label: 'MySQL 客户端选型与下载' },
       ...related('zh', [R.starred, R.sql, R.themes, R.readonly]),
     ],
   },

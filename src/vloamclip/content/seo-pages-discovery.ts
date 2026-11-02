@@ -69,9 +69,9 @@ export const pasteAppPage: L = {
     ],
     peerLinks: clipPeerLinks('en', 'paste'),
     related: [
-      { href: '/alternatives/system-clipboard/', label: 'vs system clipboard' },
-      { href: '/features/paste-queue/', label: 'Paste queue' },
-      { href: '/features/favorites/', label: 'Favorites' },
+      { href: '/clip/alternatives/system-clipboard/', label: 'vs system clipboard' },
+      { href: '/clip/features/paste-queue/', label: 'Paste queue' },
+      { href: '/clip/features/favorites/', label: 'Favorites' },
     ],
   },
   zh: {
@@ -129,9 +129,9 @@ export const pasteAppPage: L = {
     ],
     peerLinks: clipPeerLinks('zh', 'paste'),
     related: [
-      { href: '/zh/alternatives/system-clipboard/', label: '对比系统剪贴板' },
-      { href: '/zh/features/paste-queue/', label: '粘贴队列' },
-      { href: '/zh/features/favorites/', label: '常用收藏' },
+      { href: '/zh/clip/alternatives/system-clipboard/', label: '对比系统剪贴板' },
+      { href: '/zh/clip/features/paste-queue/', label: '粘贴队列' },
+      { href: '/zh/clip/features/favorites/', label: '常用收藏' },
     ],
   },
 };
@@ -201,8 +201,8 @@ export const dittoPage: L = {
     ],
     peerLinks: clipPeerLinks('en', 'ditto'),
     related: [
-      { href: '/guides/clipboard-manager-windows/', label: 'Windows clipboard manager guide' },
-      { href: '/features/clipboard-history/', label: 'History search' },
+      { href: '/clip/articles/clipboard-manager-windows/', label: 'Windows clipboard manager guide' },
+      { href: '/clip/features/clipboard-history/', label: 'History search' },
     ],
   },
   zh: {
@@ -255,8 +255,8 @@ export const dittoPage: L = {
     ],
     peerLinks: clipPeerLinks('zh', 'ditto'),
     related: [
-      { href: '/zh/guides/clipboard-manager-windows/', label: 'Windows 剪贴板指南' },
-      { href: '/zh/features/clipboard-history/', label: '历史搜索' },
+      { href: '/zh/clip/articles/clipboard-manager-windows/', label: 'Windows 剪贴板指南' },
+      { href: '/zh/clip/features/clipboard-history/', label: '历史搜索' },
     ],
   },
 };

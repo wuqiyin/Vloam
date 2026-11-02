@@ -97,7 +97,7 @@ export const datagripPage: L = {
     ],
     peerLinks: dbPeerLinks('en', 'datagrip'),
     related: [
-      { href: '/features/shift-search/', label: 'Double-Shift table search' },
+      { href: '/db/features/shift-search/', label: 'Double-Shift table search' },
       { href: '/db/articles/mysql-client-mac/', label: 'MySQL client for Mac' },
     ],
   },
@@ -151,7 +151,7 @@ export const datagripPage: L = {
     ],
     peerLinks: dbPeerLinks('zh', 'datagrip'),
     related: [
-      { href: '/zh/features/shift-search/', label: '双击 Shift 搜表' },
+      { href: '/zh/db/features/shift-search/', label: '双击 Shift 搜表' },
       { href: '/zh/db/articles/mysql-client-mac/', label: 'Mac MySQL 客户端' },
     ],
   },
@@ -215,7 +215,7 @@ export const mysqlWorkbenchPage: L = {
     peerLinks: dbPeerLinks('en', 'mysql-workbench'),
     related: [
       { href: '/db/articles/mysql-client-windows/', label: 'MySQL client for Windows' },
-      { href: '/alternatives/dbeaver/', label: 'DBeaver alternative' },
+      { href: '/db/alternatives/dbeaver/', label: 'DBeaver alternative' },
     ],
   },
   zh: {
@@ -265,7 +265,7 @@ export const mysqlWorkbenchPage: L = {
     peerLinks: dbPeerLinks('zh', 'mysql-workbench'),
     related: [
       { href: '/zh/db/articles/mysql-client-windows/', label: 'Windows MySQL 客户端' },
-      { href: '/zh/alternatives/dbeaver/', label: 'DBeaver 替代' },
+      { href: '/zh/db/alternatives/dbeaver/', label: 'DBeaver 替代' },
     ],
   },
 };
@@ -319,7 +319,7 @@ export const heidiSqlPage: L = {
     ],
     peerLinks: dbPeerLinks('en', 'heidi-sql'),
     related: [
-      { href: '/alternatives/mysql-workbench/', label: 'MySQL Workbench alternative' },
+      { href: '/db/alternatives/mysql-workbench/', label: 'MySQL Workbench alternative' },
       { href: '/db/articles/mysql-client-windows/', label: 'Windows MySQL client guide' },
     ],
   },
@@ -362,7 +362,7 @@ export const heidiSqlPage: L = {
     faq: [{ q: '能导入 HeidiSQL 会话吗？', a: '需手动重建连接，凭据留本机，一般几分钟完成。' }],
     peerLinks: dbPeerLinks('zh', 'heidi-sql'),
     related: [
-      { href: '/zh/alternatives/mysql-workbench/', label: 'MySQL Workbench 替代' },
+      { href: '/zh/db/alternatives/mysql-workbench/', label: 'MySQL Workbench 替代' },
       { href: '/zh/db/articles/mysql-client-windows/', label: 'Windows MySQL 指南' },
     ],
   },

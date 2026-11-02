@@ -362,12 +362,12 @@ export const dePages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinksDe('system-clipboard'),
     related: [
-      { href: '/de/guides/clipboard-beyond-system/', label: 'Wenn die System-Zwischenablage nicht reicht' },
-      { href: '/de/features/paste-queue/', label: 'Einfüge-Warteschlange' },
-      { href: '/de/features/clipboard-history/', label: 'Verlaufssuche' },
-      { href: '/de/features/favorites/', label: 'Favoriten' },
-      { href: '/de/features/privacy/', label: 'Datenschutz & Ausschlüsse' },
-      { href: '/de/guides/clipboard-manager-mac/', label: 'Zwischenablage-Manager auf dem Mac wählen' },
+      { href: '/de/clip/articles/clipboard-beyond-system/', label: 'Wenn die System-Zwischenablage nicht reicht' },
+      { href: '/de/clip/features/paste-queue/', label: 'Einfüge-Warteschlange' },
+      { href: '/de/clip/features/clipboard-history/', label: 'Verlaufssuche' },
+      { href: '/de/clip/features/favorites/', label: 'Favoriten' },
+      { href: '/de/clip/features/privacy/', label: 'Datenschutz & Ausschlüsse' },
+      { href: '/de/clip/articles/clipboard-manager-mac/', label: 'Zwischenablage-Manager auf dem Mac wählen' },
     ],
   },
   'alternatives/paste': {
@@ -430,9 +430,9 @@ export const dePages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinksDe('paste'),
     related: [
-      { href: '/de/alternatives/system-clipboard/', label: 'vs. System-Zwischenablage' },
-      { href: '/de/features/paste-queue/', label: 'Einfüge-Warteschlange' },
-      { href: '/de/features/favorites/', label: 'Favoriten' },
+      { href: '/de/clip/alternatives/system-clipboard/', label: 'vs. System-Zwischenablage' },
+      { href: '/de/clip/features/paste-queue/', label: 'Einfüge-Warteschlange' },
+      { href: '/de/clip/features/favorites/', label: 'Favoriten' },
     ],
   },
   'alternatives/ditto': {
@@ -492,8 +492,8 @@ export const dePages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinksDe('ditto'),
     related: [
-      { href: '/de/guides/clipboard-manager-windows/', label: 'Windows-Zwischenablage-Guide' },
-      { href: '/de/features/clipboard-history/', label: 'Verlaufssuche' },
+      { href: '/de/clip/articles/clipboard-manager-windows/', label: 'Windows-Zwischenablage-Guide' },
+      { href: '/de/clip/features/clipboard-history/', label: 'Verlaufssuche' },
     ],
   },
   'alternatives/clipclip': {
@@ -544,8 +544,8 @@ export const dePages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinksDe('clipclip'),
     related: [
-      { href: '/de/features/paste-queue/', label: 'Einfüge-Warteschlange' },
-      { href: '/de/guides/clipboard-manager-windows/', label: 'Windows-Zwischenablage-Guide' },
+      { href: '/de/clip/features/paste-queue/', label: 'Einfüge-Warteschlange' },
+      { href: '/de/clip/articles/clipboard-manager-windows/', label: 'Windows-Zwischenablage-Guide' },
     ],
   },
   'alternatives/copyq': {
@@ -596,8 +596,8 @@ export const dePages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinksDe('copyq'),
     related: [
-      { href: '/de/features/clipboard-history/', label: 'Verlaufssuche' },
-      { href: '/de/alternatives/ditto/', label: 'Ditto-Alternative' },
+      { href: '/de/clip/features/clipboard-history/', label: 'Verlaufssuche' },
+      { href: '/de/clip/alternatives/ditto/', label: 'Ditto-Alternative' },
     ],
   },
   'guides/clipboard-beyond-system': {
@@ -696,12 +696,12 @@ export const dePages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/de/alternatives/system-clipboard/', label: 'System-Zwischenablage vs. Manager' },
-      { href: '/de/guides/clipboard-manager-mac/', label: 'Mac-Zwischenablage-Guide' },
-      { href: '/de/guides/clipboard-manager-windows/', label: 'Windows-Zwischenablage-Guide' },
-      { href: '/de/features/clipboard-history/', label: 'Durchsuchbarer Verlauf' },
-      { href: '/de/features/paste-queue/', label: 'Einfüge-Warteschlange' },
-      { href: '/de/features/privacy/', label: 'Datenschutz & Ausschlüsse' },
+      { href: '/de/clip/alternatives/system-clipboard/', label: 'System-Zwischenablage vs. Manager' },
+      { href: '/de/clip/articles/clipboard-manager-mac/', label: 'Mac-Zwischenablage-Guide' },
+      { href: '/de/clip/articles/clipboard-manager-windows/', label: 'Windows-Zwischenablage-Guide' },
+      { href: '/de/clip/features/clipboard-history/', label: 'Durchsuchbarer Verlauf' },
+      { href: '/de/clip/features/paste-queue/', label: 'Einfüge-Warteschlange' },
+      { href: '/de/clip/features/privacy/', label: 'Datenschutz & Ausschlüsse' },
     ],
   },
   'guides/clipboard-manager-mac': {
@@ -734,8 +734,8 @@ export const dePages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/de/guides/clipboard-beyond-system/', label: 'Wenn die System-Zwischenablage nicht reicht' },
-      { href: '/de/alternatives/system-clipboard/', label: 'Über die System-Zwischenablage hinaus' },
+      { href: '/de/clip/articles/clipboard-beyond-system/', label: 'Wenn die System-Zwischenablage nicht reicht' },
+      { href: '/de/clip/alternatives/system-clipboard/', label: 'Über die System-Zwischenablage hinaus' },
       { href: '/de/changelog/', label: 'Release Notes' },
     ],
   },
@@ -769,9 +769,9 @@ export const dePages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/de/guides/clipboard-beyond-system/', label: 'Wenn die System-Zwischenablage nicht reicht' },
-      { href: '/de/alternatives/ditto/', label: 'Ditto-Alternative' },
-      { href: '/de/guides/clipboard-manager-mac/', label: 'Mac-Zwischenablage-Guide' },
+      { href: '/de/clip/articles/clipboard-beyond-system/', label: 'Wenn die System-Zwischenablage nicht reicht' },
+      { href: '/de/clip/alternatives/ditto/', label: 'Ditto-Alternative' },
+      { href: '/de/clip/articles/clipboard-manager-mac/', label: 'Mac-Zwischenablage-Guide' },
     ],
   },
 };

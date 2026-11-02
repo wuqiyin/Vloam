@@ -362,12 +362,12 @@ export const ptPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinksPt('system-clipboard'),
     related: [
-      { href: '/pt/guides/clipboard-beyond-system/', label: 'Quando a área de transferência não chega' },
-      { href: '/pt/features/paste-queue/', label: 'Fila de colagem' },
-      { href: '/pt/features/clipboard-history/', label: 'Pesquisa no histórico' },
-      { href: '/pt/features/favorites/', label: 'Favoritos' },
-      { href: '/pt/features/privacy/', label: 'Privacidade e exclusões' },
-      { href: '/pt/guides/clipboard-manager-mac/', label: 'Escolher gestor no Mac' },
+      { href: '/pt/clip/articles/clipboard-beyond-system/', label: 'Quando a área de transferência não chega' },
+      { href: '/pt/clip/features/paste-queue/', label: 'Fila de colagem' },
+      { href: '/pt/clip/features/clipboard-history/', label: 'Pesquisa no histórico' },
+      { href: '/pt/clip/features/favorites/', label: 'Favoritos' },
+      { href: '/pt/clip/features/privacy/', label: 'Privacidade e exclusões' },
+      { href: '/pt/clip/articles/clipboard-manager-mac/', label: 'Escolher gestor no Mac' },
     ],
   },
   'alternatives/paste': {
@@ -430,9 +430,9 @@ export const ptPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinksPt('paste'),
     related: [
-      { href: '/pt/alternatives/system-clipboard/', label: 'vs. área de transferência do sistema' },
-      { href: '/pt/features/paste-queue/', label: 'Fila de colagem' },
-      { href: '/pt/features/favorites/', label: 'Favoritos' },
+      { href: '/pt/clip/alternatives/system-clipboard/', label: 'vs. área de transferência do sistema' },
+      { href: '/pt/clip/features/paste-queue/', label: 'Fila de colagem' },
+      { href: '/pt/clip/features/favorites/', label: 'Favoritos' },
     ],
   },
   'alternatives/ditto': {
@@ -492,8 +492,8 @@ export const ptPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinksPt('ditto'),
     related: [
-      { href: '/pt/guides/clipboard-manager-windows/', label: 'Guia de gestor no Windows' },
-      { href: '/pt/features/clipboard-history/', label: 'Pesquisa no histórico' },
+      { href: '/pt/clip/articles/clipboard-manager-windows/', label: 'Guia de gestor no Windows' },
+      { href: '/pt/clip/features/clipboard-history/', label: 'Pesquisa no histórico' },
     ],
   },
   'alternatives/clipclip': {
@@ -544,8 +544,8 @@ export const ptPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinksPt('clipclip'),
     related: [
-      { href: '/pt/features/paste-queue/', label: 'Fila de colagem' },
-      { href: '/pt/guides/clipboard-manager-windows/', label: 'Guia no Windows' },
+      { href: '/pt/clip/features/paste-queue/', label: 'Fila de colagem' },
+      { href: '/pt/clip/articles/clipboard-manager-windows/', label: 'Guia no Windows' },
     ],
   },
   'alternatives/copyq': {
@@ -596,8 +596,8 @@ export const ptPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinksPt('copyq'),
     related: [
-      { href: '/pt/features/clipboard-history/', label: 'Pesquisa no histórico' },
-      { href: '/pt/alternatives/ditto/', label: 'Alternativa ao Ditto' },
+      { href: '/pt/clip/features/clipboard-history/', label: 'Pesquisa no histórico' },
+      { href: '/pt/clip/alternatives/ditto/', label: 'Alternativa ao Ditto' },
     ],
   },
   'guides/clipboard-beyond-system': {
@@ -696,12 +696,12 @@ export const ptPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/pt/alternatives/system-clipboard/', label: 'Sistema vs gestor' },
-      { href: '/pt/guides/clipboard-manager-mac/', label: 'Guia Mac' },
-      { href: '/pt/guides/clipboard-manager-windows/', label: 'Guia Windows' },
-      { href: '/pt/features/clipboard-history/', label: 'Histórico pesquisável' },
-      { href: '/pt/features/paste-queue/', label: 'Fila de colagem' },
-      { href: '/pt/features/privacy/', label: 'Privacidade e exclusões' },
+      { href: '/pt/clip/alternatives/system-clipboard/', label: 'Sistema vs gestor' },
+      { href: '/pt/clip/articles/clipboard-manager-mac/', label: 'Guia Mac' },
+      { href: '/pt/clip/articles/clipboard-manager-windows/', label: 'Guia Windows' },
+      { href: '/pt/clip/features/clipboard-history/', label: 'Histórico pesquisável' },
+      { href: '/pt/clip/features/paste-queue/', label: 'Fila de colagem' },
+      { href: '/pt/clip/features/privacy/', label: 'Privacidade e exclusões' },
     ],
   },
   'guides/clipboard-manager-mac': {
@@ -734,8 +734,8 @@ export const ptPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/pt/guides/clipboard-beyond-system/', label: 'Quando a área de transferência não chega' },
-      { href: '/pt/alternatives/system-clipboard/', label: 'Além da área de transferência do sistema' },
+      { href: '/pt/clip/articles/clipboard-beyond-system/', label: 'Quando a área de transferência não chega' },
+      { href: '/pt/clip/alternatives/system-clipboard/', label: 'Além da área de transferência do sistema' },
       { href: '/pt/changelog/', label: 'Notas de versão' },
     ],
   },
@@ -769,9 +769,9 @@ export const ptPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/pt/guides/clipboard-beyond-system/', label: 'Quando a área de transferência não chega' },
-      { href: '/pt/alternatives/ditto/', label: 'Alternativa ao Ditto' },
-      { href: '/pt/guides/clipboard-manager-mac/', label: 'Guia Mac' },
+      { href: '/pt/clip/articles/clipboard-beyond-system/', label: 'Quando a área de transferência não chega' },
+      { href: '/pt/clip/alternatives/ditto/', label: 'Alternativa ao Ditto' },
+      { href: '/pt/clip/articles/clipboard-manager-mac/', label: 'Guia Mac' },
     ],
   },
 };

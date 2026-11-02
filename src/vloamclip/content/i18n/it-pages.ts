@@ -348,12 +348,12 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     peerLinks: peerLinks('system-clipboard'),
     related: [
-      { href: '/it/guides/clipboard-beyond-system/', label: 'Quando gli appunti di sistema non bastano' },
-      { href: '/it/features/paste-queue/', label: 'Coda di incolla' },
-      { href: '/it/features/clipboard-history/', label: 'Ricerca cronologia appunti' },
-      { href: '/it/features/favorites/', label: 'Preferiti' },
-      { href: '/it/features/privacy/', label: 'Privacy ed esclusioni' },
-      { href: '/it/guides/clipboard-manager-mac/', label: 'Scegli un gestore appunti su Mac' },
+      { href: '/it/clip/articles/clipboard-beyond-system/', label: 'Quando gli appunti di sistema non bastano' },
+      { href: '/it/clip/features/paste-queue/', label: 'Coda di incolla' },
+      { href: '/it/clip/features/clipboard-history/', label: 'Ricerca cronologia appunti' },
+      { href: '/it/clip/features/favorites/', label: 'Preferiti' },
+      { href: '/it/clip/features/privacy/', label: 'Privacy ed esclusioni' },
+      { href: '/it/clip/articles/clipboard-manager-mac/', label: 'Scegli un gestore appunti su Mac' },
     ],
   },
 
@@ -417,9 +417,9 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     peerLinks: peerLinks('paste'),
     related: [
-      { href: '/it/alternatives/system-clipboard/', label: 'vs appunti di sistema' },
-      { href: '/it/features/paste-queue/', label: 'Coda di incolla' },
-      { href: '/it/features/favorites/', label: 'Preferiti' },
+      { href: '/it/clip/alternatives/system-clipboard/', label: 'vs appunti di sistema' },
+      { href: '/it/clip/features/paste-queue/', label: 'Coda di incolla' },
+      { href: '/it/clip/features/favorites/', label: 'Preferiti' },
     ],
   },
 
@@ -480,8 +480,8 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     peerLinks: peerLinks('ditto'),
     related: [
-      { href: '/it/guides/clipboard-manager-windows/', label: 'Guida gestore appunti Windows' },
-      { href: '/it/features/clipboard-history/', label: 'Ricerca cronologia' },
+      { href: '/it/clip/articles/clipboard-manager-windows/', label: 'Guida gestore appunti Windows' },
+      { href: '/it/clip/features/clipboard-history/', label: 'Ricerca cronologia' },
     ],
   },
 
@@ -533,8 +533,8 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     peerLinks: peerLinks('clipclip'),
     related: [
-      { href: '/it/features/paste-queue/', label: 'Coda di incolla' },
-      { href: '/it/guides/clipboard-manager-windows/', label: 'Guida appunti Windows' },
+      { href: '/it/clip/features/paste-queue/', label: 'Coda di incolla' },
+      { href: '/it/clip/articles/clipboard-manager-windows/', label: 'Guida appunti Windows' },
     ],
   },
 
@@ -586,8 +586,8 @@ export const itPages: Record<string, ContentPageData> = {
     ],
     peerLinks: peerLinks('copyq'),
     related: [
-      { href: '/it/features/clipboard-history/', label: 'Ricerca cronologia appunti' },
-      { href: '/it/alternatives/ditto/', label: 'Alternativa a Ditto' },
+      { href: '/it/clip/features/clipboard-history/', label: 'Ricerca cronologia appunti' },
+      { href: '/it/clip/alternatives/ditto/', label: 'Alternativa a Ditto' },
     ],
   },
 
@@ -687,12 +687,12 @@ export const itPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/it/alternatives/system-clipboard/', label: 'Appunti di sistema vs gestore' },
-      { href: '/it/guides/clipboard-manager-mac/', label: 'Guida gestore appunti Mac' },
-      { href: '/it/guides/clipboard-manager-windows/', label: 'Guida gestore appunti Windows' },
-      { href: '/it/features/clipboard-history/', label: 'Cronologia con ricerca' },
-      { href: '/it/features/paste-queue/', label: 'Coda di incolla' },
-      { href: '/it/features/privacy/', label: 'Privacy ed esclusioni' },
+      { href: '/it/clip/alternatives/system-clipboard/', label: 'Appunti di sistema vs gestore' },
+      { href: '/it/clip/articles/clipboard-manager-mac/', label: 'Guida gestore appunti Mac' },
+      { href: '/it/clip/articles/clipboard-manager-windows/', label: 'Guida gestore appunti Windows' },
+      { href: '/it/clip/features/clipboard-history/', label: 'Cronologia con ricerca' },
+      { href: '/it/clip/features/paste-queue/', label: 'Coda di incolla' },
+      { href: '/it/clip/features/privacy/', label: 'Privacy ed esclusioni' },
     ],
   },
 
@@ -726,8 +726,8 @@ export const itPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/it/guides/clipboard-beyond-system/', label: 'Quando gli appunti di sistema non bastano' },
-      { href: '/it/alternatives/system-clipboard/', label: 'Oltre gli appunti di sistema' },
+      { href: '/it/clip/articles/clipboard-beyond-system/', label: 'Quando gli appunti di sistema non bastano' },
+      { href: '/it/clip/alternatives/system-clipboard/', label: 'Oltre gli appunti di sistema' },
       { href: '/it/changelog/', label: 'Note di rilascio' },
     ],
   },
@@ -762,9 +762,9 @@ export const itPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/it/guides/clipboard-beyond-system/', label: 'Quando gli appunti di sistema non bastano' },
-      { href: '/it/alternatives/ditto/', label: 'Alternativa a Ditto' },
-      { href: '/it/guides/clipboard-manager-mac/', label: 'Guida appunti Mac' },
+      { href: '/it/clip/articles/clipboard-beyond-system/', label: 'Quando gli appunti di sistema non bastano' },
+      { href: '/it/clip/alternatives/ditto/', label: 'Alternativa a Ditto' },
+      { href: '/it/clip/articles/clipboard-manager-mac/', label: 'Guida appunti Mac' },
     ],
   },
 };

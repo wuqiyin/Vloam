@@ -100,15 +100,15 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/features/shift-search/",
+        href: "/nl/db/features/shift-search/",
         label: "Dubbele-Shift tabelzoeken",
       },
       {
-        href: "/nl/features/sql-console/",
+        href: "/nl/db/features/sql-console/",
         label: "SQL-console & scripts",
       },
       {
-        href: "/nl/features/production-readonly/",
+        href: "/nl/db/features/production-readonly/",
         label: "Productie alleen-lezenmodus",
       },
       {
@@ -154,19 +154,19 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/features/starred-databases/",
+        href: "/nl/db/features/starred-databases/",
         label: "Favoriete databases",
       },
       {
-        href: "/nl/features/sql-console/",
+        href: "/nl/db/features/sql-console/",
         label: "SQL-console",
       },
       {
-        href: "/nl/features/themes-and-shortcuts/",
+        href: "/nl/db/features/themes-and-shortcuts/",
         label: "Thema's & sneltoetsen",
       },
       {
-        href: "/nl/features/production-readonly/",
+        href: "/nl/db/features/production-readonly/",
         label: "Productie alleen-lezen",
       },
     ],
@@ -196,15 +196,15 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/features/connections/",
+        href: "/nl/db/features/connections/",
         label: "Verbindingen & SSH",
       },
       {
-        href: "/nl/features/shift-search/",
+        href: "/nl/db/features/shift-search/",
         label: "Dubbele-Shift zoeken",
       },
       {
-        href: "/nl/features/results-grid/",
+        href: "/nl/db/features/results-grid/",
         label: "Resultatenraster",
       },
     ],
@@ -231,15 +231,15 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/features/production-readonly/",
+        href: "/nl/db/features/production-readonly/",
         label: "Productie alleen-lezen",
       },
       {
-        href: "/nl/features/starred-databases/",
+        href: "/nl/db/features/starred-databases/",
         label: "Favoriete databases",
       },
       {
-        href: "/nl/features/sql-console/",
+        href: "/nl/db/features/sql-console/",
         label: "SQL-console",
       },
     ],
@@ -265,15 +265,15 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/features/shift-search/",
+        href: "/nl/db/features/shift-search/",
         label: "Dubbele-Shift zoeken",
       },
       {
-        href: "/nl/features/connections/",
+        href: "/nl/db/features/connections/",
         label: "Verbindingen & SSH",
       },
       {
-        href: "/nl/features/sql-console/",
+        href: "/nl/db/features/sql-console/",
         label: "SQL-console",
       },
     ],
@@ -304,15 +304,15 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/features/results-grid/",
+        href: "/nl/db/features/results-grid/",
         label: "Resultatenraster",
       },
       {
-        href: "/nl/features/themes-and-shortcuts/",
+        href: "/nl/db/features/themes-and-shortcuts/",
         label: "Thema's & sneltoetsen",
       },
       {
-        href: "/nl/features/shift-search/",
+        href: "/nl/db/features/shift-search/",
         label: "Dubbele-Shift zoeken",
       },
     ],
@@ -347,15 +347,15 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/features/sql-console/",
+        href: "/nl/db/features/sql-console/",
         label: "SQL-console",
       },
       {
-        href: "/nl/features/import-export/",
+        href: "/nl/db/features/import-export/",
         label: "Import & export",
       },
       {
-        href: "/nl/features/shift-search/",
+        href: "/nl/db/features/shift-search/",
         label: "Dubbele-Shift zoeken",
       },
     ],
@@ -380,15 +380,15 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/features/results-grid/",
+        href: "/nl/db/features/results-grid/",
         label: "Resultatenraster",
       },
       {
-        href: "/nl/features/production-readonly/",
+        href: "/nl/db/features/production-readonly/",
         label: "Productie alleen-lezen",
       },
       {
-        href: "/nl/features/sql-console/",
+        href: "/nl/db/features/sql-console/",
         label: "SQL-console",
       },
     ],
@@ -413,15 +413,15 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/features/shift-search/",
+        href: "/nl/db/features/shift-search/",
         label: "Dubbele-Shift zoeken",
       },
       {
-        href: "/nl/features/sql-console/",
+        href: "/nl/db/features/sql-console/",
         label: "SQL-console",
       },
       {
-        href: "/nl/features/connections/",
+        href: "/nl/db/features/connections/",
         label: "Verbindingen & SSH",
       },
     ],
@@ -465,11 +465,11 @@ export const nlPages: Record<string, ContentPageData> = {
         label: "Beste MySQL-clients vergeleken",
       },
       {
-        href: "/nl/alternatives/navicat/",
+        href: "/nl/db/alternatives/navicat/",
         label: "Navicat-alternatief",
       },
       {
-        href: "/nl/changelog/",
+        href: "/nl/db/changelog/",
         label: "Release notes",
       },
     ],
@@ -553,7 +553,7 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/alternatives/navicat/",
+        href: "/nl/db/alternatives/navicat/",
         label: "Navicat-alternatief",
       },
       {
@@ -634,11 +634,11 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/alternatives/tableplus/",
+        href: "/nl/db/alternatives/tableplus/",
         label: "TablePlus-alternatief",
       },
       {
-        href: "/nl/features/shift-search/",
+        href: "/nl/db/features/shift-search/",
         label: "Dubbele-Shift zoeken",
       },
     ],
@@ -727,7 +727,7 @@ export const nlPages: Record<string, ContentPageData> = {
         label: "MySQL-client voor Windows",
       },
       {
-        href: "/nl/features/shift-search/",
+        href: "/nl/db/features/shift-search/",
         label: "Dubbele-Shift zoeken",
       },
     ],
@@ -822,7 +822,7 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/features/shift-search/",
+        href: "/nl/db/features/shift-search/",
         label: "Dubbele-Shift tabelzoeken",
       },
       {
@@ -906,7 +906,7 @@ export const nlPages: Record<string, ContentPageData> = {
         label: "MySQL-client voor Windows",
       },
       {
-        href: "/nl/alternatives/dbeaver/",
+        href: "/nl/db/alternatives/dbeaver/",
         label: "DBeaver-alternatief",
       },
     ],
@@ -974,7 +974,7 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/alternatives/mysql-workbench/",
+        href: "/nl/db/alternatives/mysql-workbench/",
         label: "MySQL Workbench-alternatief",
       },
       {
@@ -1023,7 +1023,7 @@ export const nlPages: Record<string, ContentPageData> = {
         label: "MySQL-client voor Mac",
       },
       {
-        href: "/nl/alternatives/dbeaver/",
+        href: "/nl/db/alternatives/dbeaver/",
         label: "DBeaver-alternatief",
       },
     ],
@@ -1154,11 +1154,11 @@ export const nlPages: Record<string, ContentPageData> = {
     ],
     related: [
       {
-        href: "/nl/alternatives/navicat/",
+        href: "/nl/db/alternatives/navicat/",
         label: "Navicat-alternatief voor MySQL",
       },
       {
-        href: "/nl/alternatives/dbeaver/",
+        href: "/nl/db/alternatives/dbeaver/",
         label: "DBeaver-alternatief voor MySQL",
       },
       {
@@ -1170,7 +1170,7 @@ export const nlPages: Record<string, ContentPageData> = {
         label: "Hoe kies je een MySQL-client voor Windows",
       },
       {
-        href: "/nl/features/production-readonly/",
+        href: "/nl/db/features/production-readonly/",
         label: "Productie alleen-lezenverbindingen",
       },
     ],

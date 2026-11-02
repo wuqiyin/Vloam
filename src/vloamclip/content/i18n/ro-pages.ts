@@ -340,12 +340,12 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinks('system-clipboard'),
     related: [
-      { href: '/ro/guides/clipboard-beyond-system/', label: 'Când clipboard-ul sistem nu ajunge' },
-      { href: '/ro/features/paste-queue/', label: 'Coadă de lipire' },
-      { href: '/ro/features/clipboard-history/', label: 'Căutare istoric clipboard' },
-      { href: '/ro/features/favorites/', label: 'Favorite' },
-      { href: '/ro/features/privacy/', label: 'Confidențialitate și excluderi' },
-      { href: '/ro/guides/clipboard-manager-mac/', label: 'Alege manager clipboard pe Mac' },
+      { href: '/ro/clip/articles/clipboard-beyond-system/', label: 'Când clipboard-ul sistem nu ajunge' },
+      { href: '/ro/clip/features/paste-queue/', label: 'Coadă de lipire' },
+      { href: '/ro/clip/features/clipboard-history/', label: 'Căutare istoric clipboard' },
+      { href: '/ro/clip/features/favorites/', label: 'Favorite' },
+      { href: '/ro/clip/features/privacy/', label: 'Confidențialitate și excluderi' },
+      { href: '/ro/clip/articles/clipboard-manager-mac/', label: 'Alege manager clipboard pe Mac' },
     ],
   },
   'alternatives/paste': {
@@ -408,9 +408,9 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinks('paste'),
     related: [
-      { href: '/ro/alternatives/system-clipboard/', label: 'vs clipboard sistem' },
-      { href: '/ro/features/paste-queue/', label: 'Coadă de lipire' },
-      { href: '/ro/features/favorites/', label: 'Favorite' },
+      { href: '/ro/clip/alternatives/system-clipboard/', label: 'vs clipboard sistem' },
+      { href: '/ro/clip/features/paste-queue/', label: 'Coadă de lipire' },
+      { href: '/ro/clip/features/favorites/', label: 'Favorite' },
     ],
   },
   'alternatives/ditto': {
@@ -470,8 +470,8 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinks('ditto'),
     related: [
-      { href: '/ro/guides/clipboard-manager-windows/', label: 'Ghid manager clipboard Windows' },
-      { href: '/ro/features/clipboard-history/', label: 'Căutare istoric' },
+      { href: '/ro/clip/articles/clipboard-manager-windows/', label: 'Ghid manager clipboard Windows' },
+      { href: '/ro/clip/features/clipboard-history/', label: 'Căutare istoric' },
     ],
   },
   'alternatives/clipclip': {
@@ -522,8 +522,8 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinks('clipclip'),
     related: [
-      { href: '/ro/features/paste-queue/', label: 'Coadă de lipire' },
-      { href: '/ro/guides/clipboard-manager-windows/', label: 'Ghid clipboard Windows' },
+      { href: '/ro/clip/features/paste-queue/', label: 'Coadă de lipire' },
+      { href: '/ro/clip/articles/clipboard-manager-windows/', label: 'Ghid clipboard Windows' },
     ],
   },
   'alternatives/copyq': {
@@ -574,8 +574,8 @@ export const roPages: Record<string, ContentPageData> = {
     ],
     peerLinks: clipPeerLinks('copyq'),
     related: [
-      { href: '/ro/features/clipboard-history/', label: 'Căutare istoric clipboard' },
-      { href: '/ro/alternatives/ditto/', label: 'Alternativă Ditto' },
+      { href: '/ro/clip/features/clipboard-history/', label: 'Căutare istoric clipboard' },
+      { href: '/ro/clip/alternatives/ditto/', label: 'Alternativă Ditto' },
     ],
   },
   'guides/clipboard-beyond-system': {
@@ -674,12 +674,12 @@ export const roPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/ro/alternatives/system-clipboard/', label: 'Clipboard sistem vs manager' },
-      { href: '/ro/guides/clipboard-manager-mac/', label: 'Ghid clipboard Mac' },
-      { href: '/ro/guides/clipboard-manager-windows/', label: 'Ghid clipboard Windows' },
-      { href: '/ro/features/clipboard-history/', label: 'Istoric căutabil' },
-      { href: '/ro/features/paste-queue/', label: 'Coadă de lipire' },
-      { href: '/ro/features/privacy/', label: 'Confidențialitate și excluderi' },
+      { href: '/ro/clip/alternatives/system-clipboard/', label: 'Clipboard sistem vs manager' },
+      { href: '/ro/clip/articles/clipboard-manager-mac/', label: 'Ghid clipboard Mac' },
+      { href: '/ro/clip/articles/clipboard-manager-windows/', label: 'Ghid clipboard Windows' },
+      { href: '/ro/clip/features/clipboard-history/', label: 'Istoric căutabil' },
+      { href: '/ro/clip/features/paste-queue/', label: 'Coadă de lipire' },
+      { href: '/ro/clip/features/privacy/', label: 'Confidențialitate și excluderi' },
     ],
   },
   'guides/clipboard-manager-mac': {
@@ -712,8 +712,8 @@ export const roPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/ro/guides/clipboard-beyond-system/', label: 'Când clipboard-ul sistem nu ajunge' },
-      { href: '/ro/alternatives/system-clipboard/', label: 'Dincolo de clipboard sistem' },
+      { href: '/ro/clip/articles/clipboard-beyond-system/', label: 'Când clipboard-ul sistem nu ajunge' },
+      { href: '/ro/clip/alternatives/system-clipboard/', label: 'Dincolo de clipboard sistem' },
       { href: '/ro/changelog/', label: 'Note de lansare' },
     ],
   },
@@ -747,9 +747,9 @@ export const roPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { href: '/ro/guides/clipboard-beyond-system/', label: 'Când clipboard-ul sistem nu ajunge' },
-      { href: '/ro/alternatives/ditto/', label: 'Alternativă Ditto' },
-      { href: '/ro/guides/clipboard-manager-mac/', label: 'Ghid clipboard Mac' },
+      { href: '/ro/clip/articles/clipboard-beyond-system/', label: 'Când clipboard-ul sistem nu ajunge' },
+      { href: '/ro/clip/alternatives/ditto/', label: 'Alternativă Ditto' },
+      { href: '/ro/clip/articles/clipboard-manager-mac/', label: 'Ghid clipboard Mac' },
     ],
   },
 };
