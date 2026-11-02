@@ -23,12 +23,9 @@ import { nlPages } from './i18n/nl-pages';
 import { plPages } from './i18n/pl-pages';
 import { ptPages } from './i18n/pt-pages';
 import { roPages } from './i18n/ro-pages';
-import {
-  authorForLocale,
-  CONTENT_UPDATED,
-  sourcesForPage,
-} from './official-sources';
+import { authorForLocale, sourcesForPage } from './official-sources';
 import { enrichSeoPage } from '../../shared/content/enrich-seo-page';
+import { DB_PAGE_DATES, resolvePageDates } from '../../shared/content/page-dates';
 
 type EnZh = { en: ContentPageData; zh: ContentPageData };
 
@@ -47,13 +44,14 @@ function enrichPage(page: ContentPageData, key: string, lang: Locale): ContentPa
   const { author, authorHref } = authorForLocale(lang);
   const sources =
     page.sources && page.sources.length > 0 ? page.sources : sourcesForPage(key, lang);
+  const dates = resolvePageDates(key, DB_PAGE_DATES);
   return enrichSeoPage(
     {
       ...page,
       author: page.author ?? author,
       authorHref: page.authorHref ?? authorHref,
-      publishedDate: page.publishedDate ?? CONTENT_UPDATED,
-      updatedDate: page.updatedDate ?? CONTENT_UPDATED,
+      publishedDate: dates?.publishedDate ?? page.publishedDate,
+      updatedDate: dates?.updatedDate ?? page.updatedDate ?? dates?.publishedDate,
       sources,
     },
     key,

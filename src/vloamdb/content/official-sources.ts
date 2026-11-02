@@ -4,7 +4,7 @@ import { localePath } from '../i18n/ui';
 
 import { SITE_DATE_MODIFIED } from '../../shared/site-dates';
 
-/** Default freshness stamp for SEO pages missing dates (AI citation signal). */
+/** Sitewide freshness stamp (homepage / org). Per-page dates live in page-dates.ts. */
 export const CONTENT_UPDATED = SITE_DATE_MODIFIED;
 
 /** Real community / editorial outbound links (guides) — helps DR and citation context. */

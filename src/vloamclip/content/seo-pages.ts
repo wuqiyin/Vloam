@@ -1,6 +1,7 @@
 import type { ContentPageData } from '../../shared/content/types';
 import type { LocalizedPage } from '../../shared/content/localized';
 import { enrichSeoPage } from '../../shared/content/enrich-seo-page';
+import { CLIP_PAGE_DATES, resolvePageDates } from '../../shared/content/page-dates';
 import {
   clipboardBeyondSystemGuide,
   clipboardManagerMacGuide,
@@ -30,7 +31,16 @@ const EU_PACKS: Partial<Record<Exclude<Locale, 'en' | 'zh'>, Record<string, Cont
 };
 
 function enrichPage(page: ContentPageData, key: string, lang: Locale): ContentPageData {
-  return enrichSeoPage(page, key, lang);
+  const dates = resolvePageDates(key, CLIP_PAGE_DATES);
+  return enrichSeoPage(
+    {
+      ...page,
+      publishedDate: dates?.publishedDate ?? page.publishedDate,
+      updatedDate: dates?.updatedDate ?? page.updatedDate ?? dates?.publishedDate,
+    },
+    key,
+    lang,
+  );
 }
 
 /** EU packs still key guides/*; registry keys are articles/*. */

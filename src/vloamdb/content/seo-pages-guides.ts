@@ -14,8 +14,8 @@ export const mysqlClientRecommendationsGuide: L = {
     h1: 'Best MySQL clients 2026: choose for your real work',
     lead:
       'There is no single best MySQL client. The right choice depends on whether you need many database engines, modeling tools, a free Windows app, or a short connect → find table → run SQL loop. This guide gives each of six popular tools a fair use case, then shows you how to test them on your own staging database.',
-    publishedDate: '2026-09-09',
-    updatedDate: '2026-09-09',
+    publishedDate: '2026-09-04',
+    updatedDate: '2026-10-16',
     author: 'VloamDb product team',
     authorHref: '/about/',
     readingMinutes: 8,
@@ -145,8 +145,8 @@ export const mysqlClientRecommendationsGuide: L = {
     h1: '2026 最佳 MySQL 客户端推荐：别选最全的，选每天顺手的',
     lead:
       '没有一款 MySQL 客户端适合所有人。你可能需要多数据库、建模、免费 Windows 工具，也可能只想更快地连库、找表、跑 SQL。下面不做简单排名，而是说清 6 款常见工具各自适合谁，最后再用一套 30 分钟实测方法帮你做决定。',
-    publishedDate: '2026-09-09',
-    updatedDate: '2026-09-09',
+    publishedDate: '2026-09-04',
+    updatedDate: '2026-10-16',
     author: 'VloamDb 产品团队',
     authorHref: '/zh/about/',
     readingMinutes: 8,

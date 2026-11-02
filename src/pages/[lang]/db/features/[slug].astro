@@ -36,8 +36,8 @@ const sameTagFiltered = sameTagRelated.filter((l) => !relatedHrefs.has(l.href));
   alternatePaths={alternates}
   noindex={!native}
   article={{
-    datePublished: page.publishedDate ?? '2026-08-24',
-    dateModified: page.updatedDate ?? page.publishedDate ?? '2026-11-01',
+    datePublished: page.publishedDate!,
+    dateModified: page.updatedDate ?? page.publishedDate!,
     authorName: page.author ?? 'VloamDb team',
   }}
 >
