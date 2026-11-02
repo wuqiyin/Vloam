@@ -43,8 +43,7 @@ export default defineConfig({
   site: 'https://vloam.com',
   outDir: './dist',
   prefetch: {
-    prefetchAll: true,
-    defaultStrategy: 'viewport',
+    prefetchAll: false,
   },
   i18n: {
     defaultLocale: 'en',
