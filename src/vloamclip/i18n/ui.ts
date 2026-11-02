@@ -21,7 +21,7 @@ const en = {
     nav: {
       features: 'Features',
       compare: 'Compare',
-      guides: 'Guides',
+      guides: 'Articles',
       changelog: 'Changelog',
       about: 'About',
       try: 'Pricing',
@@ -395,7 +395,7 @@ const zh = {
     nav: {
       features: '功能',
       compare: '对比',
-      guides: '指南',
+      guides: '文章',
       changelog: '更新日志',
       about: '关于',
       try: '定价',

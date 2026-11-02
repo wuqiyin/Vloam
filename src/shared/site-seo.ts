@@ -8,6 +8,7 @@ import {
   featuresIndexEntries,
   alternativesIndexEntries,
   guidesIndexEntries,
+  articlesIndexEntries,
 } from './content/paths';
 import { mdSlugFromPath, ogImagePathFromPagePath } from './page-paths';
 
@@ -90,7 +91,13 @@ export function trustPages(_config: SiteSeoConfig): LandingPageEntry[] {
 }
 
 function seoPagesFor(_config: SiteSeoConfig) {
-  return CLIP_SEO_PAGES;
+  const filtered: Record<string, (typeof CLIP_SEO_PAGES)[string]> = {};
+  for (const [key, value] of Object.entries(CLIP_SEO_PAGES)) {
+    if (key.startsWith('articles/')) {
+      filtered[key] = value;
+    }
+  }
+  return filtered;
 }
 
 export function contentPages(config: SiteSeoConfig): LandingPageEntry[] {
@@ -100,6 +107,15 @@ export function contentPages(config: SiteSeoConfig): LandingPageEntry[] {
     mdSlug: entry.mdSlug,
     sourceFile: entry.sourceFile,
     lastmodFallback: entry.lastmodFallback,
+  }));
+}
+
+export function clipArticlesIndexPages(config: SiteSeoConfig): LandingPageEntry[] {
+  return articlesIndexEntries(config.srcPagesRoot).map((entry) => ({
+    id: entry.id,
+    path: entry.path,
+    mdSlug: entry.mdSlug,
+    sourceFile: entry.sourceFile,
   }));
 }
 
@@ -124,6 +140,8 @@ export function featuresIndexPages(config: SiteSeoConfig): LandingPageEntry[] {
 export function landingPages(config: SiteSeoConfig): LandingPageEntry[] {
   return [
     ...homePages(config),
+    ...clipArticlesIndexPages(config),
+    ...contentPages(config),
     ...changelogPages(config),
   ];
 }

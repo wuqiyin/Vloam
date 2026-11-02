@@ -339,11 +339,9 @@ export const clipboardWindowsGuide: L = {
       },
     ],
     related: [
-      { href: '/guides/clipboard-beyond-system/', label: 'When the system clipboard is not enough' },
-      { href: '/alternatives/ditto/', label: 'Ditto alternative' },
-      { href: '/alternatives/system-clipboard/', label: 'vs system clipboard' },
-      { href: '/clipboard-manager/', label: 'Clipboard manager hub' },
-      { href: '/guides/clipboard-manager-mac/', label: 'Mac clipboard guide' },
+      { href: '/clip/articles/clipboard-beyond-system/', label: 'When the system clipboard is not enough' },
+      { href: '/clip/articles/clipboard-manager-mac/', label: 'Mac clipboard guide' },
+      { href: '/clip/changelog/', label: 'Release notes' },
     ],
   },
   zh: {
@@ -406,10 +404,9 @@ export const clipboardWindowsGuide: L = {
       },
     ],
     related: [
-      { href: '/zh/guides/clipboard-beyond-system/', label: '系统剪贴板不够用怎么办' },
-      { href: '/zh/alternatives/ditto/', label: 'Ditto 替代' },
-      { href: '/zh/clipboard-manager/', label: '剪贴板管理器选型' },
-      { href: '/zh/guides/clipboard-manager-mac/', label: 'Mac 剪贴板指南' },
+      { href: '/zh/clip/articles/clipboard-beyond-system/', label: '系统剪贴板不够用怎么办' },
+      { href: '/zh/clip/articles/clipboard-manager-mac/', label: 'Mac 剪贴板指南' },
+      { href: '/zh/clip/changelog/', label: '版本更新记录' },
     ],
   },
 };

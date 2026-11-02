@@ -34,14 +34,14 @@ interface Props {
 
 const { page, labels, siteName, downloadMac, downloadWin } = Astro.props;
 const isCompare = page.category === 'alternatives';
-const isArticle = page.category === 'guides';
+const isArticle = page.category === 'guides' || page.category === 'articles';
 const isFeature = page.category === 'features';
 const hasArticleMeta = Boolean(page.author || page.publishedDate || page.updatedDate || page.readingMinutes);
 const hasLongArticle = isArticle && page.sections.length >= 4;
 const pathLocale = Astro.url.pathname.match(/^\/([a-z]{2})\//)?.[1];
 const isZh = pathLocale === 'zh';
 const ContentRoot = isArticle ? 'article' : 'div';
-const guidesHref = pathLocale ? `/${pathLocale}/clip/guides/` : '/clip/guides/';
+const articlesIndexHref = pathLocale ? `/${pathLocale}/clip/articles/` : '/clip/articles/';
 const articleCover = isArticle ? ogImagePathFromPagePath(Astro.url.pathname) : null;
 const articleLabels = {
   published: labels.publishedLabel ?? (isZh ? '发布于' : 'Published'),
@@ -56,6 +56,25 @@ const formatDate = (value: string) =>
     day: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${value}T00:00:00Z`));
+
+const resolveRelatedHref = (href: string) => {
+  if (href.startsWith('http') || href.startsWith('#')) return href;
+  const clean = href.replace(/^\/([a-z]{2}\/)?/, '').replace(/\/$/, '');
+  if (clean.startsWith('guides/') || clean.startsWith('articles/')) {
+    const slug = clean.replace(/^(guides|articles)\//, '');
+    return pathLocale ? `/${pathLocale}/clip/articles/${slug}/` : `/clip/articles/${slug}/`;
+  }
+  if (clean === 'changelog') {
+    return pathLocale ? `/${pathLocale}/clip/changelog/` : '/clip/changelog/';
+  }
+  if (clean.startsWith('alternatives/') || clean.startsWith('features/') || clean === 'clipboard-manager') {
+    return pathLocale ? `/${pathLocale}/clip/#features` : '/clip/#features';
+  }
+  if (!href.includes('/clip/')) {
+    return pathLocale ? `/${pathLocale}/clip/${clean ? clean + '/' : ''}` : `/clip/${clean ? clean + '/' : ''}`;
+  }
+  return href;
+};
 ---
 
 <main
@@ -77,7 +96,7 @@ const formatDate = (value: string) =>
       {
         isArticle && (
           <nav class="content-page__breadcrumb" aria-label={isZh ? '文章位置' : 'Article location'}>
-            <a href={guidesHref}>← {isZh ? '全部指南' : 'All guides'}</a>
+            <a href={articlesIndexHref}>← {isZh ? '全部文章' : 'All articles'}</a>
           </nav>
         )
       }
@@ -338,7 +357,7 @@ const formatDate = (value: string) =>
           <ul class="content-page__related">
             {page.related.map((link) => (
               <li>
-                <a href={link.href}>{link.label}</a>
+                <a href={resolveRelatedHref(link.href)}>{link.label}</a>
               </li>
             ))}
           </ul>

@@ -14,6 +14,9 @@ export function contentPagePath(lang: Locale, category: ContentCategory, slug: s
 }
 
 const EN_ZH_CONTENT_SOURCE: Record<string, string> = {
+  'articles/clipboard-beyond-system': 'src/vloamclip/content/seo-pages-extra.ts',
+  'articles/clipboard-manager-mac': 'src/vloamclip/content/seo-pages-extra.ts',
+  'articles/clipboard-manager-windows': 'src/vloamclip/content/seo-pages-discovery.ts',
   'alternatives/system-clipboard': 'src/vloamclip/content/seo-pages-extra.ts',
   'guides/clipboard-beyond-system': 'src/vloamclip/content/seo-pages-extra.ts',
   'guides/clipboard-manager-mac': 'src/vloamclip/content/seo-pages-extra.ts',
@@ -113,9 +116,18 @@ export function guidesIndexEntries(sitePagesRoot: string): Array<{
   return categoryIndexEntries(sitePagesRoot, 'guides');
 }
 
+export function articlesIndexEntries(sitePagesRoot: string): Array<{
+  id: Locale;
+  path: string;
+  mdSlug: string;
+  sourceFile: string;
+}> {
+  return categoryIndexEntries(sitePagesRoot, 'articles');
+}
+
 function categoryIndexEntries(
   sitePagesRoot: string,
-  category: 'features' | 'alternatives' | 'guides',
+  category: 'features' | 'alternatives' | 'guides' | 'articles',
 ) {
   return locales.map((lang) => {
     const path = localePath(lang, `${category}/`);

@@ -255,11 +255,9 @@ export const clipboardManagerMacGuide: L = {
       },
     ],
     related: [
-      { href: '/guides/clipboard-beyond-system/', label: 'When the system clipboard is not enough' },
-      { href: '/alternatives/paste/', label: 'Paste alternative' },
-      { href: '/alternatives/system-clipboard/', label: 'Beyond the system clipboard' },
-      { href: '/clipboard-manager/', label: 'Clipboard manager hub' },
-      { href: '/changelog/', label: 'Release notes' },
+      { href: '/clip/articles/clipboard-beyond-system/', label: 'When the system clipboard is not enough' },
+      { href: '/clip/articles/clipboard-manager-windows/', label: 'Windows clipboard manager guide' },
+      { href: '/clip/changelog/', label: 'Release notes' },
     ],
   },
   zh: {
@@ -341,11 +339,9 @@ export const clipboardManagerMacGuide: L = {
       },
     ],
     related: [
-      { href: '/zh/guides/clipboard-beyond-system/', label: '系统剪贴板不够用怎么办' },
-      { href: '/zh/alternatives/paste/', label: 'Paste 替代' },
-      { href: '/zh/clipboard-manager/', label: '剪贴板管理器选型' },
-      { href: '/zh/alternatives/system-clipboard/', label: '超越系统剪贴板' },
-      { href: '/zh/changelog/', label: '更新日志' },
+      { href: '/zh/clip/articles/clipboard-beyond-system/', label: '系统剪贴板不够用怎么办' },
+      { href: '/zh/clip/articles/clipboard-manager-windows/', label: 'Windows 剪贴板指南' },
+      { href: '/zh/clip/changelog/', label: '版本更新记录' },
     ],
   },
 };
@@ -487,12 +483,9 @@ export const clipboardBeyondSystemGuide: L = {
       },
     ],
     related: [
-      { href: '/alternatives/system-clipboard/', label: 'System clipboard vs a manager' },
-      { href: '/guides/clipboard-manager-mac/', label: 'Mac clipboard manager guide' },
-      { href: '/guides/clipboard-manager-windows/', label: 'Windows clipboard manager guide' },
-      { href: '/features/clipboard-history/', label: 'Searchable history' },
-      { href: '/features/paste-queue/', label: 'Paste queue' },
-      { href: '/features/privacy/', label: 'Privacy & exclusions' },
+      { href: '/clip/articles/clipboard-manager-mac/', label: 'Mac clipboard manager guide' },
+      { href: '/clip/articles/clipboard-manager-windows/', label: 'Windows clipboard manager guide' },
+      { href: '/clip/changelog/', label: 'Release notes' },
     ],
   },
   zh: {
@@ -609,12 +602,9 @@ export const clipboardBeyondSystemGuide: L = {
       },
     ],
     related: [
-      { href: '/zh/alternatives/system-clipboard/', label: '系统剪贴板对比' },
-      { href: '/zh/guides/clipboard-manager-mac/', label: 'Mac 剪贴板指南' },
-      { href: '/zh/guides/clipboard-manager-windows/', label: 'Windows 剪贴板指南' },
-      { href: '/zh/features/clipboard-history/', label: '可搜索历史' },
-      { href: '/zh/features/paste-queue/', label: '粘贴队列' },
-      { href: '/zh/features/privacy/', label: '隐私与排除' },
+      { href: '/zh/clip/articles/clipboard-manager-mac/', label: 'Mac 剪贴板指南' },
+      { href: '/zh/clip/articles/clipboard-manager-windows/', label: 'Windows 剪贴板指南' },
+      { href: '/zh/clip/changelog/', label: '版本更新记录' },
     ],
   },
 };

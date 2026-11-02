@@ -1,4 +1,4 @@
-export type ContentCategory = 'alternatives' | 'features' | 'guides';
+export type ContentCategory = 'alternatives' | 'features' | 'guides' | 'articles';
 
 export type ContentSection = {
   heading: string;

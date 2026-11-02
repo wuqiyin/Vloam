@@ -63,9 +63,9 @@ export function buildSiteLinks(lang: Lang, t: SiteUi, pathname: string): SiteLin
     },
     {
       key: 'guides',
-      href: localePath(lang, 'guides/'),
+      href: localePath(lang, 'articles/'),
       label: t.nav.guides,
-      isActive: sectionActive(pathname, 'guides'),
+      isActive: sectionActive(pathname, 'articles'),
     },
     {
       key: 'changelog',

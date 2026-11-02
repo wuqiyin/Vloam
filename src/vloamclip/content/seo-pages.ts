@@ -48,25 +48,24 @@ function assemble(key: string, base: EnZh): LocalizedPage {
   return out;
 }
 
+function assembleArticle(key: string, base: EnZh): LocalizedPage {
+  const assembled = assemble(key, base);
+  const out: LocalizedPage = {} as LocalizedPage;
+  for (const [loc, page] of Object.entries(assembled)) {
+    if (page) {
+      (out as Record<string, ContentPageData>)[loc] = {
+        ...page,
+        category: 'articles',
+      };
+    }
+  }
+  return out;
+}
+
 export const CLIP_SEO_PAGES: Record<string, LocalizedPage> = {
-  'alternatives/system-clipboard': assemble('alternatives/system-clipboard', systemClipboardPage),
-  'alternatives/paste': assemble('alternatives/paste', pasteAppPage),
-  'alternatives/ditto': assemble('alternatives/ditto', dittoPage),
-  'alternatives/clipclip': assemble('alternatives/clipclip', clipclipPage),
-  'alternatives/copyq': assemble('alternatives/copyq', copyqPage),
-  'features/paste-queue': assemble('features/paste-queue', pasteQueuePage),
-  'features/clipboard-history': assemble('features/clipboard-history', clipboardHistoryPage),
-  'features/favorites': assemble('features/favorites', favoritesPage),
-  'features/shortcuts': assemble('features/shortcuts', shortcutsPage),
-  'features/content-preview': assemble('features/content-preview', contentPreviewPage),
-  'features/privacy': assemble('features/privacy', privacyPage),
-  'features/tray-and-window': assemble('features/tray-and-window', trayAndWindowPage),
-  'guides/clipboard-beyond-system': assemble('guides/clipboard-beyond-system', clipboardBeyondSystemGuide),
-  'guides/clipboard-manager-mac': assemble('guides/clipboard-manager-mac', clipboardManagerMacGuide),
-  'guides/clipboard-manager-windows': assemble(
-    'guides/clipboard-manager-windows',
-    clipboardWindowsGuide,
-  ),
+  'articles/clipboard-beyond-system': assembleArticle('guides/clipboard-beyond-system', clipboardBeyondSystemGuide),
+  'articles/clipboard-manager-mac': assembleArticle('guides/clipboard-manager-mac', clipboardManagerMacGuide),
+  'articles/clipboard-manager-windows': assembleArticle('guides/clipboard-manager-windows', clipboardWindowsGuide),
 };
 
 export function getClipPage(key: string, lang: Locale): ContentPageData | undefined {

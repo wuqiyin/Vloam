@@ -42,6 +42,7 @@ const termsUrl = lang === defaultLocale ? "/terms/" : `/${lang}/terms/`;
 const isClip = pathname === 'clip' || pathname.startsWith('clip/');
 const clipT = isClip ? useClipTranslations(lang) : null;
 const clipHomeHref = isClip ? clipLocalePath(lang) : clipUrl;
+const clipArticlesHref = isClip ? clipLocalePath(lang, 'articles/') : '';
 const changelogHref = isClip ? clipLocalePath(lang, 'changelog/') : '';
 const downloadHref = `${clipHomeHref}#get`;
 const absClipUrl = new URL(clipUrl, siteUrl).href;
@@ -49,6 +50,7 @@ const ogImage = isClip
   ? (lang === defaultLocale ? 'https://vloam.com/clip/og.jpg' : `https://vloam.com/clip/og/${lang}.jpg`)
   : 'https://vloam.com/appicon.png';
 
+const isClipArticles = pathname.includes('clip/articles');
 const isChangelog = pathname.includes('changelog');
 
 const structuredData = {
@@ -216,6 +218,7 @@ const structuredData = {
           <nav class="nav-links" id="siteNav">
             {isClip && clipT ? (
               <>
+                <a href={clipArticlesHref} class:list={[{ "is-active": isClipArticles }]}>{clipT.nav.guides}</a>
                 <a href={changelogHref} class:list={[{ "is-active": isChangelog }]}>{clipT.nav.changelog}</a>
               </>
             ) : (
@@ -310,6 +313,7 @@ const structuredData = {
               <ul>
                 <li><a href={dbUrl} target="_blank" rel="noopener">VloamDb (MySQL Client)</a></li>
                 <li><a href={clipUrl}>VloamClip (Clipboard)</a></li>
+                <li><a href={`${clipUrl}articles/`}>VloamClip Articles</a></li>
                 <li><a href={`${clipUrl}changelog/`}>VloamClip Changelog</a></li>
                 <li><a href={`${dbUrl}features/`} target="_blank" rel="noopener">VloamDb Features</a></li>
                 <li><a href={`${dbUrl}alternatives/`} target="_blank" rel="noopener">Navicat / DataGrip Alt</a></li>
