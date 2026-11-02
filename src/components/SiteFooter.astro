@@ -75,47 +75,45 @@ const guidesTitle = lang === 'zh' ? '精选文章' : 'Guides';
         </div>
         <p>{t.footer.brandDesc}</p>
       </div>
-      <div class="footer-columns">
-        <div class="footer-col">
-          <h5>{t.footer.devTitle}</h5>
-          <ul>
-            <li><a href={dbUrl}>VloamDb (MySQL Client)</a></li>
-            <li><a href={clipUrl}>VloamClip (Clipboard)</a></li>
-            <li><a href={`${clipUrl}articles/`}>VloamClip Articles</a></li>
-            <li><a href={`${clipUrl}changelog/`}>VloamClip Changelog</a></li>
-            <li><a href={`${dbUrl}articles/`}>VloamDb Articles</a></li>
-            <li><a href={`${dbUrl}changelog/`}>VloamDb Changelog</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>{guidesTitle}</h5>
-          <ul>
-            {cornerstone.map((link) => (
-              <li><a href={link.href}>{link.label}</a></li>
-            ))}
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>{t.footer.healthTitle}</h5>
-          <ul>
-            <li><a href={mermaidUrl} target="_blank" rel="noopener">Vloam Mermaid (Editor)</a></li>
-            <li><a href={adhdUrl} target="_blank" rel="noopener">ADHD Assessment Test</a></li>
-            <li><a href={bpdUrl} target="_blank" rel="noopener">BPD Screening Test</a></li>
-            <li><a href={kinkUrl} target="_blank" rel="noopener">KinkTest (Intimate Dynamics)</a></li>
-            <li><a href={`${adhdUrl}about/`} target="_blank" rel="noopener">ADHD Clinical Criteria</a></li>
-            <li><a href={`${bpdUrl}about/`} target="_blank" rel="noopener">BPD Assessment Scale</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>{t.footer.trustTitle}</h5>
-          <ul>
-            <li><a href={securityUrl}>{t.footer.security}</a></li>
-            <li><a href={aboutUrl}>{t.footer.about}</a></li>
-            <li><a href={privacyUrl}>{t.footer.privacy}</a></li>
-            <li><a href={termsUrl}>{t.footer.terms}</a></li>
-            <li><a href="mailto:support@vloam.com">{t.footer.contact}</a></li>
-          </ul>
-        </div>
+      <div class="footer-col">
+        <h5>{t.footer.devTitle}</h5>
+        <ul>
+          <li><a href={dbUrl}>VloamDb (MySQL Client)</a></li>
+          <li><a href={clipUrl}>VloamClip (Clipboard)</a></li>
+          <li><a href={`${clipUrl}articles/`}>VloamClip Articles</a></li>
+          <li><a href={`${clipUrl}changelog/`}>VloamClip Changelog</a></li>
+          <li><a href={`${dbUrl}articles/`}>VloamDb Articles</a></li>
+          <li><a href={`${dbUrl}changelog/`}>VloamDb Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>{guidesTitle}</h5>
+        <ul>
+          {cornerstone.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>{t.footer.healthTitle}</h5>
+        <ul>
+          <li><a href={mermaidUrl} target="_blank" rel="noopener">Vloam Mermaid (Editor)</a></li>
+          <li><a href={adhdUrl} target="_blank" rel="noopener">ADHD Assessment Test</a></li>
+          <li><a href={bpdUrl} target="_blank" rel="noopener">BPD Screening Test</a></li>
+          <li><a href={kinkUrl} target="_blank" rel="noopener">KinkTest (Intimate Dynamics)</a></li>
+          <li><a href={`${adhdUrl}about/`} target="_blank" rel="noopener">ADHD Clinical Criteria</a></li>
+          <li><a href={`${bpdUrl}about/`} target="_blank" rel="noopener">BPD Assessment Scale</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>{t.footer.trustTitle}</h5>
+        <ul>
+          <li><a href={securityUrl}>{t.footer.security}</a></li>
+          <li><a href={aboutUrl}>{t.footer.about}</a></li>
+          <li><a href={privacyUrl}>{t.footer.privacy}</a></li>
+          <li><a href={termsUrl}>{t.footer.terms}</a></li>
+          <li><a href="mailto:support@vloam.com">{t.footer.contact}</a></li>
+        </ul>
       </div>
     </div>
     <div class="footer-bottom">
