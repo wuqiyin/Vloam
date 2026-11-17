@@ -37,27 +37,27 @@ const prefix = lang === 'en' ? '' : `/${lang}`;
 
 const cornerstone = [
   {
-    href: `${prefix}/clip/articles/clipboard-beyond-system/`,
+    href: `https://clip.vloam.com${prefix}/guides/clipboard-beyond-system/`,
     label: lang === 'zh' ? '系统剪贴板不够用' : 'When the system clipboard isn’t enough',
   },
   {
-    href: `${prefix}/clip/articles/clipboard-manager-mac/`,
+    href: `https://clip.vloam.com${prefix}/guides/clipboard-manager-mac/`,
     label: lang === 'zh' ? 'Mac 剪贴板管理器' : 'Mac clipboard manager',
   },
   {
-    href: `${prefix}/clip/articles/clipboard-manager-windows/`,
+    href: `https://clip.vloam.com${prefix}/guides/clipboard-manager-windows/`,
     label: lang === 'zh' ? 'Windows 剪贴板管理器' : 'Windows clipboard manager',
   },
   {
-    href: `${prefix}/db/articles/mysql-client-recommendations/`,
+    href: `https://db.vloam.com${prefix}/guides/mysql-client-recommendations/`,
     label: lang === 'zh' ? '2026 MySQL 客户端推荐' : 'Best MySQL clients 2026',
   },
   {
-    href: `${prefix}/db/articles/mysql-client-mac/`,
+    href: `https://db.vloam.com${prefix}/guides/mysql-client-mac/`,
     label: lang === 'zh' ? 'Mac MySQL 客户端' : 'MySQL client for Mac',
   },
   {
-    href: `${prefix}/db/articles/mysql-client-windows/`,
+    href: `https://db.vloam.com${prefix}/guides/mysql-client-windows/`,
     label: lang === 'zh' ? 'Windows MySQL 客户端' : 'MySQL client for Windows',
   },
 ];
@@ -80,9 +80,9 @@ const guidesTitle = lang === 'zh' ? '精选文章' : 'Guides';
         <ul>
           <li><a href={dbUrl}>VloamDb (MySQL Client)</a></li>
           <li><a href={clipUrl}>VloamClip (Clipboard)</a></li>
-          <li><a href={`${clipUrl}articles/`}>VloamClip Articles</a></li>
+          <li><a href={`${clipUrl}guides/`}>VloamClip Articles</a></li>
           <li><a href={`${clipUrl}changelog/`}>VloamClip Changelog</a></li>
-          <li><a href={`${dbUrl}articles/`}>VloamDb Articles</a></li>
+          <li><a href={`${dbUrl}guides/`}>VloamDb Articles</a></li>
           <li><a href={`${dbUrl}changelog/`}>VloamDb Changelog</a></li>
         </ul>
       </div>

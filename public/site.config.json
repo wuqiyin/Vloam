@@ -1,9 +1,0 @@
-{
-  "version": "1.1.5",
-  "updatedAt": "2026-10-07",
-  "feedbackApi": "https://api.vloam.com/v1/feedback/submit",
-  "downloads": {
-    "mac": "https://download.xiaoqiuyinboke.cn/VloamClip-1.1.5.dmg",
-    "win": "https://download.xiaoqiuyinboke.cn/VloamClip-1.1.5-amd64-installer.exe"
-  }
-}

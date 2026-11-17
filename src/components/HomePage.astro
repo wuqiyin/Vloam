@@ -13,8 +13,8 @@ interface Props {
 const { lang = getLang(Astro.currentLocale) } = Astro.props;
 const t = useTranslations(lang);
 
-const dbUrl = lang === defaultLocale ? "/db/" : `/${lang}/db/`;
-const clipUrl = lang === defaultLocale ? "/clip/" : `/${lang}/clip/`;
+const dbUrl = lang === defaultLocale ? "https://db.vloam.com/" : `https://db.vloam.com/${lang}/`;
+const clipUrl = lang === defaultLocale ? "https://clip.vloam.com/" : `https://clip.vloam.com/${lang}/`;
 const mermaidUrl = lang === defaultLocale ? "https://mermaid.vloam.com/" : `https://mermaid.vloam.com/${lang}/`;
 const adhdUrl = lang === defaultLocale ? "https://adhdtest.vloam.com/" : `https://adhdtest.vloam.com/${lang}/`;
 const bpdUrl = lang === defaultLocale ? "https://bdptest.vloam.com/" : `https://bdptest.vloam.com/${lang}/`;
@@ -150,14 +150,14 @@ const trustPillars = trustPillarsMap[lang] || trustPillarsMap.en;
           </div>
 
           <div class="card-actions">
-            <a href={dbUrl} class="btn-primary">
+            <a href={dbUrl} target="_blank" rel="noopener" class="btn-primary">
               <span>{t.products.db.cta}</span>
               <span>→</span>
             </a>
             <div class="deep-links">
-              <a href={`${dbUrl}features/`}>Features</a>
-              <a href={`${dbUrl}alternatives/`}>Navicat &amp; DataGrip Alt</a>
-              <a href={`${dbUrl}articles/`}>MySQL Articles</a>
+              <a href={`${dbUrl}features/`} target="_blank" rel="noopener">Features</a>
+              <a href={`${dbUrl}alternatives/`} target="_blank" rel="noopener">Navicat &amp; DataGrip Alt</a>
+              <a href={`${dbUrl}guides/`} target="_blank" rel="noopener">MySQL Articles</a>
             </div>
           </div>
         </article>
@@ -195,14 +195,14 @@ const trustPillars = trustPillarsMap[lang] || trustPillarsMap.en;
           </div>
 
           <div class="card-actions">
-            <a href={clipUrl} class="btn-primary btn-emerald">
+            <a href={clipUrl} target="_blank" rel="noopener" class="btn-primary btn-emerald">
               <span>{t.products.clip.cta}</span>
               <span>→</span>
             </a>
             <div class="deep-links">
-              <a href={`${clipUrl}#features`}>Features</a>
-              <a href={`${clipUrl}#pricing`}>Pricing</a>
-              <a href={`${clipUrl}changelog/`}>Release Notes</a>
+              <a href={`${clipUrl}#features`} target="_blank" rel="noopener">Features</a>
+              <a href={`${clipUrl}#pricing`} target="_blank" rel="noopener">Pricing</a>
+              <a href={`${clipUrl}changelog/`} target="_blank" rel="noopener">Release Notes</a>
             </div>
           </div>
         </article>

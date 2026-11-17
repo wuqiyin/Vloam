@@ -1,0 +1,19 @@
+# Redirects to standalone subdomains
+/clip https://clip.vloam.com/ 301
+/clip/articles/* https://clip.vloam.com/guides/:splat 301
+/clip/* https://clip.vloam.com/:splat 301
+
+/db https://db.vloam.com/ 301
+/db/articles/* https://db.vloam.com/guides/:splat 301
+/db/* https://db.vloam.com/:splat 301
+
+/zh/clip https://clip.vloam.com/zh/ 301
+/zh/clip/articles/* https://clip.vloam.com/zh/guides/:splat 301
+/zh/clip/* https://clip.vloam.com/zh/:splat 301
+
+/zh/db https://db.vloam.com/zh/ 301
+/zh/db/articles/* https://db.vloam.com/zh/guides/:splat 301
+/zh/db/* https://db.vloam.com/zh/:splat 301
+
+/products / 301
+/articles/* https://clip.vloam.com/guides/:splat 301
